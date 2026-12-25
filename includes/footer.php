@@ -103,7 +103,7 @@ if (empty($useAdminSidebar) && empty($disable_public_footer) && empty($disable_p
 				const stored = String(window.localStorage.getItem(key) || '');
 				if (stored === 'dark' || stored === 'light' || stored === 'system') return stored;
 			} catch (e) {}
-			return 'system';
+			return 'light';
 		};
 
 		const apply = (theme) => {
@@ -126,6 +126,16 @@ if (empty($useAdminSidebar) && empty($disable_public_footer) && empty($disable_p
 					icon.classList.toggle('bi-moon-stars-fill', !isDark);
 					icon.classList.toggle('bi-sun-fill', isDark);
 				}
+			});
+
+			// Sinkronkan logo brand antara mode terang (icon.svg) dan mode gelap (icon-dark.svg)
+			document.querySelectorAll('img[src*="icon.svg"], img[src*="icon-dark.svg"]').forEach(img => {
+				if (img.hasAttribute('data-static-logo')) return;
+				const src = img.getAttribute('src') || '';
+				const next = isDark
+					? src.replace('icon.svg', 'icon-dark.svg')
+					: src.replace('icon-dark.svg', 'icon.svg');
+				if (next !== src) img.setAttribute('src', next);
 			});
 		};
 
@@ -864,7 +874,7 @@ if (isset($_GET['game_score'])) {
 				// Allow opting out per-alert (keep narrative inline on "locked" pages, etc).
 				if (el.getAttribute && el.getAttribute('data-no-swal') === '1') return false;
 				// Don't convert alerts inside Bootstrap modals (often hidden content).
-				if (el.closest && el.closest('.modal')) return false;
+				if (el.closest && el.closest('.modal, .richtext-content, #article-content, .materi-container, .solution-content, .opsi-content')) return false;
 				// Don't convert alerts that contain interactive elements.
 				if (el.querySelector('form, button, a, .btn, input, select, textarea')) return false;
 				return true;

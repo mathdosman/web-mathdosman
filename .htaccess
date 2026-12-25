@@ -2,7 +2,7 @@
 # Enable rewrite engine
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /web-mathdosman/
+    RewriteBase /
 
     # Prevent directory listing
     Options -Indexes
@@ -11,6 +11,14 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [R=301,L]
+
+    # Clean XML Sitemap
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    # Clean URL for categories: /bidang/slug-name
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^bidang/([a-z0-9\-]+)/?$ kategori.php?slug=$1 [L,QSA]
 
     # Clean URL for posts: /post/slug-name
     RewriteCond %{REQUEST_FILENAME} !-f
@@ -67,3 +75,21 @@
 <FilesMatch "^(\.htaccess|\.git|composer\.(json|lock)|README|\.env|config\.php)$">
     Require all denied
 </FilesMatch>
+
+# Block sensitive files and directories (added 2026-12-25)
+<FilesMatch "\.(sql|log|bak|backup|dump|old|swp)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(logs|\.git)(/|$) - [F,L]
+</IfModule>
+
+# Block maintenance scripts (added 2026-12-25)
+<FilesMatch "\.sh$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(scripts|tools|install)(/|$) - [F,L]
+</IfModule>

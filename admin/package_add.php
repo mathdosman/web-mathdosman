@@ -87,6 +87,18 @@ try {
 }
 $materi = '';
 $submateri = '';
+$categoryOptions = [];
+$categoryId = 0;
+try {
+    $catsRaw = $pdo->query('SELECT c.id, c.parent_id, c.name, p.name AS parent_name FROM categories c LEFT JOIN categories p ON p.id = c.parent_id WHERE c.is_active = 1 ORDER BY COALESCE(c.parent_id, c.id), c.parent_id IS NOT NULL, c.`order`, c.id')->fetchAll(PDO::FETCH_ASSOC);
+    foreach ($catsRaw as $cr) {
+        $lbl = !empty($cr['parent_name']) ? ($cr['parent_name'] . ' > ' . $cr['name']) : $cr['name'];
+        $categoryOptions[] = ['id' => (int)$cr['id'], 'label' => $lbl];
+    }
+} catch (Throwable $e) {
+    $categoryOptions = [];
+}
+$categoryId = (int)($_POST['category_id'] ?? 0);
 $introContentId = 0;
 $publishedAtInput = '';
 
@@ -248,12 +260,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 try {
-                    $stmt = $pdo->prepare('INSERT INTO packages (code, name, subject_id, materi, submateri, description, status, published_at, intro_content_id)
-                        VALUES (:c, :n, :sid, :m, :sm, :d, :s, :pa, :cid)');
+                    $stmt = $pdo->prepare('INSERT INTO packages (code, name, subject_id, category_id, materi, submateri, description, status, published_at, intro_content_id)
+                        VALUES (:c, :n, :sid, :catid, :m, :sm, :d, :s, :pa, :cid)');
                     $stmt->execute([
                         ':c' => $code,
                         ':n' => $name,
                         ':sid' => $subjectId,
+                        ':catid' => ($categoryId > 0 ? $categoryId : null),
                         ':m' => ($materi === '' ? null : $materi),
                         ':sm' => ($submateri === '' ? null : $submateri),
                         ':d' => ($description === '' ? null : $description),
@@ -269,6 +282,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ':c' => $code,
                         ':n' => $name,
                         ':sid' => $subjectId,
+                        ':catid' => ($categoryId > 0 ? $categoryId : null),
                         ':m' => ($materi === '' ? null : $materi),
                         ':sm' => ($submateri === '' ? null : $submateri),
                         ':d' => ($description === '' ? null : $description),
@@ -364,6 +378,18 @@ include __DIR__ . '/../includes/header.php';
                         </div>
                     </div>
 
+                    <div class="mb-3 mt-2">
+                        <label class="form-label small">Kategori Portal (Tampilan Publik)</label>
+                        <select name="category_id" class="form-select form-select-sm">
+                            <option value="0">-- Pilih Kategori Portal --</option>
+                            <?php foreach ($categoryOptions as $co): ?>
+                                <option value="<?php echo (int)$co['id']; ?>" <?php echo ($categoryId === (int)$co['id']) ? 'selected' : ''; ?>>
+                                    <?php echo htmlspecialchars($co['label']); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <div class="form-text small">Menentukan di kategori mana paket soal ini tampil pada halaman depan / portal.</div>
+                    </div>
                     <div class="mb-3 mt-2">
                         <label class="form-label small">Materi (Konten)</label>
                         <select name="intro_content_id" class="form-select form-select-sm" <?php echo !$contentOptions ? 'disabled' : ''; ?>>

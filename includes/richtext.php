@@ -51,11 +51,14 @@ function sanitize_rich_text(string $html): string
         'img' => ['src', 'alt', 'width', 'height', 'class'],
         'details' => ['class', 'open'],
         'summary' => ['class'],
+        'figure' => ['class', 'data-visual'],
+        'figcaption' => ['class'],
         'svg' => ['class', 'width', 'height', 'viewbox', 'fill', 'xmlns', 'role', 'aria-hidden'],
+        'rect' => ['x', 'y', 'width', 'height', 'rx', 'ry', 'fill', 'fill-opacity', 'opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'class'],
         'circle' => ['cx', 'cy', 'r', 'fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'class'],
-        'line' => ['x1', 'y1', 'x2', 'y2', 'stroke', 'stroke-width', 'class'],
-        'path' => ['d', 'fill', 'stroke', 'stroke-width', 'class'],
-        'polygon' => ['points', 'fill', 'stroke', 'stroke-width', 'class'],
+        'line' => ['x1', 'y1', 'x2', 'y2', 'stroke', 'stroke-width', 'stroke-dasharray', 'opacity', 'class'],
+        'path' => ['d', 'fill', 'fill-opacity', 'opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'class'],
+        'polygon' => ['points', 'fill', 'fill-opacity', 'opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'class'],
         'text' => ['x', 'y', 'fill', 'font-size', 'font-weight', 'text-anchor', 'class'],
     ];
 
@@ -304,6 +307,16 @@ function sanitize_rich_text(string $html): string
 
         return true;
     };
+
+    // Escape raw < and > inside LaTeX math delimiters so DOMDocument and browser HTML parsers
+    // do not misinterpret inequalities (e.g. "-4 < p < 8") as HTML tags.
+    $html = preg_replace_callback(
+        '/\\\\\[[\s\S]*?\\\\\]|\\\\\([\s\S]*?\\\\\)|\$\$[\s\S]*?\$\$|(?<!\$)\$[^$\r\n]+?\$(?!\$)/',
+        static function (array $m): string {
+            return str_replace(['<', '>'], ['&lt;', '&gt;'], $m[0]);
+        },
+        $html
+    ) ?? $html;
 
     $wrap = '<div>' . $html . '</div>';
 

@@ -220,6 +220,12 @@ try {
     $items = [];
 }
 
+// Mode Simulasi CAT CPNS Publik (Tanpa Login, State Client-Side)
+if (str_starts_with(strtoupper(trim((string)($package['code'] ?? ''))), 'CPNS-')) {
+    include __DIR__ . '/includes/cpns_cat_simulasi.php';
+    exit;
+}
+
 // Sidebar: 3 list konten (gabungan materi + paket), semua published.
 $sidebarRelated = [];
 $sidebarLatest = [];
@@ -719,7 +725,7 @@ $renderSidebarKonten = function (string $title, array $list, string $currentCode
 ?>
 <div class="row">
     <div class="col-12">
-        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
             <div class="d-flex align-items-center gap-2 flex-wrap">
                 <a href="index.php" class="btn btn-tabler-nav btn-sm fw-semibold">
                     <i class="ti ti-arrow-left" aria-hidden="true"></i>
@@ -796,6 +802,22 @@ $renderSidebarKonten = function (string $title, array $list, string $currentCode
                                 <div>
                                     <div class="small text-muted">Preview Paket Soal</div>
                                     <div class="fw-bold"><?php echo htmlspecialchars((string)$package['name']); ?></div>
+                                    <div class="d-flex flex-wrap gap-2 mt-2">
+                                        <a class="btn btn-danger btn-sm fw-bold rounded-pill px-3" href="pdf.php?paket=<?php echo urlencode($package['code']); ?>">⬇️ Download PDF Soal</a>
+                                        <?php
+                                        $introSlug = null;
+                                        if (!empty($package['intro_content_id'])) {
+                                            try {
+                                                $stIntro = $pdo->prepare("SELECT slug FROM contents WHERE id=?");
+                                                $stIntro->execute([(int)$package['intro_content_id']]);
+                                                $introSlug = $stIntro->fetchColumn() ?: null;
+                                            } catch (Throwable $e) { $introSlug = null; }
+                                        }
+                                        if ($introSlug): ?>
+                                        <a class="btn btn-outline-danger btn-sm fw-bold rounded-pill px-3" href="pdf.php?materi=<?php echo urlencode($introSlug); ?>">⬇️ Download PDF Materi</a>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="small text-secondary mt-1">PDF soal tanpa kunci &amp; penyelesaian; pembahasan hanya di website.</div>
                                     <?php if ($meta): ?>
                                         <div class="mt-2 d-flex flex-wrap gap-2 package-meta-chips">
                                             <?php foreach ($meta as $m): ?>
@@ -1224,15 +1246,8 @@ $renderSidebarKonten = function (string $title, array $list, string $currentCode
                     require_once __DIR__ . '/includes/disqus.php';
                     $disqusIdentifier = 'paket-' . (string)$code;
                     $disqusUrl = rtrim((string)$base_url, '/') . '/paket.php?code=' . rawurlencode((string)$code);
+                    app_render_disqus($disqusIdentifier, $disqusUrl);
                     ?>
-                    <div class="custom-card mb-3 d-print-none">
-                        <div class="custom-card-header">
-                            <div class="small text-muted">Komentar</div>
-                        </div>
-                        <div class="oke">
-                            <?php app_render_disqus($disqusIdentifier, $disqusUrl); ?>
-                        </div>
-                    </div>
 
                     <nav class="mt-4 d-print-none tabler-page-nav" aria-label="Navigasi paket">
                         <div class="tabler-page-nav-grid">
@@ -1386,4 +1401,12 @@ $renderSidebarKonten = function (string $title, array $list, string $currentCode
         </script>
     </div>
 </div>
+<?php if (!empty($package['code'])): ?>
+<div class="container pb-4" style="max-width:900px">
+  <div class="card shadow-sm border-0" style="border-radius:1rem"><div class="card-body d-flex flex-wrap align-items-center gap-3">
+    <div class="flex-grow-1"><strong>🖨️ Versi cetak paket ini</strong><br><span class="text-secondary small">Unduh soal dalam PDF untuk dikerjakan offline atau dicetak. PDF tanpa kunci dan penyelesaian — pembahasan lengkap hanya tersedia di halaman ini.</span></div>
+    <a class="btn btn-danger fw-bold rounded-pill px-4" href="pdf.php?paket=<?php echo urlencode($package['code']); ?>">⬇️ Download PDF Soal</a>
+  </div></div>
+</div>
+<?php endif; ?>
 <?php include __DIR__ . '/includes/footer.php'; ?>

@@ -1194,8 +1194,34 @@
 
     @media (min-width: 992px) {
         body.paket-preview.paket-dock .app-container {
-            max-width: 1140px;
+            max-width: 1180px;
         }
+
+        body.paket-preview.content-page .app-container {
+            max-width: 1200px;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        body.paket-preview.content-page .app-container {
+            max-width: 1360px;
+        }
+    }
+
+    @media (min-width: 1400px) {
+        body.paket-preview.paket-dock .app-container {
+            max-width: 1360px;
+        }
+        body.paket-preview.content-page .app-container {
+            max-width: 1460px;
+        }
+    }
+
+    body.paket-preview.content-page.reading-focus-mode .app-container {
+        max-width: 1040px;
+    }
+
+    @media (min-width: 992px) {
 
         body.paket-preview.paket-dock .paket-dock-layout {
             display: flex;
@@ -1861,6 +1887,25 @@ body.paket-preview .paket-sheet > .custom-card:nth-of-type(3) { animation-delay:
     line-height: 1.4;
 }
 
+.materi-container .card-body > h2:first-child,
+.materi-container .card > .card-body > h2 {
+    margin-top: 0 !important;
+    margin-bottom: 0.75rem !important;
+}
+
+@media (max-width: 767.98px) {
+    .richtext-content h2 {
+        font-size: 1.08rem;
+        margin-top: 1rem;
+        margin-bottom: 0.65rem;
+        padding: 7px 12px;
+    }
+
+    .materi-container .materi-header {
+        margin-bottom: 0.75rem !important;
+    }
+}
+
 [data-bs-theme="dark"] .richtext-content h2 {
     color: #38bdf8;
     border-left-color: #38bdf8;
@@ -1989,9 +2034,13 @@ body.paket-preview .paket-sheet > .custom-card:nth-of-type(3) { animation-delay:
     color: #0369a1;
     margin-top: 0.75rem;
     margin-bottom: 0.35rem;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    display: block;
+    line-height: 1.5;
+}
+
+.math-step-title i {
+    margin-right: 4px;
+    vertical-align: -1px;
 }
 
 [data-bs-theme="dark"] .math-step-title {
@@ -2006,9 +2055,20 @@ body.paket-preview .paket-sheet > .custom-card:nth-of-type(3) { animation-delay:
     color: #166534;
     border-radius: 6px;
     font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    display: block;
+    max-width: 100%;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+.math-final-answer i {
+    margin-right: 4px;
+    vertical-align: -1px;
+}
+
+.math-formula-spotlight .katex,
+.math-final-answer .katex {
+    white-space: nowrap;
 }
 
 [data-bs-theme="dark"] .math-final-answer {
@@ -2166,7 +2226,30 @@ body.front-page .package-card-pro:hover .package-card-action {
 /* KaTeX Enhancements & Responsive Display */
 .katex {
     font-size: 1.08em;
-    text-rendering: auto;
+    text-rendering: geometricPrecision;
+    -webkit-font-smoothing: antialiased;
+}
+
+.katex-display .katex {
+    font-size: 18px;
+}
+
+@media (max-width: 767.98px) {
+    .katex-display .katex {
+        font-size: 13px !important;
+    }
+    .math-formula-spotlight .katex-display .katex {
+        font-size: 12.5px !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .katex-display .katex {
+        font-size: 12px !important;
+    }
+    .math-formula-spotlight .katex-display .katex {
+        font-size: 11.5px !important;
+    }
 }
 
 .katex-display {
@@ -2188,6 +2271,166 @@ body.front-page .package-card-pro:hover .package-card-action {
 
 [data-bs-theme="dark"] .katex-display::-webkit-scrollbar-thumb {
     background: #475569;
+}
+
+/* ====== Mobile Comfort & Zero-Overflow Reading (paket.php & post.php) ====== */
+body.paket-preview .paket-dock-main,
+body.paket-preview .paket-sheet,
+body.paket-preview .custom-card,
+body.paket-preview .richtext-content,
+body.paket-preview .materi-container,
+body.paket-preview .opsi-content {
+    max-width: 100%;
+    min-width: 0;
+}
+
+body.paket-preview .richtext-content table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+body.paket-preview .richtext-content svg:not(.katex *),
+body.paket-preview .richtext-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+body.paket-preview .katex svg {
+    max-width: none !important;
+    height: inherit !important;
+}
+
+@media (max-width: 767.98px) {
+    /* Perkecil padding bertumpuk agar area baca luas & nyaman di HP */
+    body.paket-preview .app-container,
+    body.paket-preview .container-xl {
+        padding-left: 0.6rem !important;
+        padding-right: 0.6rem !important;
+    }
+
+    body.paket-preview .oke {
+        padding: 0.65rem !important;
+    }
+
+    body.paket-preview .materi-container .card-body.p-4 {
+        padding: 0.85rem !important;
+    }
+
+    body.paket-preview .materi-container .materi-header.p-4 {
+        padding: 1rem !important;
+    }
+
+    body.paket-preview .materi-container .materi-header .h3 {
+        font-size: 1.15rem !important;
+        line-height: 1.35;
+    }
+
+    body.paket-preview .math-concept-card,
+    body.paket-preview .math-formula-spotlight,
+    body.paket-preview .math-problem-box,
+    body.paket-preview .math-solution-box,
+    body.paket-preview .math-example-body {
+        padding: 0.75rem !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    body.paket-preview .math-example-header {
+        padding: 0.65rem 0.75rem !important;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        font-size: 0.9rem;
+    }
+
+    body.paket-preview .solution-collapsible summary {
+        padding: 0.7rem 0.85rem !important;
+        font-size: 0.9rem;
+    }
+
+    body.paket-preview .solution-collapsible .solution-content {
+        padding: 0.85rem !important;
+    }
+
+    /* Kop Header ringkas & hemat ruang di layar HP */
+    body.paket-preview .kop-header {
+        padding: 10px 8px !important;
+        margin-bottom: 10px !important;
+    }
+
+    body.paket-preview .kop-header .container-kop {
+        flex-direction: row !important;
+        gap: 10px !important;
+        text-align: left !important;
+    }
+
+    body.paket-preview .kop-header .logo-svg {
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 10px !important;
+    }
+
+    body.paket-preview .kop-header .text-area {
+        text-align: left !important;
+        min-width: 0;
+    }
+
+    body.paket-preview .kop-header .brand-name {
+        font-size: 20px !important;
+    }
+
+    body.paket-preview .kop-header .slogan {
+        font-size: 11px !important;
+        margin: 2px 0 1px !important;
+    }
+
+    body.paket-preview .kop-header .jenjang-pendidikan {
+        font-size: 9.5px !important;
+    }
+
+    /* Tipografi nyaman dibaca di HP */
+    body.paket-preview .richtext-content {
+        font-size: 0.94rem;
+        line-height: 1.65;
+    }
+
+    body.paket-preview .katex {
+        font-size: 1em;
+    }
+
+    body.paket-preview .katex-display {
+        margin: 0.65rem 0 !important;
+        padding: 0.35rem 0.1rem;
+    }
+
+    /* Opsi pilihan ganda & navigasi bawah rapi di HP */
+    body.paket-preview .opsi-row {
+        gap: 8px;
+    }
+
+    body.paket-preview .opsi-content {
+        overflow-x: auto;
+    }
+
+    body.paket-preview .tabler-page-nav-grid {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: space-between;
+    }
+
+    body.paket-preview .tabler-page-nav-slot {
+        flex: 1 1 auto;
+    }
+
+    body.paket-preview .tabler-page-nav-slot .nav-action-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.5rem 0.65rem;
+        font-size: 0.85rem;
+    }
 }
 
 

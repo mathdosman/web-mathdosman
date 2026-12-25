@@ -104,6 +104,18 @@ try {
 // Form state (defaults from DB, overridden by POST)
 $subjectId = (int)($package['subject_id'] ?? 0);
 $materi = (string)($package['materi'] ?? '');
+$categoryOptions = [];
+$categoryId = 0;
+try {
+    $catsRaw = $pdo->query('SELECT c.id, c.parent_id, c.name, p.name AS parent_name FROM categories c LEFT JOIN categories p ON p.id = c.parent_id WHERE c.is_active = 1 ORDER BY COALESCE(c.parent_id, c.id), c.parent_id IS NOT NULL, c.`order`, c.id')->fetchAll(PDO::FETCH_ASSOC);
+    foreach ($catsRaw as $cr) {
+        $lbl = !empty($cr['parent_name']) ? ($cr['parent_name'] . ' > ' . $cr['name']) : $cr['name'];
+        $categoryOptions[] = ['id' => (int)$cr['id'], 'label' => $lbl];
+    }
+} catch (Throwable $e) {
+    $categoryOptions = [];
+}
+$categoryId = isset($_POST['category_id']) ? (int)$_POST['category_id'] : (int)($package['category_id'] ?? 0);
 $submateri = (string)($package['submateri'] ?? '');
 $codeInput = (string)($package['code'] ?? '');
 $name = (string)($package['name'] ?? '');
@@ -277,11 +289,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 try {
                     $stmt = $pdo->prepare('UPDATE packages
-                        SET name = :n, subject_id = :sid, materi = :m, submateri = :sm, description = :d, status = :s, published_at = :pa, intro_content_id = :cid
+                        SET name = :n, subject_id = :sid, category_id = :catid, materi = :m, submateri = :sm, description = :d, status = :s, published_at = :pa, intro_content_id = :cid
                         WHERE id = :id');
                     $stmt->execute([
                         ':n' => $name,
                         ':sid' => $subjectId,
+                        ':catid' => ($categoryId > 0 ? $categoryId : null),
                         ':m' => ($materi === '' ? null : $materi),
                         ':sm' => ($submateri === '' ? null : $submateri),
                         ':d' => ($description === '' ? null : $description),
@@ -293,11 +306,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } catch (PDOException $e) {
                     // Backward compatible if intro_content_id doesn't exist.
                     $stmt = $pdo->prepare('UPDATE packages
-                        SET name = :n, subject_id = :sid, materi = :m, submateri = :sm, description = :d, status = :s, published_at = :pa
+                        SET name = :n, subject_id = :sid, category_id = :catid, materi = :m, submateri = :sm, description = :d, status = :s, published_at = :pa
                         WHERE id = :id');
                     $stmt->execute([
                         ':n' => $name,
                         ':sid' => $subjectId,
+                        ':catid' => ($categoryId > 0 ? $categoryId : null),
                         ':m' => ($materi === '' ? null : $materi),
                         ':sm' => ($submateri === '' ? null : $submateri),
                         ':d' => ($description === '' ? null : $description),
@@ -404,6 +418,18 @@ include __DIR__ . '/../includes/header.php';
                         </div>
                     </div>
 
+                    <div class="mb-3 mt-2">
+                        <label class="form-label small">Kategori Portal (Tampilan Publik)</label>
+                        <select name="category_id" class="form-select form-select-sm">
+                            <option value="0">-- Pilih Kategori Portal --</option>
+                            <?php foreach ($categoryOptions as $co): ?>
+                                <option value="<?php echo (int)$co['id']; ?>" <?php echo ($categoryId === (int)$co['id']) ? 'selected' : ''; ?>>
+                                    <?php echo htmlspecialchars($co['label']); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <div class="form-text small">Menentukan di kategori mana paket soal ini tampil pada halaman depan / portal.</div>
+                    </div>
                     <div class="mb-3 mt-2">
                         <label class="form-label small">Deskripsi</label>
                         <textarea name="description" class="form-control form-control-sm" rows="6"><?php echo htmlspecialchars($description); ?></textarea>

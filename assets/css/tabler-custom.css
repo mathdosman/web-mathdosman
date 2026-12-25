@@ -4,11 +4,11 @@
    Applied globally across Admin, Public Portal, and Student Area
    ============================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 /* --- 1. Global Tabler Color Tokens & Foundations --- */
 :root {
-    --tblr-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --tblr-font-sans: 'Cambria Math', 'Cambria', 'STIX Two Text', Georgia, serif;
     --tblr-font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     
     --bs-body-font-family: var(--tblr-font-sans);
@@ -550,4 +550,182 @@ body.admin-layout .app-navbar .dropdown-toggle {
 body.admin-layout .app-navbar .dropdown-toggle:hover {
     background-color: rgba(255, 255, 255, 0.18) !important;
     border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ==========================================================================
+   Modern Breadcrumb Trail (Halaman Publik / Front-End)
+   ========================================================================== */
+body:not(.admin-layout) .breadcrumb {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.4rem;
+    max-width: 100%;
+    padding: 0.4rem 0.75rem;
+    background-color: var(--tblr-bg-surface-secondary, #f8fafc);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 0.85rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+body:not(.admin-layout) .breadcrumb .breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    padding-left: 0;
+}
+
+body:not(.admin-layout) .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    float: none;
+    content: "\203A" / "";
+    color: #94a3b8;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    padding-right: 0.4rem;
+}
+
+body:not(.admin-layout) .breadcrumb .breadcrumb-item > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.5rem;
+    color: #1d4ed8;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+body:not(.admin-layout) .breadcrumb .breadcrumb-item > a:hover {
+    background-color: rgba(37, 99, 235, 0.1);
+    color: #1e40af;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body:not(.admin-layout) .breadcrumb .breadcrumb-item > a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+    position: relative;
+    z-index: 1;
+}
+
+body:not(.admin-layout) .breadcrumb .breadcrumb-item.active,
+body:not(.admin-layout) .breadcrumb .breadcrumb-item[aria-current="page"] {
+    padding: 0.2rem 0.35rem;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    body:not(.admin-layout) .breadcrumb {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.8125rem;
+        border-radius: 0.75rem;
+    }
+    body:not(.admin-layout) .breadcrumb .breadcrumb-item > a {
+        padding: 0.2rem 0.4rem;
+    }
+}
+
+[data-bs-theme="dark"] body:not(.admin-layout) .breadcrumb {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+}
+
+[data-bs-theme="dark"] body:not(.admin-layout) .breadcrumb .breadcrumb-item > a {
+    color: #93c5fd;
+}
+
+[data-bs-theme="dark"] body:not(.admin-layout) .breadcrumb .breadcrumb-item > a:hover {
+    background-color: rgba(147, 197, 253, 0.14);
+    color: #dbeafe;
+}
+
+[data-bs-theme="dark"] body:not(.admin-layout) .breadcrumb .breadcrumb-item.active,
+[data-bs-theme="dark"] body:not(.admin-layout) .breadcrumb .breadcrumb-item[aria-current="page"] {
+    color: #f8fafc;
+}
+
+@media (forced-colors: active) {
+    body:not(.admin-layout) .breadcrumb {
+        border: 1px solid CanvasText;
+    }
+    body:not(.admin-layout) .breadcrumb .breadcrumb-item.active,
+    body:not(.admin-layout) .breadcrumb .breadcrumb-item[aria-current="page"] {
+        text-decoration: underline;
+    }
+}
+
+/* ==========================================================================
+   Skala Tipografi Responsif Halaman Publik (Nyaman di Layar HP)
+   ========================================================================== */
+body:not(.admin-layout) .page-body h1,
+body:not(.admin-layout) .page-body .h1 {
+    font-size: clamp(1.25rem, 1.05rem + 1.4vw, 1.85rem);
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+body:not(.admin-layout) .page-body .display-6 {
+    font-size: clamp(1.3rem, 1.1rem + 1.5vw, 2.1rem);
+    line-height: 1.22;
+    text-wrap: balance;
+}
+
+body:not(.admin-layout) .page-body h2,
+body:not(.admin-layout) .page-body .h2 {
+    font-size: clamp(1.1rem, 1rem + 0.7vw, 1.45rem);
+    line-height: 1.3;
+}
+
+body:not(.admin-layout) .page-body h3,
+body:not(.admin-layout) .page-body .h3 {
+    font-size: clamp(1.02rem, 0.96rem + 0.45vw, 1.25rem);
+    line-height: 1.32;
+}
+
+body:not(.admin-layout) .page-body .lead {
+    font-size: clamp(0.9rem, 0.85rem + 0.35vw, 1.08rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+@media (max-width: 575.98px) {
+    body:not(.admin-layout) .page-body .fs-5:not(i):not(.ti):not(.bi) {
+        font-size: 0.95rem !important;
+        line-height: 1.5;
+    }
+    body:not(.admin-layout) .page-body .fs-4:not(i):not(.ti):not(.bi) {
+        font-size: 1.05rem !important;
+        line-height: 1.35;
+    }
+}
+
+/* ==========================================================================
+   Font Global Cambria Math & Penjelasan Rumus (.math-formula-spotlight)
+   ========================================================================== */
+body {
+    font-family: var(--bs-body-font-family);
+}
+
+.math-formula-spotlight .small,
+.math-formula-spotlight .fw-bold {
+    font-size: clamp(0.86rem, 0.8rem + 0.25vw, 1rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em;
+    color: #0f766e !important;
+}
+
+[data-bs-theme="dark"] .math-formula-spotlight .small,
+[data-bs-theme="dark"] .math-formula-spotlight .fw-bold {
+    color: #5eead4 !important;
+}
+
+.math-formula-spotlight .katex,
+.math-formula-spotlight .katex-display .katex {
+    font-size: clamp(1.12rem, 1.02rem + 0.45vw, 1.32rem) !important;
 }

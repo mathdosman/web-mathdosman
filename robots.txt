@@ -1,6 +1,4 @@
 User-agent: *
-
-# Izinkan pengindeksan halaman publik
 Allow: /
 
 # Blokir area privat & internal
@@ -11,9 +9,4 @@ Disallow: /logs/
 Disallow: /scripts/
 Disallow: /vendor/
 
-# File iklan
-# Google akan otomatis membaca ads.txt di akar domain
-
-# Lokasi sitemap (dinamis via sitemap.php)
-# Gunakan base URL lengkap jika perlu
-Sitemap: /sitemap.php
+Sitemap: https://mathdosman.my.id/sitemap.php

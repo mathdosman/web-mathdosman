@@ -118,12 +118,12 @@ $isStudentExamPage = $isStudentArea && in_array($currentPage, ['assignment_view.
 // - Bisa dimatikan per-halaman dengan set $disable_adsense = true sebelum include header.php.
 $disable_adsense = !empty($disable_adsense) || $isAdminArea || $isSiswaAdminArea || $isStudentExamPage;
 
-// MathJax (LaTeX rendering)
-// Default: aktif di hampir semua halaman yang menampilkan konten.
+// MathJax / KaTeX (LaTeX rendering)
+// Default: nonaktif secara global (homepage tidak memuat), hanya aktif kondisional di halaman baca artikel (posts/show)
 if (isset($use_mathjax)) {
     $use_mathjax = !empty($use_mathjax);
 } else {
-    $use_mathjax = true;
+    $use_mathjax = false;
 }
 
 $isFrontArea = false;
@@ -222,10 +222,12 @@ try {
     $placeholderLogoFile = __DIR__ . '/../assets/img/brand-mathdosman-placeholder.svg';
 
     if (is_file($iconFile)) {
-        $brandLogoPath = $base_url . '/assets/img/icon.svg';
+        $brandLogoPath = function_exists('asset_url')
+            ? asset_url('assets/img/icon.svg', (string)$base_url)
+            : ($base_url . '/assets/img/icon.svg?v=' . @filemtime($iconFile));
         $faviconPath = is_file($faviconFile)
-            ? ($base_url . '/assets/img/favicon.svg')
-            : ($base_url . '/assets/img/icon.svg');
+            ? (function_exists('asset_url') ? asset_url('assets/img/favicon.svg', (string)$base_url) : ($base_url . '/assets/img/favicon.svg?v=' . @filemtime($faviconFile)))
+            : $brandLogoPath;
     } elseif (is_file($placeholderLogoFile)) {
         $brandLogoPath = $base_url . '/assets/img/brand-mathdosman-placeholder.svg';
         $faviconPath = $base_url . '/assets/img/brand-mathdosman-placeholder.svg';
@@ -265,19 +267,43 @@ if ($meta_og_type === '') {
     $meta_og_type = 'website';
 }
 if ($meta_og_image === '') {
-    $meta_og_image = $baseForMeta . '/assets/img/icon.svg';
+    $meta_og_image = $baseForMeta . '/assets/img/logo_mathdosman_1024.png';
+}
+
+$meta_keywords_str = '';
+if (isset($meta_keywords)) {
+    if (is_array($meta_keywords)) {
+        $meta_keywords_str = implode(', ', array_filter(array_map('trim', $meta_keywords)));
+    } elseif (is_string($meta_keywords)) {
+        $meta_keywords_str = trim($meta_keywords);
+    }
 }
 
 $meta_url = '';
-try {
-    $req = (string)($_SERVER['REQUEST_URI'] ?? '');
-    if ($req !== '') {
-        // Remove query string for canonical URL
-        $req = strtok($req, '?');
-        $meta_url = $baseForMeta . $req;
+if (isset($canonicalUrl) && is_string($canonicalUrl) && trim($canonicalUrl) !== '') {
+    $meta_url = trim($canonicalUrl);
+} elseif (isset($canonical_url) && is_string($canonical_url) && trim($canonical_url) !== '') {
+    $meta_url = trim($canonical_url);
+} else {
+    try {
+        $req = (string)($_SERVER['REQUEST_URI'] ?? '');
+        if ($req !== '') {
+            $pathOnly = (string)strtok($req, '?');
+            $qs = (string)parse_url($req, PHP_URL_QUERY);
+            $keep = [];
+            if ($qs !== '') {
+                parse_str($qs, $parsed);
+                foreach (['slug', 'code'] as $k) {
+                    if (isset($parsed[$k]) && is_string($parsed[$k]) && trim($parsed[$k]) !== '') {
+                        $keep[$k] = trim($parsed[$k]);
+                    }
+                }
+            }
+            $meta_url = $baseForMeta . $pathOnly . ($keep ? ('?' . http_build_query($keep)) : '');
+        }
+    } catch (Throwable $e) {
+        $meta_url = '';
     }
-} catch (Throwable $e) {
-    $meta_url = '';
 }
 ?>
 <!DOCTYPE html>
@@ -320,9 +346,20 @@ try {
             } else if (stored === 'system') {
                 theme = preferred;
             } else {
-                theme = preferred;
+                theme = 'light';
             }
             document.documentElement.setAttribute('data-bs-theme', theme);
+            window.__syncThemeLogo = function(isDark) {
+                document.querySelectorAll('img[src*="icon.svg"], img[src*="icon-dark.svg"]').forEach(function(img) {
+                    if (img.hasAttribute('data-static-logo')) return;
+                    var src = img.getAttribute('src') || '';
+                    var next = isDark ? src.replace('icon.svg', 'icon-dark.svg') : src.replace('icon-dark.svg', 'icon.svg');
+                    if (next !== src) img.setAttribute('src', next);
+                });
+            };
+            if (theme === 'dark') {
+                document.addEventListener('DOMContentLoaded', function() { window.__syncThemeLogo(true); });
+            }
         })();
     </script>
     <?php if (!empty($faviconPath)): ?>
@@ -336,6 +373,9 @@ try {
     <?php endif; ?>
     <meta name="author" content="<?php echo htmlspecialchars($meta_author); ?>">
     <meta name="robots" content="<?php echo htmlspecialchars($meta_robots); ?>">
+    <?php if ($meta_keywords_str !== ''): ?>
+        <meta name="keywords" content="<?php echo htmlspecialchars($meta_keywords_str); ?>">
+    <?php endif; ?>
     <meta name="language" content="Indonesian">
     <meta name="revisit-after" content="7 days">
 
@@ -351,8 +391,8 @@ try {
     <?php endif; ?>
     <?php if ($meta_og_image !== ''): ?>
         <meta property="og:image" content="<?php echo htmlspecialchars($meta_og_image); ?>">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
+        <meta property="og:image:width" content="1024">
+        <meta property="og:image:height" content="1024">
         <meta property="og:image:alt" content="<?php echo htmlspecialchars($meta_og_title); ?>">
     <?php endif; ?>
 
@@ -455,10 +495,143 @@ try {
                 {left: '\\(', right: '\\)', display: false}
             ];
 
+            window.__normalizeLegacyMath = function(rootEl) {
+                if (!rootEl || !document.createTreeWalker) return;
+                var skipTags = { SCRIPT: 1, NOSCRIPT: 1, STYLE: 1, TEXTAREA: 1, PRE: 1, CODE: 1 };
+                var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+                    acceptNode: function(node) {
+                        var p = node.parentElement;
+                        while (p && p !== rootEl) {
+                            if (skipTags[p.tagName] || p.classList.contains('katex') || p.classList.contains('no-katex') || p.classList.contains('no-mathjax')) {
+                                return NodeFilter.FILTER_REJECT;
+                            }
+                            p = p.parentElement;
+                        }
+                        return NodeFilter.FILTER_ACCEPT;
+                    }
+                });
+                var nodes = [];
+                var cur;
+                while ((cur = walker.nextNode())) {
+                    if (cur.nodeValue && (cur.nodeValue.indexOf('\\begin{align') !== -1 || cur.nodeValue.indexOf('\\frac') !== -1 || cur.nodeValue.indexOf('\\log') !== -1 || cur.nodeValue.indexOf('\\[') !== -1 || cur.nodeValue.indexOf('$$') !== -1 || cur.nodeValue.indexOf('=') !== -1)) {
+                        nodes.push(cur);
+                    }
+                }
+                nodes.forEach(function(n) {
+                    var txt = n.nodeValue;
+                    if (txt.indexOf('\\begin{align') !== -1) {
+                        txt = txt.replace(/\\begin\{align\*?\}/g, '\\begin{aligned}');
+                        txt = txt.replace(/\\end\{align\*?\}/g, '\\end{aligned}');
+                        txt = txt.replace(/\\\(\s*(?:\\displaystyle\s*)?\\begin\{aligned\}([\s\S]*?)\\end\{aligned\}\s*\\\)/g, '\\[\\begin{aligned}$1\\end{aligned}\\]');
+                        txt = txt.replace(/(^|[^$])\$\s*(?:\\displaystyle\s*)?\\begin\{aligned\}([\s\S]*?)\\end\{aligned\}\s*\$(?!\$)/g, '$1\\[\\begin{aligned}$2\\end{aligned}\\]');
+                        txt = txt.replace(/(\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$)|\\begin\{aligned\}([\s\S]*?)\\end\{aligned\}/g, function(m, delimited, inner) {
+                            if (delimited) return delimited;
+                            return '\\[\\begin{aligned}' + inner + '\\end{aligned}\\]';
+                        });
+                    }
+                    // Ubah \frac inline (yang bukan di dalam pangkat/subskrip ^ atau _) menjadi \dfrac agar ukurannya sama besar dengan teks biasa
+                    if (txt.indexOf('\\frac') !== -1) {
+                        txt = txt.replace(/\\\(([\s\S]*?)\\\)/g, function(m, inner) {
+                            var updated = inner.replace(/(^|[^\^_{])\\frac\b/g, '$1\\dfrac');
+                            return '\\(' + updated + '\\)';
+                        });
+                        txt = txt.replace(/(^|[^$])\$([^$\n]+?)\$(?!\$)/g, function(m, pre, inner) {
+                            var updated = inner.replace(/(^|[^\^_{])\\frac\b/g, '$1\\dfrac');
+                            return pre + '$' + updated + '$';
+                        });
+                    }
+                    // Perbaiki penulisan logaritma gaya MathJax (^a \log b) menjadi KaTeX ({}^a \log b)
+                    if (txt.indexOf('\\log') !== -1) {
+                        txt = txt.replace(/(^|[\s=+\-(,;:{$&|]|\\;|\\,|\\:|\\quad|\\qquad)\^([0-9a-zA-Z]|\{(?:[^{}]|\{[^}]*\})+\})\s*\\log\b/g, '$1{}^$2\\log');
+                    }
+                    // Pecah otomatis equation panjang (>= 2 tanda '=' di level terluar) menjadi \begin{aligned} bertingkat
+                    if (txt.indexOf('=') !== -1) {
+                        var splitTopLevelEq = function(expr, minLen, disallowComma) {
+                            if (!expr || expr.length <= minLen || expr.indexOf('\\begin{') !== -1) return null;
+                            if (disallowComma && (expr.indexOf('\\implies') !== -1 || expr.indexOf('\\iff') !== -1 || expr.indexOf('\\Rightarrow') !== -1)) return null;
+                            var depth = 0, parts = [], start = 0;
+                            for (var i = 0; i < expr.length; i++) {
+                                var ch = expr[i];
+                                if (ch === '\\' && i + 1 < expr.length) { i++; continue; }
+                                if (ch === '{') depth++;
+                                else if (ch === '}' && depth > 0) depth--;
+                                else if (disallowComma && depth === 0 && (ch === ',' || ch === ';')) return null;
+                                else if (ch === '=' && depth === 0) {
+                                    var prev = i > 0 ? expr[i - 1] : '';
+                                    if (prev !== '<' && prev !== '>' && prev !== '!' && prev !== ':' && prev !== '&') {
+                                        parts.push(expr.slice(start, i).trim());
+                                        start = i + 1;
+                                    }
+                                }
+                            }
+                            parts.push(expr.slice(start).trim());
+                            if (parts.length < 3) return null;
+                            var out = parts[0] + ' &= ' + parts[1];
+                            for (var j = 2; j < parts.length; j++) {
+                                if (parts[j] !== '') out += ' \\\\ &= ' + parts[j];
+                            }
+                            return '\\begin{aligned} ' + out + ' \\end{aligned}';
+                        };
+                        txt = txt.replace(/\\\[([\s\S]*?)\\\]/g, function(m, inner) {
+                            var aligned = splitTopLevelEq(inner.trim(), 42, false);
+                            return aligned ? '\\[' + aligned + '\\]' : m;
+                        });
+                        txt = txt.replace(/\$\$([\s\S]*?)\$\$/g, function(m, inner) {
+                            var aligned = splitTopLevelEq(inner.trim(), 42, false);
+                            return aligned ? '\\[' + aligned + '\\]' : m;
+                        });
+                        txt = txt.replace(/\\\(([\s\S]*?)\\\)/g, function(m, inner) {
+                            var aligned = splitTopLevelEq(inner.trim(), 34, true);
+                            return aligned ? '\\[' + aligned + '\\]' : m;
+                        });
+                        txt = txt.replace(/(^|[^$])\$([^$\r\n]+?)\$(?!\$)/g, function(m, pre, inner) {
+                            var aligned = splitTopLevelEq(inner.trim(), 34, true);
+                            return aligned ? pre + '\\[' + aligned + '\\]' : m;
+                        });
+                    }
+                    n.nodeValue = txt;
+                });
+            };
+
+            window.__fitKatexToWidth = function(rootEl) {
+                var scope = rootEl || document;
+                var runFit = function() {
+                    var displays = scope.querySelectorAll('.katex-display');
+                    displays.forEach(function(kd) {
+                        var k = kd.querySelector('.katex');
+                        if (!k) return;
+                        k.style.removeProperty('font-size');
+                        var avail = kd.clientWidth - 6;
+                        var kh = k.querySelector('.katex-html');
+                        var contentW = Math.max(kd.scrollWidth, k.scrollWidth, kh ? kh.scrollWidth : 0);
+                        if (avail > 0 && contentW > avail) {
+                            var ratio = avail / contentW;
+                            if (ratio < 0.42) ratio = 0.42;
+                            var computed = parseFloat(window.getComputedStyle(k).fontSize) || 16;
+                            k.style.setProperty('font-size', (computed * ratio).toFixed(2) + 'px', 'important');
+                        }
+                    });
+                };
+                runFit();
+                if (window.requestAnimationFrame) {
+                    window.requestAnimationFrame(runFit);
+                }
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(runFit).catch(function(){});
+                }
+            };
+
+            document.addEventListener('shown.bs.collapse', function(ev) {
+                if (window.__fitKatexToWidth && ev && ev.target) {
+                    window.__fitKatexToWidth(ev.target);
+                }
+            });
+
             window.renderMath = function(targetElement) {
-                var el = targetElement || document.body;
+                var el = targetElement || document.getElementById('article-content') || document.querySelector('.richtext-content');
                 if (window.renderMathInElement && el) {
                     try {
+                        window.__normalizeLegacyMath(el);
                         window.renderMathInElement(el, {
                             delimiters: window.__katexDelimiters,
                             ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
@@ -467,6 +640,9 @@ try {
                             errorColor: '#cc0000',
                             strict: false
                         });
+                        if (window.__fitKatexToWidth) {
+                            window.__fitKatexToWidth(el);
+                        }
                     } catch (e) {
                         console.warn('KaTeX render error:', e);
                     }
@@ -474,12 +650,20 @@ try {
             };
 
             window.__runKaTeX = function() {
-                if (document.readyState === 'loading') {
-                    document.addEventListener('DOMContentLoaded', function() {
+                var run = function() {
+                    var article = document.getElementById('article-content');
+                    var quiz = document.getElementById('latihan-soal-content');
+                    if (article || quiz) {
+                        if (article) window.renderMath(article);
+                        if (quiz) window.renderMath(quiz);
+                    } else if (document.querySelector('.paket-sheet') || document.querySelector('.richtext-content') || document.body.classList.contains('assignment-view')) {
                         window.renderMath(document.body);
-                    });
+                    }
+                };
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', run);
                 } else {
-                    window.renderMath(document.body);
+                    run();
                 }
             };
 
@@ -543,7 +727,7 @@ if ($useAdminSidebar) {
         </div>
     <?php endif; ?>
     <?php if (!$disable_navbar): ?>
-        <nav class="navbar navbar-expand-lg bg-body-tertiary mb-4 app-navbar border-bottom">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary mb-2 mb-md-3 app-navbar border-bottom">
             <div class="<?php echo $useSidebar ? 'container-fluid' : 'container'; ?>">
                 <?php if ($useSidebar && !$useStudentSidebar): ?>
                     <button class="btn btn-outline-secondary me-2" type="button" id="sidebarToggle" aria-controls="adminSidebar" aria-label="Toggle sidebar">
@@ -607,50 +791,62 @@ if ($useAdminSidebar) {
                 </div>
                 <div class="<?php echo $has_navbar_menu ? 'collapse navbar-collapse' : 'navbar-collapse'; ?>" id="navbarNav">
                     <?php if (!$useSidebar): ?>
-                        <ul class="navbar-nav me-auto">
+                        <ul class="navbar-nav me-auto ms-lg-3 gap-lg-1">
                             <li class="nav-item">
                                 <?php $isActive = ($currentPage === '' || $currentPage === 'index.php'); ?>
-                                <a class="nav-link<?php echo $isActive ? ' active' : ''; ?>" href="<?php echo $base_url; ?>/index.php" <?php echo $isActive ? ' aria-current="page"' : ''; ?>>
+                                <a class="nav-link px-lg-2.5 rounded-3<?php echo $isActive ? ' active fw-semibold' : ''; ?>" href="<?php echo $base_url; ?>/index.php" <?php echo $isActive ? ' aria-current="page"' : ''; ?>>
                                     <i class="ti ti-home me-1"></i> Beranda
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <?php $isActive = ($currentPage === 'daftar-isi.php'); ?>
-                                <a class="nav-link<?php echo $isActive ? ' active' : ''; ?>" href="<?php echo $base_url; ?>/daftar-isi.php" <?php echo $isActive ? ' aria-current="page"' : ''; ?>>
+                                <a class="nav-link px-lg-2.5 rounded-3<?php echo $isActive ? ' active fw-semibold' : ''; ?>" href="<?php echo $base_url; ?>/daftar-isi.php" <?php echo $isActive ? ' aria-current="page"' : ''; ?>>
                                     <i class="ti ti-list me-1"></i> Daftar Isi
                                 </a>
                             </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link px-lg-2.5 rounded-3 dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="ti ti-sparkles me-1"></i> Fitur
+                                </a>
+                                <ul class="dropdown-menu shadow-sm border-0 rounded-3">
+                                    <li><a class="dropdown-item" href="<?php echo $base_url; ?>/game/">🎮 Game Matematika</a></li>
+                                    <li><a class="dropdown-item" href="<?php echo $base_url; ?>/kalkulator.php">🧮 Kalkulator</a></li>
+                                    <li><a class="dropdown-item" href="<?php echo $base_url; ?>/simulasi.php">⏱️ Simulasi CAT</a></li>
+                                    <li><a class="dropdown-item" href="<?php echo $base_url; ?>/glosarium.php">📚 Glosarium Rumus</a></li>
+                                    <li><a class="dropdown-item" href="<?php echo $base_url; ?>/lembar-kerja.php">🖨️ Lembar Kerja PDF</a></li>
+                                </ul>
+                            </li>
                             <li class="nav-item">
                                 <?php $isActive = ($currentPage === 'tentang.php'); ?>
-                                <a class="nav-link<?php echo $isActive ? ' active' : ''; ?>" href="<?php echo $base_url; ?>/tentang.php" <?php echo $isActive ? ' aria-current="page"' : ''; ?>>
+                                <a class="nav-link px-lg-2.5 rounded-3<?php echo $isActive ? ' active fw-semibold' : ''; ?>" href="<?php echo $base_url; ?>/tentang.php" <?php echo $isActive ? ' aria-current="page"' : ''; ?>>
                                     <i class="ti ti-info-circle me-1"></i> Tentang
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <?php $isActive = ($currentPage === 'kontak.php'); ?>
-                                <a class="nav-link<?php echo $isActive ? ' active' : ''; ?>" href="<?php echo $base_url; ?>/kontak.php" <?php echo $isActive ? ' aria-current="page"' : ''; ?>>
+                                <a class="nav-link px-lg-2.5 rounded-3<?php echo $isActive ? ' active fw-semibold' : ''; ?>" href="<?php echo $base_url; ?>/kontak.php" <?php echo $isActive ? ' aria-current="page"' : ''; ?>>
                                     <i class="ti ti-mail me-1"></i> Kontak
                                 </a>
                             </li>
-                            <li class="nav-item ms-lg-2 d-flex align-items-center">
-                                <button
-                                    type="button"
-                                    class="btn btn-outline-secondary btn-sm my-2 my-lg-0 md-theme-toggle"
-                                    id="themeToggle"
-                                    aria-label="Ganti tema"
-                                    title="Dark/Light">
-                                    <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
-                                </button>
-                                    <span class="theme-indicator small text-muted ms-2 d-none d-sm-inline">-</span>
-                            </li>
                         </ul>
                     <?php endif; ?>
-                    <ul class="navbar-nav ms-auto">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
                         <?php if (!$useSidebar): ?>
+                            <li class="nav-item d-flex align-items-center">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary btn-sm rounded-circle d-inline-flex align-items-center justify-content-center md-theme-toggle"
+                                    id="themeToggle"
+                                    style="width: 34px; height: 34px; padding: 0;"
+                                    aria-label="Ganti tema"
+                                    title="Ganti Tema (Gelap / Terang)">
+                                    <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+                                </button>
+                            </li>
                             <?php if ($isStudent): ?>
-                                <li class="nav-item dropdown me-2">
-                                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                        Siswa
+                                <li class="nav-item dropdown">
+                                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-3 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="ti ti-user me-1"></i>Siswa
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end">
                                         <li>
@@ -670,8 +866,11 @@ if ($useAdminSidebar) {
                                     </ul>
                                 </li>
                             <?php else: ?>
-                                <li class="nav-item me-2">
-                                    <a class="btn btn-outline-secondary btn-sm px-3 py-1 rounded-pill" href="<?php echo $base_url; ?>/siswa/login.php">Login Siswa</a>
+                                <li class="nav-item">
+                                    <a class="btn btn-outline-primary btn-sm px-3 py-1.5 rounded-pill fw-semibold d-inline-flex align-items-center gap-1" href="<?php echo $base_url; ?>/siswa/login.php">
+                                        <i class="ti ti-login"></i>
+                                        <span>Login Siswa</span>
+                                    </a>
                                 </li>
                             <?php endif; ?>
                         <?php endif; ?>

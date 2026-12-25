@@ -46,7 +46,7 @@ include __DIR__ . '/includes/header.php';
                         <!-- Gambar Besar Logo Showcase -->
                         <div class="col-12 col-lg-5 text-center">
                             <div class="logo-hero-frame p-3 p-sm-4 mx-auto" style="max-width: 320px; background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(7, 15, 38, 0.6) 70%); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 28px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);">
-                                <img src="<?php echo htmlspecialchars((string)$base_url); ?>/assets/img/icon.svg"
+                                <img src="<?php echo htmlspecialchars(asset_url('assets/img/icon.svg', (string)$base_url)); ?>"
                                      alt="Logo MATHDOSMAN"
                                      class="img-fluid rounded-4 transition-all"
                                      style="max-width: 260px; filter: drop-shadow(0 12px 24px rgba(2, 132, 199, 0.45));"
@@ -76,7 +76,7 @@ include __DIR__ . '/includes/header.php';
                         <div class="col-12 col-md-6">
                             <div class="p-4 rounded-4 border bg-white text-dark h-100 shadow-sm">
                                 <div class="d-flex align-items-center gap-3 mb-3">
-                                    <img src="<?php echo htmlspecialchars((string)$base_url); ?>/assets/img/icon.svg" width="60" height="60" class="rounded-3 shadow-sm" alt="Logo Terang">
+                                    <img src="<?php echo htmlspecialchars(asset_url('assets/img/icon.svg', (string)$base_url)); ?>" width="60" height="60" class="rounded-3 shadow-sm" alt="Logo Terang" data-static-logo="1">
                                     <div>
                                         <div class="fs-4 fw-bolder" style="letter-spacing: -0.02em;">
                                             <span style="color: #0f172a;">MATH</span><span style="color: #0284c7;">DOSMAN</span>
@@ -94,7 +94,7 @@ include __DIR__ . '/includes/header.php';
                         <div class="col-12 col-md-6">
                             <div class="p-4 rounded-4 border h-100 shadow-sm" style="background: #0b1329; border-color: #1e293b !important; color: #ffffff;">
                                 <div class="d-flex align-items-center gap-3 mb-3">
-                                    <img src="<?php echo htmlspecialchars((string)$base_url); ?>/assets/img/icon.svg" width="60" height="60" class="rounded-3 shadow" alt="Logo Gelap" style="box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);">
+                                    <img src="<?php echo htmlspecialchars(asset_url('assets/img/icon-dark.svg', (string)$base_url)); ?>" width="60" height="60" class="rounded-3 shadow" alt="Logo Gelap" data-static-logo="1" style="box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);">
                                     <div>
                                         <div class="fs-4 fw-bolder" style="letter-spacing: -0.02em;">
                                             <span style="color: #ffffff;">MATH</span><span style="color: #38bdf8; text-shadow: 0 0 12px rgba(56, 189, 248, 0.5);">DOSMAN</span>
@@ -114,89 +114,47 @@ include __DIR__ . '/includes/header.php';
             <!-- Bedah Anatomi & Simbolisme -->
             <div class="card border-0 shadow-sm rounded-4 mb-4" id="anatomi-logo">
                 <div class="card-body p-4 p-md-5">
-                    <div class="text-center mb-5">
-                        <span class="badge bg-primary-subtle text-primary px-3 py-1 rounded-pill fw-semibold mb-2">Anatomi Desain</span>
-                        <h2 class="h3 fw-bold mb-2">Simbolisme di Balik Setiap Elemen</h2>
-                        <p class="text-muted small mx-auto" style="max-width: 600px;">
-                            Logo MATHDOSMAN tidak sekadar hiasan grafis, melainkan perwujudan prinsip-prinsip matematika dan visi edukasi terpadu.
+                    <div class="text-center mb-4">
+                        <span class="badge bg-primary-subtle text-primary px-3 py-1 rounded-pill fw-semibold mb-2">Makna Desain</span>
+                        <h2 class="h4 fw-bold mb-2">Tiga Elemen Utama Logo</h2>
+                        <p class="text-muted small mx-auto mb-0" style="max-width: 560px;">
+                            Dirancang sederhana agar tetap tajam, mudah dikenali, dan nyaman dilihat di layar kecil maupun besar.
                         </p>
                     </div>
 
-                    <div class="row g-4">
-                        <!-- Point 1: Monogram M -->
-                        <div class="col-12 col-md-6 col-lg-4">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
                             <div class="p-3.5 rounded-4 border h-100 bg-body-tertiary">
-                                <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-3 p-2 mb-3" style="width: 44px; height: 44px;">
-                                    <i class="ti ti-math fs-3"></i>
+                                <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-3 p-2 mb-3" style="width: 42px; height: 42px;">
+                                    <i class="ti ti-layers-intersect fs-4"></i>
                                 </div>
-                                <h3 class="h6 fw-bold mb-2">1. Monogram Geometris "M"</h3>
+                                <h3 class="h6 fw-bold mb-2">1. Monogram "M" 3 Bidang</h3>
                                 <p class="small text-muted mb-0">
-                                    Mewakili pilar <strong>Mathematics</strong> dan identitas <strong>MathDosman</strong>. Didesain dengan pilar vertikal tegas dan sudut chamfer kemiringan $20^\circ$, mencerminkan keteguhan logika eksak dan sudut pandang analitis yang presisi.
+                                    Huruf <strong>M</strong> (MathDosman) dibentuk dari tiga bidang geometris bergaya lipatan 3D yang tegas, melambangkan keteraturan dan logika matematika.
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Point 2: Delta Prism -->
-                        <div class="col-12 col-md-6 col-lg-4">
+                        <div class="col-12 col-md-4">
                             <div class="p-3.5 rounded-4 border h-100 bg-body-tertiary">
-                                <div class="d-inline-flex align-items-center justify-content-center bg-info text-white rounded-3 p-2 mb-3" style="width: 44px; height: 44px;">
-                                    <i class="ti ti-delta fs-3"></i>
+                                <div class="d-inline-flex align-items-center justify-content-center bg-info text-white rounded-3 p-2 mb-3" style="width: 42px; height: 42px;">
+                                    <i class="ti ti-circle fs-4"></i>
                                 </div>
-                                <h3 class="h6 fw-bold mb-2">2. Prisma Delta (&Delta;) Pengetahuan</h3>
+                                <h3 class="h6 fw-bold mb-2">2. Lingkaran Penghubung</h3>
                                 <p class="small text-muted mb-0">
-                                    Segitiga Delta di puncak tengah melambangkan konsep kalkulus fundamental: diferensial ($\Delta y / \Delta x$), perubahan, dan pertumbuhan bertahap. Bentuknya yang mengarah ke atas menyimbolkan proses belajar yang terus meningkat menuju prestasi puncak.
+                                    Lingkaran tipis di belakang monogram menyatukan ketiga bidang menjadi satu kesatuan yang utuh dan seimbang.
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Point 3: Lintasan Kurva f(x) -->
-                        <div class="col-12 col-md-6 col-lg-4">
+                        <div class="col-12 col-md-4">
                             <div class="p-3.5 rounded-4 border h-100 bg-body-tertiary">
-                                <div class="d-inline-flex align-items-center justify-content-center bg-cyan text-white rounded-3 p-2 mb-3" style="width: 44px; height: 44px; background-color: #06b6d4;">
-                                    <i class="ti ti-chart-arcs fs-3"></i>
+                                <div class="d-inline-flex align-items-center justify-content-center bg-dark text-white rounded-3 p-2 mb-3" style="width: 42px; height: 42px;">
+                                    <i class="ti ti-contrast fs-4"></i>
                                 </div>
-                                <h3 class="h6 fw-bold mb-2">3. Kurva Fungsi &amp; Orbit Kontinu</h3>
+                                <h3 class="h6 fw-bold mb-2">3. Kontras Terang &amp; Gelap</h3>
                                 <p class="small text-muted mb-0">
-                                    Lengkungan dinamis bercahaya di latar belakang menggambarkan grafik fungsi matematika $f(x)$ dan lintasan kalkulus. Bentuk lengkungan yang dinamis mencerminkan fleksibilitas metode belajar yang adaptif bagi semua tingkatan siswa.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Point 4: Squircle Sapphire Badge -->
-                        <div class="col-12 col-md-6 col-lg-4">
-                            <div class="p-3.5 rounded-4 border h-100 bg-body-tertiary">
-                                <div class="d-inline-flex align-items-center justify-content-center bg-dark text-white rounded-3 p-2 mb-3" style="width: 44px; height: 44px;">
-                                    <i class="ti ti-app-window fs-3"></i>
-                                </div>
-                                <h3 class="h6 fw-bold mb-2">4. Wadah Squircle "Midnight Sapphire"</h3>
-                                <p class="small text-muted mb-0">
-                                    Bentuk <em>squircle</em> (perpaduan bujur sangkar dan lingkaran) dengan sudut kurva super-halus memberi kesan aplikasi modern kelas dunia (seperti standar icon Apple &amp; tech modern). Warna biru safir pekat memancarkan kedalaman samudra ilmu pengetahuan.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Point 5: Nexus Diamond -->
-                        <div class="col-12 col-md-6 col-lg-4">
-                            <div class="p-3.5 rounded-4 border h-100 bg-body-tertiary">
-                                <div class="d-inline-flex align-items-center justify-content-center bg-warning text-dark rounded-3 p-2 mb-3" style="width: 44px; height: 44px;">
-                                    <i class="ti ti-diamond fs-3"></i>
-                                </div>
-                                <h3 class="h6 fw-bold mb-2">5. Titik Temu Intan (Nexus Point)</h3>
-                                <p class="small text-muted mb-0">
-                                    Rombus sian di bagian bawah simpul tengah melambangkan <em>nexus</em>: titik temu antara teori matematika murni dan latihan soal kontekstual. Ini juga menyimbolkan konklusi pembuktian rumus (*Quod Erat Demonstrandum*).
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Point 6: Bintang Inspirasi -->
-                        <div class="col-12 col-md-6 col-lg-4">
-                            <div class="p-3.5 rounded-4 border h-100 bg-body-tertiary">
-                                <div class="d-inline-flex align-items-center justify-content-center bg-primary-subtle text-primary rounded-3 p-2 mb-3" style="width: 44px; height: 44px;">
-                                    <i class="ti ti-sparkles fs-3"></i>
-                                </div>
-                                <h3 class="h6 fw-bold mb-2">6. Bintang 4-Sudut (Brilliance Star)</h3>
-                                <p class="small text-muted mb-0">
-                                    Kilauan bintang di sudut kanan atas mencerminkan momen pencerahan <em>(Eureka!)</em> ketika seorang pembelajar berhasil memecahkan soal matematika yang menantang melalui penalaran kritis.
+                                    Mode terang memakai latar gelap dengan huruf <strong>M</strong> terang, sedangkan mode gelap membalikkan warnanya agar selalu kontras dan nyaman di mata.
                                 </p>
                             </div>
                         </div>
@@ -212,13 +170,13 @@ include __DIR__ . '/includes/header.php';
                     
                     <div class="row align-items-center g-4">
                         <div class="col-12 col-lg-6">
-                            <div class="p-4 rounded-4 text-center" style="background: linear-gradient(135deg, #09153a 0%, #060d24 100%); border: 1px solid rgba(56, 189, 248, 0.2);">
-                                <div class="display-5 fw-bolder mb-2" style="letter-spacing: -0.03em;">
+                            <div class="p-3 p-sm-4 rounded-4 text-center" style="background: linear-gradient(135deg, #09153a 0%, #060d24 100%); border: 1px solid rgba(56, 189, 248, 0.2);">
+                                <div class="display-6 fw-bolder mb-2" style="letter-spacing: -0.03em;">
                                     <span style="color: #ffffff;">MATH</span><span style="color: #38bdf8;">DOSMAN</span>
                                 </div>
-                                <div class="d-flex justify-content-center gap-2 mt-3">
-                                    <span class="badge bg-light text-dark px-2.5 py-1">MATH = Ilmu Eksak</span>
-                                    <span class="badge bg-info text-dark px-2.5 py-1">DOSMAN = Identitas SMAN 1 Gianyar</span>
+                                <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                                    <span class="badge bg-light text-dark text-wrap px-3 py-2">MATH = Ilmu Eksak</span>
+                                    <span class="badge bg-info text-dark text-wrap px-3 py-2">DOSMAN = Identitas SMAN 1 Gianyar</span>
                                 </div>
                             </div>
                         </div>
@@ -347,19 +305,19 @@ include __DIR__ . '/includes/header.php';
                         </div>
                         <div class="col-12 col-md-5">
                             <div class="d-flex flex-column gap-2">
-                                <a href="<?php echo htmlspecialchars((string)$base_url); ?>/assets/img/icon.svg" download="Logo-MathDosman.svg" class="btn btn-primary d-flex align-items-center justify-content-between px-3 py-2.5 rounded-3 fw-semibold shadow-sm">
+                                <a href="<?php echo htmlspecialchars(asset_url('assets/img/icon.svg', (string)$base_url)); ?>" download="Logo-MathDosman.svg" class="btn btn-primary d-flex align-items-center justify-content-between px-3 py-2.5 rounded-3 fw-semibold shadow-sm">
                                     <span class="d-flex align-items-center gap-2">
                                         <i class="ti ti-file-vector fs-4"></i> Vektor SVG (Scalable)
                                     </span>
                                     <span class="badge bg-white text-primary">SVG</span>
                                 </a>
-                                <a href="<?php echo htmlspecialchars((string)$base_url); ?>/assets/img/icon-512.png" download="Logo-MathDosman-512px.png" class="btn btn-outline-secondary d-flex align-items-center justify-content-between px-3 py-2.5 rounded-3 fw-semibold">
+                                <a href="<?php echo htmlspecialchars(asset_url('assets/img/icon-512.png', (string)$base_url)); ?>" download="Logo-MathDosman-512px.png" class="btn btn-outline-secondary d-flex align-items-center justify-content-between px-3 py-2.5 rounded-3 fw-semibold">
                                     <span class="d-flex align-items-center gap-2">
                                         <i class="ti ti-photo fs-4"></i> High-Res PNG (512x512)
                                     </span>
                                     <span class="badge bg-secondary-subtle text-secondary">PNG</span>
                                 </a>
-                                <a href="<?php echo htmlspecialchars((string)$base_url); ?>/assets/img/logo_mathdosman_1024.png" download="Logo-MathDosman-1024px.png" class="btn btn-outline-secondary d-flex align-items-center justify-content-between px-3 py-2.5 rounded-3 fw-semibold">
+                                <a href="<?php echo htmlspecialchars(asset_url('assets/img/logo_mathdosman_1024.png', (string)$base_url)); ?>" download="Logo-MathDosman-1024px.png" class="btn btn-outline-secondary d-flex align-items-center justify-content-between px-3 py-2.5 rounded-3 fw-semibold">
                                     <span class="d-flex align-items-center gap-2">
                                         <i class="ti ti-photo-circle fs-4"></i> Ultra-Res PNG (1024x1024)
                                     </span>

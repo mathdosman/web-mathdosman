@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Simple file logger for debugging production issues without leaking details to end users.
- * Writes to /logs/app.log (Apache access is denied via .htaccess).
+ * Writes outside the document root (public origin ignores .htaccess).
  */
 
 function app_log(string $level, string $message, array $context = []): void
@@ -24,7 +24,7 @@ function app_log(string $level, string $message, array $context = []): void
     }
 
     $baseDir = dirname(__DIR__);
-    $logDir = $baseDir . DIRECTORY_SEPARATOR . 'logs';
+    $logDir = getenv('MATHDOSMAN_LOG_DIR') ?: sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'mathdosman-logs';
     $logFile = $logDir . DIRECTORY_SEPARATOR . 'app.log';
 
     try {

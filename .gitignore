@@ -46,15 +46,24 @@ php_errorlog
 tmp/
 temp/
 cache/
+scratch/
 
 # Upload directories (keep local)
 gambar/
 
 # Student uploads (photos, etc) must stay local
 siswa/uploads/
+siswa/absen_docs/
+siswa/absen_uploads/
+assets/uploads/
+
+# APK / large binary downloads
+download/
+*.apk
 
 # Local backups
 backups/
+_backup_pre_redesign/
 *.zip
 
 # OS/editor

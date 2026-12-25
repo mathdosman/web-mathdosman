@@ -35,6 +35,20 @@ $addUrl($base . '/kebijakan-privasi.php', $today, 'yearly', '0.4');
 $addUrl($base . '/syarat-ketentuan.php', $today, 'yearly', '0.4');
 $addUrl($base . '/game_math_public.php', $today, 'weekly', '0.5');
 
+// Halaman Kategori Aktif
+try {
+    $stmtCat = $pdo->query('SELECT slug, COALESCE(updated_at, created_at) AS dt FROM categories WHERE is_active = 1 AND slug IS NOT NULL AND slug != "" ORDER BY `order`, id');
+    while ($row = $stmtCat->fetch(PDO::FETCH_ASSOC)) {
+        $cSlug = trim((string)($row['slug'] ?? ''));
+        if ($cSlug === '') continue;
+        $dt = trim((string)($row['dt'] ?? ''));
+        $lastmod = $today;
+        if ($dt !== '') {
+            try { $lastmod = (new DateTime($dt))->format('Y-m-d'); } catch (Throwable $e) {}
+        }
+        $addUrl($base . '/kategori.php?slug=' . rawurlencode($cSlug), $lastmod, 'weekly', '0.85');
+    }
+} catch (Throwable $e) {}
 // Paket soal published (yang bukan ujian)
 try {
     $pdo->query('SELECT 1 FROM packages LIMIT 1');
