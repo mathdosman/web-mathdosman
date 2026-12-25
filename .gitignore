@@ -61,6 +61,9 @@ assets/uploads/
 download/
 *.apk
 
+# Auto-generated PDF cache
+pdf-cache/
+
 # Local backups
 backups/
 _backup_pre_redesign/
