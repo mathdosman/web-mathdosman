@@ -1,35 +1,180 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Game Mental Math — Aritmetika Cepat | MATHDOSMAN</title>
 <meta name="description" content="Game Mental Math MathDosman: latih aritmetika cepat tambah, kurang, kali, bagi dalam 60 detik.">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head>
-<body style="background:#ffffff;min-height:100vh"><div class="container py-5" style="max-width:560px">
-<a href="/game/" style="color:#2563eb;text-decoration:none">&larr; Kumpulan Game</a>
-<div style="font-size:3rem;text-align:center">🧠</div><h1 class="fw-bold mt-1 text-center" style="color:#0f172a">Mental Math</h1>
-<p class="text-center" style="color:#475569">Kerjakan sebanyak mungkin dalam <strong>60 detik</strong>. Tekan Enter untuk menjawab.</p>
-<div class="d-flex justify-content-between px-2 py-2 rounded-3" style="background:#f1f5f9"><span>Skor: <strong id="skor">0</strong></span><span>Waktu: <strong id="waktu">60</strong></span><span>Benar: <strong id="benar">0</strong></span></div>
-<div class="card mt-3 border-0" style="border-radius:1.25rem;box-shadow:0 12px 32px rgba(15,23,42,.14)"><div class="card-body text-center">
-<div id="soal" class="display-5 fw-bold my-3">Siap?</div>
-<input id="jawab" type="number" class="form-control form-control-lg text-center" placeholder="Jawabanmu" disabled>
-<div id="pesan" class="mt-2 fw-semibold"></div>
-<button id="mulai" class="btn btn-warning fw-bold mt-3">Mulai</button>
-</div></div>
-<p class="small mt-3 text-center" style="color:#475569">Game buatan MathDosman, terinspirasi game open source <a href="https://github.com/jpbida/math-game" target="_blank" rel="noopener">jpbida/math-game</a>.</p>
-</div><script>
-let skor=0,benar=0,waktu=60,jawaban=0,timer=null,main=false;
-const $=id=>document.getElementById(id);
-function acak(a,b){return Math.floor(Math.random()*(b-a+1))+a}
-function soalBaru(){
-  const ops=['+','-','×','÷'];const op=ops[acak(0,3)];let a,b;
-  if(op==='+'){a=acak(7,99);b=acak(7,99);jawaban=a+b}
-  else if(op==='-'){a=acak(15,120);b=acak(5,a-1);jawaban=a-b}
-  else if(op==='×'){a=acak(3,15);b=acak(3,12);jawaban=a*b}
-  else{b=acak(3,12);jawaban=acak(3,15);a=b*jawaban}
-  $('soal').textContent=a+' '+op+' '+b+' = ?';$('jawab').value='';$('jawab').focus();
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body{background:#f1f5f9;color:#0f172a;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.shell{max-width:600px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.hero{background:linear-gradient(135deg,#059669 0%,#0ea5e9 100%);color:#fff;border-radius:1.4rem;padding:1.35rem 1.5rem;box-shadow:0 12px 30px rgba(5,150,105,.22)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin-top:1rem}
+.stat{background:rgba(255,255,255,.18);border-radius:.9rem;padding:.55rem .4rem;text-align:center}
+.stat small{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;opacity:.9}
+.stat strong{font-size:1.15rem;font-weight:800}
+.card-game{background:#fff;border:1px solid #e2e8f0;border-radius:1.4rem;box-shadow:0 12px 32px rgba(15,23,42,.08);padding:1.5rem}
+.progress{height:10px;border-radius:999px;background:#e2e8f0}
+.mode-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+.mode-radio{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.mode-label{min-height:42px;padding:.4rem .9rem;border-radius:999px;border:2px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;transition:all .15s;margin:0}
+.mode-radio:checked + .mode-label{background:#059669;border-color:#047857;color:#fff;box-shadow:0 6px 14px rgba(5,150,105,.25)}
+.mode-radio:focus-visible + .mode-label{outline:3px solid #0b57d0;outline-offset:2px}
+.soal-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:1.1rem;padding:1.4rem 1rem;margin:1rem 0}
+.soal-text{font-size:clamp(2.2rem,7vw,3rem);font-weight:800;letter-spacing:.02em;color:#0f172a}
+#jawab{min-height:54px;font-size:1.5rem;font-weight:800;border:2px solid #94a3b8;border-radius:.9rem}
+#jawab:focus-visible{outline:none;border-color:#059669;box-shadow:0 0 0 4px rgba(5,150,105,.2)}
+.btn-play{background:#facc15;color:#111827;border:none;font-weight:800;min-height:48px;padding:.65rem 1.8rem;border-radius:999px;box-shadow:0 6px 16px rgba(250,204,21,.35)}
+.btn-play:hover{background:#fde047;color:#111827}
+button:focus-visible,a:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="mb-3">
+    <a href="/game/" class="btn btn-sm btn-outline-secondary rounded-pill px-3">&larr; Kumpulan Game</a>
+  </div>
+
+  <div class="hero mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <div style="font-size:2.3rem;background:rgba(255,255,255,.2);width:58px;height:58px;border-radius:1rem;display:flex;align-items:center;justify-content:center" aria-hidden="true">🧠</div>
+      <div>
+        <h1 class="h3 fw-bold mb-1">Mental Math</h1>
+        <p class="small mb-0 opacity-90">Kerjakan sebanyak mungkin dalam <strong>60 detik</strong>. Tekan Enter atau klik Jawab!</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Skor</small><strong id="skor">0</strong></div>
+      <div class="stat"><small>Waktu</small><strong id="waktu">60s</strong></div>
+      <div class="stat"><small>Streak</small><strong id="streak">0 🔥</strong></div>
+      <div class="stat"><small>Terbaik</small><strong id="best">0</strong></div>
+    </div>
+  </div>
+
+  <div class="card-game text-center">
+    <fieldset class="border-0 p-0 mb-3">
+      <legend class="small fw-bold text-secondary mb-2">Pilih Operasi</legend>
+      <div class="mode-pills">
+        <div><input class="mode-radio" type="radio" name="opmode" id="op-all" value="all" checked><label class="mode-label" for="op-all">🎲 Semua</label></div>
+        <div><input class="mode-radio" type="radio" name="opmode" id="op-add" value="+"><label class="mode-label" for="op-add">+ Tambah</label></div>
+        <div><input class="mode-radio" type="radio" name="opmode" id="op-sub" value="-"><label class="mode-label" for="op-sub">&minus; Kurang</label></div>
+        <div><input class="mode-radio" type="radio" name="opmode" id="op-mul" value="×"><label class="mode-label" for="op-mul">&times; Kali</label></div>
+        <div><input class="mode-radio" type="radio" name="opmode" id="op-div" value="÷"><label class="mode-label" for="op-div">&divide; Bagi</label></div>
+      </div>
+    </fieldset>
+
+    <div class="progress mb-3" aria-label="Sisa waktu">
+      <div id="bar" class="progress-bar bg-success" style="width:100%;transition:width .35s linear"></div>
+    </div>
+
+    <div class="soal-box">
+      <div id="soal" class="soal-text">Siap?</div>
+    </div>
+
+    <form id="math-form" class="d-flex gap-2 justify-content-center align-items-center" novalidate>
+      <label for="jawab" class="visually-hidden">Jawabanmu</label>
+      <input id="jawab" name="jawab" type="number" inputmode="numeric" class="form-control text-center" style="max-width:220px" placeholder="Jawabanmu" autocomplete="off" disabled>
+      <button type="submit" id="btn-submit" class="btn btn-success fw-bold rounded-pill px-4" style="min-height:54px" disabled>Jawab</button>
+    </form>
+
+    <div id="pesan" class="mt-3 fw-bold" role="status" aria-live="polite" style="min-height:1.5rem"></div>
+    <button type="button" id="mulai" class="btn btn-play mt-2">Mulai Permainan</button>
+  </div>
+
+  <p class="small mt-3 text-center text-secondary">Game buatan MathDosman, terinspirasi game open source <a href="https://github.com/jpbida/math-game" target="_blank" rel="noopener">jpbida/math-game</a>.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const BEST_KEY = 'mathdosman_best_mental_math';
+let skor = 0, benar = 0, streak = 0, waktu = 60, jawaban = 0, timer = null, main = false;
+let best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10);
+$('best').textContent = best;
+
+function acak(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+
+function soalBaru() {
+  const mode = document.querySelector('input[name="opmode"]:checked')?.value || 'all';
+  const ops = ['+', '-', '×', '÷'];
+  const op = mode === 'all' ? ops[acak(0, 3)] : mode;
+  let a, b;
+  if (op === '+') { a = acak(7, 99); b = acak(7, 99); jawaban = a + b; }
+  else if (op === '-') { a = acak(15, 120); b = acak(5, a - 1); jawaban = a - b; }
+  else if (op === '×') { a = acak(3, 15); b = acak(3, 12); jawaban = a * b; }
+  else { b = acak(3, 12); jawaban = acak(3, 15); a = b * jawaban; }
+  $('soal').textContent = `${a} ${op} ${b} = ?`;
+  $('jawab').value = '';
+  $('jawab').focus();
 }
-$('mulai').onclick=()=>{skor=0;benar=0;waktu=60;main=true;$('skor').textContent=0;$('benar').textContent=0;$('waktu').textContent=60;$('pesan').textContent='';$('jawab').disabled=false;$('mulai').disabled=true;soalBaru();
-  timer=setInterval(()=>{waktu--;$('waktu').textContent=waktu;if(waktu<=0){clearInterval(timer);main=false;$('jawab').disabled=true;$('mulai').disabled=false;$('mulai').textContent='Main Lagi';$('soal').textContent='Selesai!';$('pesan').textContent='Skor akhir '+skor+' dari '+benar+' jawaban benar.'}},1000)};
-$('jawab').addEventListener('keydown',e=>{if(e.key!=='Enter'||!main)return;
-  if(parseInt($('jawab').value)===jawaban){skor+=10;benar++;$('pesan').textContent='Benar! +10';$('pesan').className='mt-2 fw-semibold text-success'}
-  else{$('pesan').textContent='Kurang tepat, jawaban benar '+jawaban;$('pesan').className='mt-2 fw-semibold text-danger'}
-  $('skor').textContent=skor;$('benar').textContent=benar;soalBaru()});
-</script></body></html>
+
+function mulaiGame() {
+  clearInterval(timer);
+  skor = 0; benar = 0; streak = 0; waktu = 60; main = true;
+  $('skor').textContent = 0;
+  $('streak').textContent = '0 🔥';
+  $('waktu').textContent = '60s';
+  $('bar').style.width = '100%';
+  $('bar').className = 'progress-bar bg-success';
+  $('pesan').textContent = '';
+  $('jawab').disabled = false;
+  $('btn-submit').disabled = false;
+  $('mulai').disabled = true;
+  soalBaru();
+
+  timer = setInterval(() => {
+    waktu--;
+    $('waktu').textContent = `${waktu}s`;
+    $('bar').style.width = `${(waktu / 60) * 100}%`;
+    if (waktu <= 15) $('bar').className = 'progress-bar bg-danger';
+    else if (waktu <= 30) $('bar').className = 'progress-bar bg-warning';
+    if (waktu <= 0) {
+      clearInterval(timer);
+      main = false;
+      $('jawab').disabled = true;
+      $('btn-submit').disabled = true;
+      $('mulai').disabled = false;
+      $('mulai').textContent = 'Main Lagi';
+      $('soal').textContent = 'Waktu Habis!';
+      $('pesan').textContent = `Skor akhir: ${skor} (${benar} jawaban benar).`;
+      $('pesan').className = 'mt-3 fw-bold text-primary';
+    }
+  }, 1000);
+}
+
+function periksa() {
+  if (!main) return;
+  const val = parseInt($('jawab').value, 10);
+  if (Number.isNaN(val)) return;
+  if (val === jawaban) {
+    streak++;
+    const bonus = streak >= 5 ? 15 : 10;
+    skor += bonus;
+    benar++;
+    if (skor > best) { best = skor; localStorage.setItem(BEST_KEY, String(best)); $('best').textContent = best; }
+    $('pesan').textContent = streak >= 5 ? `Benar! +${bonus} (Bonus Streak!)` : 'Benar! +10';
+    $('pesan').className = 'mt-3 fw-bold text-success';
+  } else {
+    streak = 0;
+    $('pesan').textContent = `Kurang tepat, jawaban benar ${jawaban}`;
+    $('pesan').className = 'mt-3 fw-bold text-danger';
+  }
+  $('skor').textContent = skor;
+  $('streak').textContent = `${streak} 🔥`;
+  soalBaru();
+}
+
+$('mulai').addEventListener('click', mulaiGame);
+$('math-form').addEventListener('submit', e => { e.preventDefault(); periksa(); });
+$('jawab').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (e.isComposing || e.keyCode === 229) return;
+    periksa();
+  }
+});
+</script>
+</body>
+</html>

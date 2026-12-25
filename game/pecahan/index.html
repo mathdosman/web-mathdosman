@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<title>Game Operasi Pecahan — Latihan Interaktif | MATHDOSMAN</title>
+<meta name="description" content="Game Operasi Pecahan MathDosman: latih penjumlahan, pengurangan, perkalian, dan pembagian pecahan dengan input pecahan bertingkat dan pembahasan bentuk pecahan asli.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f5f9;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --muted:#475569;
+  --primary:#2563eb;
+  --success:#16a34a;
+  --danger:#dc2626;
+}
+body{background:var(--bg);color:var(--ink);min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.game-shell{max-width:640px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.game-hero{background:linear-gradient(135deg,#1d4ed8 0%,#0284c7 60%,#0ea5e9 100%);color:#fff;border-radius:1.4rem;padding:1.4rem 1.5rem;box-shadow:0 12px 30px rgba(29,78,216,.22)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-top:1rem}
+.stat-box{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:.95rem;padding:.6rem .75rem;text-align:center}
+.stat-box small{display:block;font-size:.72rem;opacity:.88;text-transform:uppercase;letter-spacing:.04em}
+.stat-box strong{font-size:1.25rem;font-weight:800}
+.game-card{background:var(--surface);border:1px solid #e2e8f0;border-radius:1.4rem;box-shadow:0 12px 32px rgba(15,23,42,.08);padding:1.5rem}
+
+/* Operation selector pills */
+.mode-fieldset{border:0;margin:0 0 1.25rem;padding:0}
+.mode-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}
+.mode-radio{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.mode-label{
+  min-height:44px;padding:.45rem 1rem;border-radius:999px;border:2px solid #cbd5e1;
+  background:#fff;color:#334155;font-weight:700;font-size:.92rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .15s ease;margin:0;
+}
+.mode-label:hover{border-color:#2563eb;color:#2563eb;background:#eff6ff}
+.mode-radio:checked + .mode-label{background:#2563eb;border-color:#1d4ed8;color:#fff;box-shadow:0 6px 14px rgba(37,99,235,.25)}
+.mode-radio:focus-visible + .mode-label{outline:3px solid #0b57d0;outline-offset:2px}
+
+/* Real Fraction Display + Stacked Answer Input */
+.eq-stage{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.9rem;
+  background:#f8fafc;border:1px solid #e2e8f0;border-radius:1.15rem;padding:1.35rem 1rem;
+}
+.mfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-size:1.85rem;font-weight:800;color:#0f172a}
+.mfrac .num{padding:.1rem .55rem .25rem;border-bottom:3px solid #0f172a;min-width:2.3rem;text-align:center}
+.mfrac .den{padding:.25rem .55rem .1rem;min-width:2.3rem;text-align:center}
+.mfrac.sm{font-size:1.2rem;font-weight:700}
+.mfrac.sm .num{border-bottom:2px solid #0f172a;min-width:1.6rem;padding:.05rem .35rem .15rem}
+.mfrac.sm .den{min-width:1.6rem;padding:.15rem .35rem .05rem}
+.mfrac.ans-highlight{color:#1d4ed8}
+.mfrac.ans-highlight .num{border-bottom-color:#1d4ed8}
+.mop{font-size:1.9rem;font-weight:800;color:#2563eb}
+.meq{font-size:1.9rem;font-weight:800;color:#64748b}
+
+.ans-stack{display:inline-flex;flex-direction:column;align-items:center;gap:.3rem}
+.ans-stack input{
+  width:88px;min-height:48px;text-align:center;font-size:1.45rem;font-weight:800;
+  border:2px solid #2563eb;border-radius:.75rem;background:#fff;color:#0f172a;
+  transition:box-shadow .15s,border-color .15s;
+}
+.ans-stack input:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(37,99,235,.22)}
+.ans-bar{width:98px;height:4px;background:#0f172a;border-radius:999px}
+.ans-hint{font-size:.72rem;color:var(--muted);font-weight:600}
+
+.preview-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:1rem;padding:.95rem 1rem;margin-top:1rem;text-align:center}
+.preview-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem}
+.btn-play{background:#facc15;color:#111827;border:none;font-weight:800;min-height:48px;padding:.65rem 1.75rem;border-radius:999px;box-shadow:0 6px 16px rgba(250,204,21,.35)}
+.btn-play:hover{background:#fde047;color:#111827}
+button:focus-visible,a:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="game-shell">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <a href="/game/" class="btn btn-sm btn-outline-secondary rounded-pill px-3">&larr; Kumpulan Game</a>
+    <a href="/kalkulator.php?alat=pecahan" class="btn btn-sm btn-outline-primary rounded-pill px-3">🧮 Kalkulator Pecahan</a>
+  </div>
+
+  <div class="game-hero mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <div style="font-size:2.4rem;background:rgba(255,255,255,.2);width:60px;height:60px;border-radius:1rem;display:flex;align-items:center;justify-content:center" aria-hidden="true">➗</div>
+      <div>
+        <h1 class="h3 fw-bold mb-1">Game Operasi Pecahan</h1>
+        <p class="small mb-0 opacity-90">Pilih operasi (+, &minus;, &times;, &divide;, atau Campuran), isi pembilang &amp; penyebut di posisinya, lalu cek bentuk pecahan aslinya!</p>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box"><small>Skor</small><strong id="skor">0</strong></div>
+      <div class="stat-box"><small>Streak</small><strong id="streak">0 🔥</strong></div>
+      <div class="stat-box"><small>Terbaik</small><strong id="best">0</strong></div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <fieldset class="mode-fieldset">
+      <legend class="small fw-bold text-secondary text-center mb-2">Pilih Jenis Operasi Pecahan</legend>
+      <div class="mode-pills">
+        <div><input class="mode-radio" type="radio" name="mode" id="m-add" value="+" checked><label class="mode-label" for="m-add">+ Tambah</label></div>
+        <div><input class="mode-radio" type="radio" name="mode" id="m-sub" value="-"><label class="mode-label" for="m-sub">&minus; Kurang</label></div>
+        <div><input class="mode-radio" type="radio" name="mode" id="m-mul" value="*"><label class="mode-label" for="m-mul">&times; Kali</label></div>
+        <div><input class="mode-radio" type="radio" name="mode" id="m-div" value="/"><label class="mode-label" for="m-div">&divide; Bagi</label></div>
+        <div><input class="mode-radio" type="radio" name="mode" id="m-mix" value="mix"><label class="mode-label" for="m-mix">🎲 Campuran</label></div>
+      </div>
+    </fieldset>
+
+    <form id="frac-form" novalidate>
+      <div class="eq-stage">
+        <div id="soal-wrap" class="d-flex align-items-center gap-3 flex-wrap justify-content-center"></div>
+        <span class="meq">=</span>
+        <div class="ans-stack">
+          <label for="ans-num" class="ans-hint">Pembilang</label>
+          <input id="ans-num" name="ans_num" type="number" step="1" inputmode="numeric" placeholder="?" autocomplete="off" required>
+          <div class="ans-bar" aria-hidden="true"></div>
+          <input id="ans-den" name="ans_den" type="number" step="1" inputmode="numeric" placeholder="?" autocomplete="off" required>
+          <label for="ans-den" class="ans-hint">Penyebut</label>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+        <button type="submit" class="btn btn-play">Periksa Jawaban</button>
+        <button type="button" id="btn-next" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">Soal Baru &rarr;</button>
+      </div>
+    </form>
+
+    <div id="feedback" class="mt-3 text-center fw-bold" role="status" aria-live="polite"></div>
+
+    <div class="preview-box" id="preview-box">
+      <div class="small fw-bold text-primary mb-2">Tampilan Pecahan Asli</div>
+      <div id="preview-content" class="preview-row"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let cur = null, skor = 0, streak = 0;
+const BEST_KEY = 'mathdosman_best_pecahan';
+let best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10);
+$('best').textContent = best;
+
+function acak(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+function fpb(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
+function kpk(a, b) { return (a / fpb(a, b)) * b; }
+function fracHtml(n, d, cls = '') {
+  if (d === 1) return `<span class="fw-bold ${cls === 'sm' ? 'fs-5' : 'fs-2'}">${n}</span>`;
+  return `<span class="mfrac ${cls}"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+}
+function opSymbol(op) { return { '+': '+', '-': '&minus;', '*': '&times;', '/': '&divide;' }[op]; }
+
+function updateLivePreview(showSteps = false) {
+  const un = $('ans-num').value.trim();
+  const ud = $('ans-den').value.trim();
+  if (!cur) return;
+  if (!showSteps) {
+    const ansPart = (un !== '' || ud !== '')
+      ? fracHtml(un === '' ? '?' : un, ud === '' ? '?' : ud, 'sm ans-highlight')
+      : fracHtml('?', '?', 'sm');
+    $('preview-content').innerHTML = `${fracHtml(cur.a, cur.b, 'sm')} <span class="fw-bold text-primary">${opSymbol(cur.op)}</span> ${fracHtml(cur.c, cur.d, 'sm')} <span class="fw-bold text-secondary">=</span> ${ansPart}`;
+  } else {
+    let mid = '';
+    if (cur.op === '+' || cur.op === '-') {
+      const pen = kpk(cur.b, cur.d);
+      const p1 = cur.a * (pen / cur.b), p2 = cur.c * (pen / cur.d);
+      mid = `${fracHtml(p1, pen, 'sm')} <span class="fw-bold text-primary">${opSymbol(cur.op)}</span> ${fracHtml(p2, pen, 'sm')} <span class="fw-bold text-secondary">=</span> ${fracHtml(cur.rawN, cur.rawD, 'sm')}`;
+    } else if (cur.op === '*') {
+      mid = `${fracHtml(`${cur.a}&times;${cur.c}`, `${cur.b}&times;${cur.d}`, 'sm')} <span class="fw-bold text-secondary">=</span> ${fracHtml(cur.rawN, cur.rawD, 'sm')}`;
+    } else {
+      mid = `${fracHtml(cur.a, cur.b, 'sm')} <span class="fw-bold text-primary">&times;</span> ${fracHtml(cur.d, cur.c, 'sm')} <span class="fw-bold text-secondary">=</span> ${fracHtml(cur.rawN, cur.rawD, 'sm')}`;
+    }
+    const simp = (cur.rawN !== cur.sn || cur.rawD !== cur.sd)
+      ? ` <span class="fw-bold text-secondary">=</span> ${fracHtml(cur.sn, cur.sd, 'sm ans-highlight')}` : '';
+    $('preview-content').innerHTML = `${fracHtml(cur.a, cur.b, 'sm')} <span class="fw-bold text-primary">${opSymbol(cur.op)}</span> ${fracHtml(cur.c, cur.d, 'sm')} <span class="fw-bold text-secondary">=</span> ${mid}${simp}`;
+  }
+}
+
+function buatSoal() {
+  const mode = document.querySelector('input[name="mode"]:checked')?.value || '+';
+  const ops = ['+', '-', '*', '/'];
+  const op = mode === 'mix' ? ops[acak(0, 3)] : mode;
+
+  let b = acak(2, 9), d = acak(2, 9);
+  let a = acak(1, b - 1), c = acak(1, d - 1);
+  if (op === '-' && (a / b < c / d)) { [a, b, c, d] = [c, d, a, b]; }
+
+  let rawN, rawD;
+  if (op === '+') { const pen = kpk(b, d); rawN = a * (pen / b) + c * (pen / d); rawD = pen; }
+  else if (op === '-') { const pen = kpk(b, d); rawN = a * (pen / b) - c * (pen / d); rawD = pen; }
+  else if (op === '*') { rawN = a * c; rawD = b * d; }
+  else { rawN = a * d; rawD = b * c; }
+
+  const g = fpb(rawN, rawD);
+  cur = { a, b, c, d, op, rawN, rawD, sn: rawN / g, sd: rawD / g, solved: false };
+
+  $('soal-wrap').innerHTML = `${fracHtml(a, b)} <span class="mop">${opSymbol(op)}</span> ${fracHtml(c, d)}`;
+  $('ans-num').value = '';
+  $('ans-den').value = '';
+  $('feedback').textContent = '';
+  $('feedback').className = 'mt-3 text-center fw-bold';
+  updateLivePreview(false);
+  $('ans-num').focus();
+}
+
+function cekJawaban() {
+  if (!cur) return;
+  const un = parseInt($('ans-num').value, 10);
+  const ud = parseInt($('ans-den').value, 10);
+  if (Number.isNaN(un) || Number.isNaN(ud)) {
+    $('feedback').textContent = 'Isi pembilang (atas) dan penyebut (bawah) terlebih dahulu.';
+    $('feedback').className = 'mt-3 text-center fw-bold text-warning';
+    return;
+  }
+  if (ud === 0) {
+    $('feedback').textContent = 'Penyebut tidak boleh 0.';
+    $('feedback').className = 'mt-3 text-center fw-bold text-danger';
+    return;
+  }
+
+  // Accept equivalent fractions (e.g. 2/4 == 1/2), bonus note if simplified
+  const isEqual = (un * cur.sd === cur.sn * ud);
+  if (isEqual) {
+    if (!cur.solved) {
+      cur.solved = true;
+      skor += 10;
+      streak++;
+      if (skor > best) { best = skor; localStorage.setItem(BEST_KEY, String(best)); }
+      $('skor').textContent = skor;
+      $('streak').textContent = `${streak} 🔥`;
+      $('best').textContent = best;
+    }
+    const isSimplest = (Math.abs(un) === Math.abs(cur.sn) && Math.abs(ud) === Math.abs(cur.sd));
+    $('feedback').textContent = isSimplest
+      ? 'Benar dan sudah paling sederhana! +10'
+      : `Benar! (+10) Bentuk paling sederhananya adalah ${cur.sn}/${cur.sd}.`;
+    $('feedback').className = 'mt-3 text-center fw-bold text-success';
+  } else {
+    streak = 0;
+    $('streak').textContent = '0 🔥';
+    $('feedback').textContent = `Belum tepat. Lihat langkah pecahan aslinya di bawah.`;
+    $('feedback').className = 'mt-3 text-center fw-bold text-danger';
+  }
+  updateLivePreview(true);
+}
+
+$('frac-form').addEventListener('submit', e => { e.preventDefault(); cekJawaban(); });
+$('btn-next').addEventListener('click', buatSoal);
+document.querySelectorAll('input[name="mode"]').forEach(r => r.addEventListener('change', buatSoal));
+['ans-num', 'ans-den'].forEach(id => {
+  $(id).addEventListener('input', () => updateLivePreview(false));
+  $(id).addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (e.isComposing || e.keyCode === 229) return;
+      if (id === 'ans-num' && $('ans-den').value === '') { $('ans-den').focus(); return; }
+      $('frac-form').requestSubmit();
+    }
+  });
+});
+
+buatSoal();
+</script>
+</body>
+</html>
