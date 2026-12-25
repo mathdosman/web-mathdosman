@@ -803,21 +803,23 @@ $renderSidebarKonten = function (string $title, array $list, string $currentCode
                                     <div class="small text-muted">Preview Paket Soal</div>
                                     <div class="fw-bold"><?php echo htmlspecialchars((string)$package['name']); ?></div>
                                     <div class="d-flex flex-wrap gap-2 mt-2">
-                                        <a class="btn btn-danger btn-sm fw-bold rounded-pill px-3" href="pdf.php?paket=<?php echo urlencode($package['code']); ?>">⬇️ Download PDF Soal</a>
                                         <?php
                                         $introSlug = null;
                                         if (!empty($package['intro_content_id'])) {
                                             try {
-                                                $stIntro = $pdo->prepare("SELECT slug FROM contents WHERE id=?");
+                                                $stIntro = $pdo->prepare("SELECT slug FROM contents WHERE id=? AND status='published'");
                                                 $stIntro->execute([(int)$package['intro_content_id']]);
                                                 $introSlug = $stIntro->fetchColumn() ?: null;
                                             } catch (Throwable $e) { $introSlug = null; }
                                         }
-                                        if ($introSlug): ?>
-                                        <a class="btn btn-outline-danger btn-sm fw-bold rounded-pill px-3" href="pdf.php?materi=<?php echo urlencode($introSlug); ?>">⬇️ Download PDF Materi</a>
+                                        ?>
+                                        <a class="btn btn-danger btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($package['code']); ?>" target="_blank" rel="noopener">📄 LKPD Soal (PDF)</a>
+                                        <?php if ($introSlug): ?>
+                                        <a class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($introSlug); ?>" target="_blank" rel="noopener">📘 Materi Saja (PDF)</a>
+                                        <a class="btn btn-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($package['code']); ?>&amp;materi=<?php echo urlencode($introSlug); ?>" target="_blank" rel="noopener">📚 Materi + Soal (PDF)</a>
                                         <?php endif; ?>
                                     </div>
-                                    <div class="small text-secondary mt-1">PDF soal tanpa kunci &amp; penyelesaian; pembahasan hanya di website.</div>
+                                    <div class="small text-secondary mt-1">Mode <strong>LKPD Soal</strong> berdesain formal siap cetak A4 untuk guru (tanpa kunci; pembahasan lengkap di website).</div>
                                     <?php if ($meta): ?>
                                         <div class="mt-2 d-flex flex-wrap gap-2 package-meta-chips">
                                             <?php foreach ($meta as $m): ?>
@@ -1403,9 +1405,18 @@ $renderSidebarKonten = function (string $title, array $list, string $currentCode
 </div>
 <?php if (!empty($package['code'])): ?>
 <div class="container pb-4" style="max-width:900px">
-  <div class="card shadow-sm border-0" style="border-radius:1rem"><div class="card-body d-flex flex-wrap align-items-center gap-3">
-    <div class="flex-grow-1"><strong>🖨️ Versi cetak paket ini</strong><br><span class="text-secondary small">Unduh soal dalam PDF untuk dikerjakan offline atau dicetak. PDF tanpa kunci dan penyelesaian — pembahasan lengkap hanya tersedia di halaman ini.</span></div>
-    <a class="btn btn-danger fw-bold rounded-pill px-4" href="pdf.php?paket=<?php echo urlencode($package['code']); ?>">⬇️ Download PDF Soal</a>
+  <div class="card shadow-sm border-0" style="border-radius:1rem"><div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="flex-grow-1">
+      <strong>🖨️ Cetak / Unduh PDF A4</strong><br>
+      <span class="text-secondary small">Pilih <strong>LKPD Soal</strong> (desain formal hemat kertas A4 siap dibagikan ke siswa), <strong>Materi Saja</strong>, atau <strong>Materi + Soal</strong>. Tanpa kunci &amp; pembahasan (pembahasan lengkap di halaman ini).</span>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-danger fw-bold rounded-pill px-3" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($package['code']); ?>" target="_blank" rel="noopener">📄 LKPD Soal</a>
+      <?php if (!empty($introSlug)): ?>
+      <a class="btn btn-outline-primary fw-bold rounded-pill px-3" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($introSlug); ?>" target="_blank" rel="noopener">📘 Materi Saja</a>
+      <a class="btn btn-primary fw-bold rounded-pill px-3" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($package['code']); ?>&amp;materi=<?php echo urlencode($introSlug); ?>" target="_blank" rel="noopener">📚 Materi + Soal</a>
+      <?php endif; ?>
+    </div>
   </div></div>
 </div>
 <?php endif; ?>

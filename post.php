@@ -658,11 +658,14 @@ $renderHtml = function (?string $html): string {
 						<?php endif; ?>
 
 						<?php if (!empty($content['slug'])): ?>
-<div class="container pb-4" style="max-width:900px">
-  <div class="card shadow-sm border-0" style="border-radius:1rem"><div class="card-body d-flex flex-wrap align-items-center gap-3">
-    <div class="flex-grow-1"><strong>🖨️ Versi cetak materi ini</strong><br><span class="text-secondary small">Unduh materi dalam PDF untuk dibaca offline atau dicetak.</span></div>
+<div class="container px-0 pb-4">
+  <div class="card shadow-sm border-0" style="border-radius:1rem"><div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="flex-grow-1">
+      <strong>🖨️ Cetak / Unduh PDF A4</strong><br>
+      <span class="text-secondary small">Unduh <strong>Materi Saja</strong>, <strong>LKPD Soal</strong> siap pakai guru (hemat kertas A4), atau <strong>Materi + Soal</strong> lengkap dengan rumus LaTeX tajam.</span>
+    </div>
     <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-danger fw-bold rounded-pill px-4" href="pdf.php?materi=<?php echo urlencode($content['slug']); ?>">⬇️ Download PDF Materi</a>
+      <a class="btn btn-outline-primary fw-bold rounded-pill px-3" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($content['slug']); ?>" target="_blank" rel="noopener">📘 Materi Saja (PDF)</a>
       <?php
       $paketTerkait = null;
       try {
@@ -671,8 +674,13 @@ $renderHtml = function (?string $html): string {
           $paketTerkait = $stPaket->fetchColumn() ?: null;
       } catch (Throwable $e) { $paketTerkait = null; }
       if ($paketTerkait): ?>
-      <a class="btn btn-outline-danger fw-bold rounded-pill px-4" href="pdf.php?paket=<?php echo urlencode($paketTerkait); ?>">⬇️ Download PDF Soal</a>
+      <a class="btn btn-danger fw-bold rounded-pill px-3" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($paketTerkait); ?>" target="_blank" rel="noopener">📄 LKPD Soal (PDF)</a>
+      <a class="btn btn-primary fw-bold rounded-pill px-3" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($paketTerkait); ?>&amp;materi=<?php echo urlencode($content['slug']); ?>" target="_blank" rel="noopener">📚 Materi + Soal (PDF)</a>
       <?php endif; ?>
+    </div>
+  </div></div>
+</div>
+<?php endif; ?>
 <?php if (function_exists('mathdosman_render_author_box')) echo mathdosman_render_author_box(); ?>
 
 						<?php if (function_exists('mathdosman_render_ad')) echo mathdosman_render_ad('in_content'); ?>
@@ -887,8 +895,4 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-    </div>
-  </div></div>
-</div>
-<?php endif; ?>
 <?php include __DIR__ . '/includes/footer.php'; ?>
