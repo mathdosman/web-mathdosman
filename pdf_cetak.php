@@ -347,7 +347,7 @@ body{
 .lkpd-body p{margin:0 0 4px}
 .lkpd-body p:last-child{margin-bottom:0}
 .lkpd-body figure{margin:5px 0 !important}
-.lkpd-body svg,.lkpd-body img{max-width:72%;max-height:175px;height:auto;display:block;margin:4px auto}
+.lkpd-body svg,.lkpd-body img{width:auto;height:auto;max-width:72%;max-height:175px;object-fit:contain;display:block;margin:4px auto}
 
 /* Pilihan Ganda: 2 kolom otomatis untuk opsi pendek agar hemat kertas A4 */
 .lkpd-opts{
@@ -474,7 +474,7 @@ body{
   padding:6px 8px;
 }
 .modul-content th{background:#eff6ff;color:#1e3a8a;font-family:Arial,sans-serif;text-align:left}
-.modul-content svg,.modul-content img{max-width:85%;height:auto;display:block;margin:8px auto}
+.modul-content svg,.modul-content img{width:auto;height:auto;max-width:85%;max-height:260px;object-fit:contain;display:block;margin:8px auto}
 
 .section-divider{
   display:block;
@@ -667,7 +667,27 @@ if (schoolInput && schoolKop) {
 
 document.getElementById('btn-print').addEventListener('click', () => window.print());
 
+function fixSvgAspectRatios() {
+  document.querySelectorAll('.sheet svg').forEach(svg => {
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    const vb = svg.viewBox && svg.viewBox.baseVal;
+    const vbW = (vb && vb.width > 0) ? vb.width : parseFloat(svg.getAttribute('width') || '0');
+    const vbH = (vb && vb.height > 0) ? vb.height : parseFloat(svg.getAttribute('height') || '0');
+    if (vbW > 0 && vbH > 0) {
+      const inLkpd = !!svg.closest('.lkpd-doc');
+      const maxH = inLkpd ? 175 : 260;
+      const maxW = inLkpd ? 360 : 480;
+      const scale = Math.min(1, maxH / vbH, maxW / vbW);
+      svg.style.width = Math.round(vbW * scale) + 'px';
+      svg.style.height = Math.round(vbH * scale) + 'px';
+      svg.style.maxWidth = '100%';
+      svg.style.maxHeight = 'none';
+    }
+  });
+}
+
 function renderAllMath() {
+  fixSvgAspectRatios();
   if (typeof renderMathInElement === 'function') {
     renderMathInElement(document.body, {
       delimiters: [
