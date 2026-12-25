@@ -1403,21 +1403,4 @@ $renderSidebarKonten = function (string $title, array $list, string $currentCode
         </script>
     </div>
 </div>
-<?php if (!empty($package['code'])): ?>
-<div class="container pb-4" style="max-width:900px">
-  <div class="card shadow-sm border-0" style="border-radius:1rem"><div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
-    <div class="flex-grow-1">
-      <strong>🖨️ Cetak / Unduh PDF A4</strong><br>
-      <span class="text-secondary small">Pilih <strong>LKPD Soal</strong> (desain formal hemat kertas A4 siap dibagikan ke siswa), <strong>Materi Saja</strong>, atau <strong>Materi + Soal</strong>. Tanpa kunci &amp; pembahasan (pembahasan lengkap di halaman ini).</span>
-    </div>
-    <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-danger fw-bold rounded-pill px-3" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($package['code']); ?>" target="_blank" rel="noopener">📄 LKPD Soal</a>
-      <?php if (!empty($introSlug)): ?>
-      <a class="btn btn-outline-primary fw-bold rounded-pill px-3" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($introSlug); ?>" target="_blank" rel="noopener">📘 Materi Saja</a>
-      <a class="btn btn-primary fw-bold rounded-pill px-3" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($package['code']); ?>&amp;materi=<?php echo urlencode($introSlug); ?>" target="_blank" rel="noopener">📚 Materi + Soal</a>
-      <?php endif; ?>
-    </div>
-  </div></div>
-</div>
-<?php endif; ?>
 <?php include __DIR__ . '/includes/footer.php'; ?>

@@ -556,6 +556,24 @@ $renderHtml = function (?string $html): string {
 											<?php echo htmlspecialchars((string)($activeCategory['name'] ?? 'Konten')); ?>
 										</div>
 										<div class="fw-bold fs-5"><?php echo htmlspecialchars($title); ?></div>
+										<?php if (!empty($content['slug'])): ?>
+										<?php
+										$paketTerkait = null;
+										try {
+											$stPaket = $pdo->prepare("SELECT code FROM packages WHERE intro_content_id=? AND status='published' LIMIT 1");
+											$stPaket->execute([(int)$content['id']]);
+											$paketTerkait = $stPaket->fetchColumn() ?: null;
+										} catch (Throwable $e) { $paketTerkait = null; }
+										?>
+										<div class="d-flex flex-wrap gap-2 mt-2 d-print-none">
+											<a class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($content['slug']); ?>" target="_blank" rel="noopener">📘 Materi Saja (PDF)</a>
+											<?php if ($paketTerkait): ?>
+											<a class="btn btn-danger btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($paketTerkait); ?>" target="_blank" rel="noopener">📄 LKPD Soal (PDF)</a>
+											<a class="btn btn-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($paketTerkait); ?>&amp;materi=<?php echo urlencode($content['slug']); ?>" target="_blank" rel="noopener">📚 Materi + Soal (PDF)</a>
+											<?php endif; ?>
+										</div>
+										<div class="small text-secondary mt-1 d-print-none">Unduh versi cetak A4 ber-LaTeX; mode <strong>LKPD Soal</strong> siap pakai guru.</div>
+										<?php endif; ?>
 										<div class="mt-2 d-flex flex-wrap gap-2 package-meta-chips">
 											<span class="badge rounded-pill text-bg-light border"><?php echo htmlspecialchars($badge); ?></span>
 											<?php if ($publishedAt !== ''): ?>
@@ -657,30 +675,6 @@ $renderHtml = function (?string $html): string {
 							</div>
 						<?php endif; ?>
 
-						<?php if (!empty($content['slug'])): ?>
-<div class="container px-0 pb-4">
-  <div class="card shadow-sm border-0" style="border-radius:1rem"><div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
-    <div class="flex-grow-1">
-      <strong>🖨️ Cetak / Unduh PDF A4</strong><br>
-      <span class="text-secondary small">Unduh <strong>Materi Saja</strong>, <strong>LKPD Soal</strong> siap pakai guru (hemat kertas A4), atau <strong>Materi + Soal</strong> lengkap dengan rumus LaTeX tajam.</span>
-    </div>
-    <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-outline-primary fw-bold rounded-pill px-3" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($content['slug']); ?>" target="_blank" rel="noopener">📘 Materi Saja (PDF)</a>
-      <?php
-      $paketTerkait = null;
-      try {
-          $stPaket = $pdo->prepare("SELECT code FROM packages WHERE intro_content_id=? AND status='published' LIMIT 1");
-          $stPaket->execute([(int)$content['id']]);
-          $paketTerkait = $stPaket->fetchColumn() ?: null;
-      } catch (Throwable $e) { $paketTerkait = null; }
-      if ($paketTerkait): ?>
-      <a class="btn btn-danger fw-bold rounded-pill px-3" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($paketTerkait); ?>" target="_blank" rel="noopener">📄 LKPD Soal (PDF)</a>
-      <a class="btn btn-primary fw-bold rounded-pill px-3" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($paketTerkait); ?>&amp;materi=<?php echo urlencode($content['slug']); ?>" target="_blank" rel="noopener">📚 Materi + Soal (PDF)</a>
-      <?php endif; ?>
-    </div>
-  </div></div>
-</div>
-<?php endif; ?>
 <?php if (function_exists('mathdosman_render_author_box')) echo mathdosman_render_author_box(); ?>
 
 						<?php if (function_exists('mathdosman_render_ad')) echo mathdosman_render_ad('in_content'); ?>
