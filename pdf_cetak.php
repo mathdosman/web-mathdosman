@@ -477,9 +477,23 @@ body{
 .modul-content svg,.modul-content img{max-width:85%;height:auto;display:block;margin:8px auto}
 
 .section-divider{
+  display:block;
   page-break-before:always;
   break-before:page;
-  padding-top:2px;
+  padding-top:0;
+}
+.sheet.sheet-lkpd{
+  padding:12mm 13mm 14mm 13mm;
+  page-break-before:always;
+  break-before:page;
+}
+@media print{
+  .sheet.sheet-lkpd{
+    padding:0;
+    margin:0;
+    page-break-before:always !important;
+    break-before:page !important;
+  }
 }
 
 .modul-footer{
@@ -522,11 +536,12 @@ body{
   </div>
 </div>
 
-<main class="sheet">
+<main>
 <?php if ($mode === 'materi' || $mode === 'gabungan'): ?>
+<div class="sheet">
   <article class="modul-doc">
     <header class="modul-banner">
-      <div class="modul-badge"><?= $mode === 'gabungan' ? 'Modul Belajar + Latihan Soal' : 'Modul Materi Pembelajaran' ?></div>
+      <div class="modul-badge"><?= $mode === 'gabungan' ? 'Bagian I · Modul Materi Pembelajaran' : 'Modul Materi Pembelajaran' ?></div>
       <h1><?= htmlspecialchars($judulDokumen) ?></h1>
       <p class="sub"><?= htmlspecialchars($subLabel ?: 'Matematika Terstruktur — MathDosman') ?></p>
     </header>
@@ -535,17 +550,17 @@ body{
       <?= $materi ? $materi['content_html'] : '' ?>
     </section>
 
-    <?php if ($mode === 'materi'): ?>
-      <footer class="modul-footer">
-        <span><strong>MATHDOSMAN</strong> — Portal Edukasi Matematika</span>
-        <span>Materi &amp; latihan interaktif lengkap di <strong>mathdosman.my.id</strong></span>
-      </footer>
-    <?php endif; ?>
+    <footer class="modul-footer">
+      <span><strong>MATHDOSMAN</strong> — Portal Edukasi Matematika</span>
+      <span>Materi &amp; latihan interaktif lengkap di <strong>mathdosman.my.id</strong></span>
+    </footer>
   </article>
+</div>
 <?php endif; ?>
 
 <?php if ($mode === 'soal' || $mode === 'gabungan'): ?>
-  <section class="lkpd-doc <?= $mode === 'gabungan' ? 'section-divider' : '' ?>">
+<div class="sheet <?= $mode === 'gabungan' ? 'sheet-lkpd' : '' ?>">
+  <section class="lkpd-doc">
     <header class="lkpd-kop">
       <p class="lkpd-school empty-line" id="kop-sekolah">Satuan Pendidikan: ........................................................................</p>
       <h1 class="lkpd-title">LEMBAR KERJA PESERTA DIDIK (LKPD)</h1>
@@ -622,6 +637,7 @@ body{
       <span>Pembahasan &amp; kunci jawaban tersedia online di mathdosman.my.id</span>
     </footer>
   </section>
+</div>
 <?php endif; ?>
 </main>
 
