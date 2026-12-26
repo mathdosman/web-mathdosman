@@ -98,6 +98,10 @@ html[data-bs-theme="dark"] .app-navbar {
     transition: all 0.18s ease-in-out;
 }
 
+.btn.rounded-pill {
+    border-radius: 9999px !important;
+}
+
 .btn-primary {
     background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
     border: 1px solid #1d4ed8;

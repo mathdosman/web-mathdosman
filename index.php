@@ -216,7 +216,7 @@ include __DIR__ . '/includes/header.php';
                                    class="form-control border-0 shadow-none px-1 py-1 text-dark bg-transparent flex-grow-1"
                                    placeholder="Cari materi atau soal, contoh: eksponen, peluang..."
                                    aria-label="Cari materi atau soal matematika">
-                            <button type="submit" class="btn btn-accent btn-sm rounded-pill px-3 py-2 fw-bold flex-shrink-0">
+                            <button type="submit" class="btn btn-accent btn-sm rounded-pill px-4 py-2 fw-bold flex-shrink-0">
                                 Cari
                             </button>
                         </form>
