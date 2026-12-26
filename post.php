@@ -580,6 +580,7 @@ $renderHtml = function (?string $html): string {
 										<?php endif; ?>
 										<div class="mt-2 d-flex flex-wrap gap-2 package-meta-chips">
 											<span class="badge rounded-pill text-bg-light border"><?php echo htmlspecialchars($badge); ?></span>
+											<a href="tentang.php" class="badge rounded-pill text-bg-light border text-decoration-none text-body"><i class="ti ti-user-check me-1 text-primary"></i>I Putu Darma Putra &middot; SMA Negeri 1 Gianyar</a>
 											<?php if ($displayDate !== ''): ?>
 												<span class="badge rounded-pill text-bg-light border"><i class="ti ti-calendar-event me-1"></i><?php echo ($isUpdatedDate ? 'Diperbarui ' : '') . htmlspecialchars(format_id_date($displayDate)); ?></span>
 											<?php endif; ?>

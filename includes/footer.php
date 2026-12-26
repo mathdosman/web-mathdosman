@@ -36,12 +36,14 @@ if ($isCommentAllowedPage && empty($useAdminSidebar) && empty($disable_public_fo
 				<?php else: ?>
 					<span>&copy; <?php echo date('Y'); ?> <span class="brand-math fw-bold">MATH</span><span class="brand-dosman fw-bold">DOSMAN</span></span>
 				<?php endif; ?>
+				<span class="d-block d-sm-inline ms-sm-2">&middot; Disusun oleh <a href="<?php echo $base_url; ?>/tentang.php" class="link-secondary text-decoration-none fw-semibold">I Putu Darma Putra</a> (Guru Matematika, SMA Negeri 1 Gianyar)</span>
 			</div>
 			<?php if (empty($hide_public_footer_links)): ?>
 				<div class="d-flex flex-wrap gap-3">
 					<a class="link-secondary text-decoration-none" href="<?php echo $base_url; ?>/tentang.php">Tentang</a>
 					<a class="link-secondary text-decoration-none" href="<?php echo $base_url; ?>/tentang-logo.php">Filosofi Logo</a>
 					<a class="link-secondary text-decoration-none" href="<?php echo $base_url; ?>/kontak.php">Kontak</a>
+					<a class="link-secondary text-decoration-none" href="https://www.instagram.com/iptdarmaputra/" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-instagram me-1"></i>Instagram</a>
 					<a class="link-secondary text-decoration-none" href="<?php echo $base_url; ?>/kebijakan-privasi.php">Kebijakan Privasi</a>
 					<a class="link-secondary text-decoration-none" href="<?php echo $base_url; ?>/syarat-ketentuan.php">Syarat &amp; Ketentuan</a>
 				</div>

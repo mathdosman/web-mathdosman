@@ -237,6 +237,12 @@ require_once __DIR__ . '/includes/header.php';
       <?php endforeach; ?>
     </div>
   <?php endif; ?>
+
+  <?php if (function_exists('mathdosman_render_author_box')): ?>
+    <div class="mt-4">
+      <?php echo mathdosman_render_author_box(); ?>
+    </div>
+  <?php endif; ?>
 </div>
 
 <script>

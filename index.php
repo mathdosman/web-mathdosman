@@ -207,15 +207,19 @@ include __DIR__ . '/includes/header.php';
                             Belajar runtut berdasarkan rumpun bidang keilmuan, alur materi pedagogis bertahap, serta bank soal latihan interaktif lengkap dengan pembahasan.
                         </p>
 
-                        <!-- Live Search Bar (Filter Instan Card Rumpun) -->
-                        <div class="d-flex align-items-center bg-white rounded-pill px-3 py-1 shadow-sm portal-hero-search">
+                        <!-- Pencarian Topik (Materi, Paket Soal, Bab, & Perangkat Ajar) -->
+                        <form action="cari.php" method="get" class="d-flex align-items-center bg-white rounded-pill p-1 ps-3 shadow-sm portal-hero-search">
                             <i class="ti ti-search text-muted fs-4 me-2 flex-shrink-0"></i>
-                            <input type="text"
+                            <input type="search"
                                    id="portalLiveSearch"
+                                   name="q"
                                    class="form-control border-0 shadow-none px-1 py-1 text-dark bg-transparent flex-grow-1"
-                                   placeholder="Cari topik (Aljabar, Limit, Lingkaran)..."
-                                   aria-label="Cari Bidang Matematika">
-                        </div>
+                                   placeholder="Cari materi atau soal, contoh: eksponen, peluang..."
+                                   aria-label="Cari materi atau soal matematika">
+                            <button type="submit" class="btn btn-accent btn-sm rounded-pill px-3 py-2 fw-bold flex-shrink-0">
+                                Cari
+                            </button>
+                        </form>
 
 
                         <!-- Quick Stats Strip -->
@@ -252,6 +256,42 @@ include __DIR__ . '/includes/header.php';
 
         
 
+        <!-- 1A. PINTU MASUK PER AUDIENS (PILIH JALUR BELAJAR) -->
+        <section class="card border-0 shadow-sm rounded-4 mb-3 mb-md-4" aria-label="Pilih jalur belajar">
+            <div class="card-body p-3">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                    <div class="fw-bold small text-body d-flex align-items-center gap-1">
+                        <i class="ti ti-sign-right text-primary"></i>
+                        <span>Mulai Sesuai Jalur Anda:</span>
+                    </div>
+                    <span class="small text-secondary d-none d-sm-inline">Disusun oleh I Putu Darma Putra &middot; Guru Matematika SMA Negeri 1 Gianyar</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="cari.php?jalur=smp" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1">
+                        <i class="ti ti-backpack"></i> SMP
+                    </a>
+                    <a href="cari.php?jalur=sma-10" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1">
+                        <i class="ti ti-school"></i> SMA Kelas 10
+                    </a>
+                    <a href="cari.php?jalur=sma-11" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1">
+                        <i class="ti ti-school"></i> SMA Kelas 11
+                    </a>
+                    <a href="cari.php?jalur=sma-12" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1">
+                        <i class="ti ti-school"></i> SMA Kelas 12
+                    </a>
+                    <a href="kategori.php?slug=bank-soal-ptn-tka" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1">
+                        <i class="ti ti-award"></i> UTBK / TKA
+                    </a>
+                    <a href="kategori.php?slug=prediksi-skd-cpns" class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1">
+                        <i class="ti ti-briefcase"></i> CPNS SKD
+                    </a>
+                    <a href="perangkat-ajar.php" class="btn btn-sm btn-accent rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1">
+                        <i class="ti ti-file-certificate"></i> Guru (Perangkat Ajar)
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- 1B. PERANGKAT AJAR TERBARU (UNTUK BAPAK/IBU GURU) -->
         <?php
         $latestPerangkat = [];
@@ -267,28 +307,30 @@ include __DIR__ . '/includes/header.php';
             <div class="card-body p-3 p-sm-4">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                     <div>
-                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold mb-1">📋 Khusus Guru Matematika SMA · Bisa Ganti Kop Sekolah</span>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold mb-1 d-inline-flex align-items-center gap-1">
+                            <i class="ti ti-file-certificate"></i> Khusus Guru Matematika SMA &middot; Bisa Ganti Kop Sekolah
+                        </span>
                         <h2 class="h4 fw-bold mb-0">Perangkat Ajar Terbaru</h2>
                         <p class="text-secondary small mb-0">CP &rarr; TP &rarr; ATP, Prota, Promes, KKTP, RPP Deep Learning &amp; STEM, LKPD, serta Asesmen + Kunci (PDF A4 &amp; Word).</p>
                     </div>
-                    <a href="perangkat-ajar.php" class="btn btn-primary btn-sm rounded-pill px-3 fw-bold">
-                        Lihat Semua Perangkat Ajar &rarr;
+                    <a href="perangkat-ajar.php" class="btn btn-accent btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1">
+                        Lihat Semua Perangkat Ajar <i class="ti ti-arrow-right"></i>
                     </a>
                 </div>
                 <div class="row g-3">
                     <?php foreach ($latestPerangkat as $pa): ?>
-                        <?php $tInfo = $paDocTypes[$pa['type']] ?? ['label' => 'Perangkat', 'icon' => '📄']; ?>
+                        <?php $tInfo = $paDocTypes[$pa['type']] ?? ['label' => 'Perangkat', 'icon' => '']; ?>
                         <div class="col-12 col-md-6 col-lg-3">
                             <a href="perangkat-ajar-view.php?slug=<?php echo urlencode((string)$pa['slug']); ?>"
                                class="card h-100 border rounded-4 text-decoration-none shadow-sm card-link card-link-pop">
                                 <div class="card-body p-3 d-flex flex-column">
                                     <div class="d-flex align-items-center justify-content-between gap-1 mb-2">
                                         <span class="badge bg-primary-subtle text-primary rounded-pill">Kelas <?php echo htmlspecialchars((string)$pa['kelas']); ?> <?php echo htmlspecialchars((string)$pa['jalur']); ?></span>
-                                        <span class="small text-secondary"><?php echo $tInfo['icon']; ?></span>
+                                        <i class="ti ti-file-text text-secondary"></i>
                                     </div>
                                     <div class="fw-bold text-body small mb-1" style="line-height:1.35"><?php echo htmlspecialchars((string)$pa['title']); ?></div>
-                                    <div class="text-secondary mt-auto pt-2 small" style="font-size:.78rem">
-                                        ✏️ Edit Kop &middot; Unduh PDF / Word
+                                    <div class="text-secondary mt-auto pt-2 small d-inline-flex align-items-center gap-1" style="font-size:.78rem">
+                                        <i class="ti ti-edit"></i> Edit Kop &middot; Unduh PDF / Word
                                     </div>
                                 </div>
                             </a>
