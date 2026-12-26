@@ -62,12 +62,12 @@ HTML
         'slug' => 'prota-promes-kktp-kelas-11-lanjut',
         'track' => 'xi-lanjut', 'kelas' => '11', 'fase' => 'Fase F+', 'jalur' => 'Tingkat Lanjut',
         'type' => 'prota', 'semester' => 'Ganjil & Genap', 'jp' => '180 JP / Tahun',
-        'title' => 'Prota, Promes & KKTP Lengkap — Matematika Tingkat Lanjut Kelas XI (180 JP)',
-        'subtitle' => 'Paket Administrasi Tahunan, Semesteran (5 JP/Minggu), dan Rubrik KKTP Kelas XI Tingkat Lanjut',
-        'summary' => 'Dokumen gabungan rapi Program Tahunan (180 JP), matriks Program Semester Ganjil–Genap, dan Rubrik KKTP (Tuntas ≥ 75) untuk Kelas XI Tingkat Lanjut.',
+        'title' => 'Program Tahunan (Prota) Matematika Tingkat Lanjut Kelas XI (180 JP)',
+        'subtitle' => 'Alokasi Waktu Tahunan 36 Minggu Efektif (5 JP/Minggu) Semester Ganjil & Genap',
+        'summary' => 'Program Tahunan (Prota) siap cetak A4 untuk Matematika Tingkat Lanjut Kelas XI (180 JP) lengkap dengan rincian per bab, STS/SAS/SAT, dan blok tanda tangan.',
         'updated_at' => '2026-12-26', 'order' => 32, 'show_signature' => true,
         'body_html' => <<<'HTML'
-<h2 class="pa-sec">A. Program Tahunan (Prota) — 180 JP (36 Minggu × 5 JP)</h2>
+<h2 class="pa-sec">Program Tahunan (Prota) — 180 JP (36 Minggu × 5 JP)</h2>
 <table class="pa-table">
   <thead><tr><th style="width:12%">Semester</th><th style="width:11%">Kode</th><th style="width:51%">Unit Pembelajaran</th><th style="width:12%">Alokasi</th><th style="width:14%">Minggu</th></tr></thead>
   <tbody>
@@ -80,11 +80,63 @@ HTML
     <tr><td class="text-center">ML.11.4</td><td>Bab 4: Transformasi Geometri Berbasis Matriks</td><td class="text-center">30 JP</td><td>6 Minggu</td></tr>
     <tr><td class="text-center">ML.11.5</td><td>Bab 5: Fungsi Trigonometri &amp; Pemodelan Gelombang</td><td class="text-center">25 JP</td><td>5 Minggu</td></tr>
     <tr><td class="text-center">STS/SAT</td><td>Sumatif Tengah &amp; Akhir Tahun</td><td class="text-center">10 JP</td><td>2 Minggu</td></tr>
+    <tr class="pa-row-total"><td colspan="3" class="text-end"><strong>Subtotal Semester Genap</strong></td><td class="text-center"><strong>90 JP</strong></td><td><strong>18 Minggu</strong></td></tr>
     <tr class="pa-row-grand"><td colspan="3" class="text-end"><strong>TOTAL 1 TAHUN PELAJARAN</strong></td><td class="text-center"><strong>180 JP</strong></td><td><strong>36 Minggu</strong></td></tr>
   </tbody>
 </table>
-<div class="pa-page-break"></div>
-<h2 class="pa-sec">B. KKTP (Kriteria Ketercapaian Tujuan Pembelajaran) Kelas XI Tingkat Lanjut</h2>
+HTML
+    ],
+
+    [
+        'slug' => 'promes-matematika-kelas-11-lanjut',
+        'track' => 'xi-lanjut', 'kelas' => '11', 'fase' => 'Fase F+', 'jalur' => 'Tingkat Lanjut',
+        'type' => 'promes', 'semester' => 'Ganjil & Genap', 'jp' => '90 JP + 90 JP',
+        'title' => 'Program Semester (Promes) Ganjil & Genap Matematika Tingkat Lanjut Kelas XI',
+        'subtitle' => 'Matriks Distribusi Minggu Efektif (5 JP/Minggu) Juli–Desember & Januari–Juni',
+        'summary' => 'Program Semester (Promes) Matematika Tingkat Lanjut Kelas XI berbentuk matriks mingguan siap pakai untuk administrasi guru dan supervisi.',
+        'updated_at' => '2026-12-26', 'order' => 32.2, 'show_signature' => true,
+        'body_html' => <<<'HTML'
+<h2 class="pa-sec">A. Program Semester Ganjil (90 JP — 18 Minggu × 5 JP)</h2>
+<table class="pa-table pa-table-compact">
+  <thead>
+    <tr><th rowspan="2" style="width:10%">Kode</th><th rowspan="2" style="width:38%">Pokok Bahasan</th><th rowspan="2" style="width:7%">JP</th><th colspan="3">Jul</th><th colspan="4">Agu</th><th colspan="4">Sep</th><th colspan="4">Okt</th><th colspan="4">Nov</th><th colspan="2">Des</th></tr>
+    <tr><th>3</th><th>4</th><th>5</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th></tr>
+  </thead>
+  <tbody class="text-center">
+    <tr><td><strong>ML.11.1</strong></td><td class="text-start">Bilangan Kompleks (Kartesius &amp; Polar)</td><td>25</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>ML.11.2</strong></td><td class="text-start">Polinomial (Horner, Sisa &amp; Faktor)</td><td>35</td><td></td><td></td><td></td><td></td><td></td><td>5</td><td>5</td><td>5</td><td></td><td>5</td><td>5</td><td>5</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>STS</strong></td><td class="text-start">Sumatif Tengah Semester Ganjil</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>ML.11.3a</strong></td><td class="text-start">Matriks &amp; Operasi Aljabar Matriks</td><td>20</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td>5</td><td>5</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>SAS</strong></td><td class="text-start">Sumatif Akhir Semester Ganjil</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td>C</td></tr>
+  </tbody>
+</table>
+<h2 class="pa-sec">B. Program Semester Genap (90 JP — 18 Minggu × 5 JP)</h2>
+<table class="pa-table pa-table-compact">
+  <thead>
+    <tr><th rowspan="2" style="width:10%">Kode</th><th rowspan="2" style="width:38%">Pokok Bahasan</th><th rowspan="2" style="width:7%">JP</th><th colspan="4">Jan</th><th colspan="4">Feb</th><th colspan="3">Mar</th><th colspan="3">Apr</th><th colspan="4">Mei</th><th colspan="2">Jun</th></tr>
+    <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th></tr>
+  </thead>
+  <tbody class="text-center">
+    <tr><td><strong>ML.11.3b</strong></td><td class="text-start">Determinan, Invers Matriks &amp; SPL</td><td>25</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>ML.11.4</strong></td><td class="text-start">Transformasi Geometri Berbasis Matriks</td><td>30</td><td></td><td></td><td></td><td></td><td></td><td>5</td><td>5</td><td></td><td>5</td><td>5</td><td>5</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>STS</strong></td><td class="text-start">Sumatif Tengah Semester Genap</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>ML.11.5</strong></td><td class="text-start">Fungsi Trigonometri &amp; Gelombang</td><td>25</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td><td></td><td></td></tr>
+    <tr><td><strong>SAT</strong></td><td class="text-start">Sumatif Akhir Tahun</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td>C</td></tr>
+  </tbody>
+</table>
+HTML
+    ],
+
+    [
+        'slug' => 'kktp-matematika-kelas-11-lanjut',
+        'track' => 'xi-lanjut', 'kelas' => '11', 'fase' => 'Fase F+', 'jalur' => 'Tingkat Lanjut',
+        'type' => 'kktp', 'semester' => 'Ganjil & Genap', 'jp' => '5 TP Utama Fase F+',
+        'title' => 'KKTP (Kriteria Ketercapaian Tujuan Pembelajaran) Matematika Tingkat Lanjut Kelas XI',
+        'subtitle' => 'Rubrik 4 Interval Nilai per Tujuan Pembelajaran (Tuntas ≥ 75)',
+        'summary' => 'Dokumen KKTP Matematika Tingkat Lanjut Kelas XI lengkap dengan deskripsi rubrik ketercapaian untuk Bilangan Kompleks, Polinomial, Matriks, Transformasi, dan Fungsi Trigonometri.',
+        'updated_at' => '2026-12-26', 'order' => 32.5, 'show_signature' => true,
+        'body_html' => <<<'HTML'
+<h2 class="pa-sec">Rubrik KKTP Matematika Tingkat Lanjut Kelas XI (Tuntas ≥ 75)</h2>
 <p class="pa-intro-note">Batas ketuntasan minimal ditetapkan pada kategori <strong>Baik (75–87)</strong>; peserta didik dengan capaian &lt; 75 mengikuti program remedial terarah.</p>
 <table class="pa-table">
   <thead><tr><th style="width:10%">Kode</th><th style="width:22%">Perlu Bimbingan (0–55)</th><th style="width:23%">Cukup (56–74)</th><th style="width:23%">Baik / Tuntas (75–87)</th><th style="width:22%">Sangat Baik (88–100)</th></tr></thead>
@@ -92,7 +144,8 @@ HTML
     <tr><td class="text-center"><strong>ML.11.1</strong></td><td>Belum memahami unit imajiner \(i^2=-1\).</td><td>Mampu menjumlah/mengali, keliru pada pembagian/bentuk polar.</td><td>Mampu seluruh operasi kartesius, konjugat, modulus, &amp; polar.</td><td>Mampu memodelkan impedansi AC &amp; argumen bidang Argand.</td></tr>
     <tr><td class="text-center"><strong>ML.11.2</strong></td><td>Belum menguasai operasi suku banyak dasar.</td><td>Mampu skema Horner dasar, belum tepat pada Teorema Sisa/Faktor.</td><td>Mampu menentukan sisa, faktor, dan akar rasional polinomial.</td><td>Mampu memodelkan desain kemasan/kurva polinomial STEM.</td></tr>
     <tr><td class="text-center"><strong>ML.11.3</strong></td><td>Belum memahami ordo dan penjumlahan matriks.</td><td>Mampu perkalian matriks, keliru pada determinan/invers.</td><td>Mampu menentukan determinan, invers, dan solusi SPL matriks.</td><td>Mampu menerapkan matriks pada enkripsi Hill Cipher / citra.</td></tr>
-    <tr><td class="text-center"><strong>ML.11.4–5</strong></td><td>Belum memahami koordinat bayangan transformasi.</td><td>Mampu transformasi tunggal, belum tepat pada komposisi matriks.</td><td>Mampu komposisi transformasi matriks &amp; grafik gelombang sinus.</td><td>Mampu merancang animasi geometri 2D &amp; model gelombang nyata.</td></tr>
+    <tr><td class="text-center"><strong>ML.11.4</strong></td><td>Belum memahami koordinat bayangan transformasi.</td><td>Mampu transformasi tunggal, belum tepat pada komposisi matriks.</td><td>Mampu menentukan bayangan titik &amp; kurva dengan komposisi matriks.</td><td>Mampu merancang animasi geometri 2D &amp; pola simetri digital.</td></tr>
+    <tr><td class="text-center"><strong>ML.11.5</strong></td><td>Belum memahami amplitudo dan periode fungsi sinus.</td><td>Mampu menggambar grafik dasar, keliru pada pergeseran fase.</td><td>Mampu menentukan persamaan &amp; grafik fungsi trigonometri/rasional.</td><td>Mampu memodelkan gelombang suara/pasang surut secara mandiri.</td></tr>
   </tbody>
 </table>
 HTML

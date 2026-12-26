@@ -57,12 +57,12 @@ HTML
         'slug' => 'prota-promes-kktp-kelas-12-wajib',
         'track' => 'xii-wajib', 'kelas' => '12', 'fase' => 'Fase F', 'jalur' => 'Wajib',
         'type' => 'prota', 'semester' => 'Ganjil & Genap', 'jp' => '96 JP / Tahun',
-        'title' => 'Prota, Promes & KKTP Lengkap — Matematika Wajib Kelas XII (96 JP)',
-        'subtitle' => 'Administrasi Tahunan, Semesteran (32 Minggu Efektif), dan Rubrik KKTP Kelas XII Wajib',
-        'summary' => 'Dokumen gabungan Program Tahunan (96 JP), distribusi Program Semester Ganjil–Genap, dan Rubrik KKTP (Tuntas ≥ 75) untuk Kelas XII Matematika Wajib.',
+        'title' => 'Program Tahunan (Prota) Matematika Wajib Kelas XII (96 JP)',
+        'subtitle' => 'Alokasi Waktu Tahunan 32 Minggu Efektif (3 JP/Minggu) Semester Ganjil & Genap',
+        'summary' => 'Program Tahunan (Prota) siap cetak A4 untuk Matematika Wajib Kelas XII (96 JP) lengkap dengan rincian per bab, STS/SAS/US, dan blok pengesahan.',
         'updated_at' => '2026-12-26', 'order' => 40, 'show_signature' => true,
         'body_html' => <<<'HTML'
-<h2 class="pa-sec">A. Program Tahunan (Prota) — 96 JP (32 Minggu Efektif × 3 JP)</h2>
+<h2 class="pa-sec">Program Tahunan (Prota) — 96 JP (32 Minggu Efektif × 3 JP)</h2>
 <table class="pa-table">
   <thead><tr><th style="width:12%">Semester</th><th style="width:11%">Kode</th><th style="width:51%">Unit Pembelajaran</th><th style="width:12%">Alokasi</th><th style="width:14%">Minggu</th></tr></thead>
   <tbody>
@@ -72,11 +72,60 @@ HTML
     <tr class="pa-row-total"><td colspan="3" class="text-end"><strong>Subtotal Semester Ganjil</strong></td><td class="text-center"><strong>54 JP</strong></td><td><strong>18 Minggu</strong></td></tr>
     <tr><td class="text-center" rowspan="2"><strong>Genap</strong></td><td class="text-center">M.12.3</td><td>Bab 3: Kombinatorika (Pencacahan, Permutasi, Kombinasi) &amp; Peluang</td><td class="text-center">33 JP</td><td>11 Minggu</td></tr>
     <tr><td class="text-center">US/TKA</td><td>Asesmen Sumatif Akhir Jenjang &amp; Penguatan UTBK/TKA</td><td class="text-center">9 JP</td><td>3 Minggu</td></tr>
+    <tr class="pa-row-total"><td colspan="3" class="text-end"><strong>Subtotal Semester Genap</strong></td><td class="text-center"><strong>42 JP</strong></td><td><strong>14 Minggu</strong></td></tr>
     <tr class="pa-row-grand"><td colspan="3" class="text-end"><strong>TOTAL 1 TAHUN PELAJARAN</strong></td><td class="text-center"><strong>96 JP</strong></td><td><strong>32 Minggu</strong></td></tr>
   </tbody>
 </table>
-<div class="pa-page-break"></div>
-<h2 class="pa-sec">B. KKTP (Kriteria Ketercapaian Tujuan Pembelajaran) Kelas XII Wajib</h2>
+HTML
+    ],
+
+    [
+        'slug' => 'promes-matematika-kelas-12-wajib',
+        'track' => 'xii-wajib', 'kelas' => '12', 'fase' => 'Fase F', 'jalur' => 'Wajib',
+        'type' => 'promes', 'semester' => 'Ganjil & Genap', 'jp' => '54 JP + 42 JP',
+        'title' => 'Program Semester (Promes) Ganjil & Genap Matematika Wajib Kelas XII',
+        'subtitle' => 'Matriks Distribusi Minggu Efektif (3 JP/Minggu) Juli–Desember & Januari–April',
+        'summary' => 'Program Semester (Promes) Matematika Wajib Kelas XII berbentuk matriks mingguan siap pakai untuk administrasi guru dan supervisi akademik.',
+        'updated_at' => '2026-12-26', 'order' => 40.2, 'show_signature' => true,
+        'body_html' => <<<'HTML'
+<h2 class="pa-sec">A. Program Semester Ganjil (54 JP — 18 Minggu × 3 JP)</h2>
+<table class="pa-table pa-table-compact">
+  <thead>
+    <tr><th rowspan="2" style="width:10%">Kode</th><th rowspan="2" style="width:38%">Pokok Bahasan</th><th rowspan="2" style="width:7%">JP</th><th colspan="3">Jul</th><th colspan="4">Agu</th><th colspan="4">Sep</th><th colspan="4">Okt</th><th colspan="4">Nov</th><th colspan="2">Des</th></tr>
+    <tr><th>3</th><th>4</th><th>5</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th></tr>
+  </thead>
+  <tbody class="text-center">
+    <tr><td><strong>M.12.1</strong></td><td class="text-start">Transformasi Fungsi (Translasi, Refleksi, Dilatasi)</td><td>24</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>STS</strong></td><td class="text-start">Sumatif Tengah Semester Ganjil</td><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>M.12.2</strong></td><td class="text-start">Busur, Juring &amp; Tembereng Lingkaran</td><td>24</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>SAS</strong></td><td class="text-start">Sumatif Akhir Semester Ganjil</td><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td><td>C</td></tr>
+  </tbody>
+</table>
+<h2 class="pa-sec">B. Program Semester Genap (42 JP — 14 Minggu Efektif × 3 JP)</h2>
+<table class="pa-table pa-table-compact">
+  <thead>
+    <tr><th rowspan="2" style="width:10%">Kode</th><th rowspan="2" style="width:42%">Pokok Bahasan</th><th rowspan="2" style="width:7%">JP</th><th colspan="4">Jan</th><th colspan="4">Feb</th><th colspan="4">Mar</th><th colspan="2">Apr</th></tr>
+    <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th></tr>
+  </thead>
+  <tbody class="text-center">
+    <tr><td><strong>M.12.3</strong></td><td class="text-start">Kombinatorika &amp; Peluang Kejadian Majemuk</td><td>33</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td></td><td></td><td></td></tr>
+    <tr><td><strong>US/TKA</strong></td><td class="text-start">Asesmen Sumatif Akhir Jenjang &amp; Penguatan UTBK</td><td>9</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td><td>3</td><td>3</td></tr>
+  </tbody>
+</table>
+HTML
+    ],
+
+    [
+        'slug' => 'kktp-matematika-kelas-12-wajib',
+        'track' => 'xii-wajib', 'kelas' => '12', 'fase' => 'Fase F', 'jalur' => 'Wajib',
+        'type' => 'kktp', 'semester' => 'Ganjil & Genap', 'jp' => '3 TP Utama Fase F',
+        'title' => 'KKTP (Kriteria Ketercapaian Tujuan Pembelajaran) Matematika Wajib Kelas XII',
+        'subtitle' => 'Rubrik 4 Interval Nilai per Tujuan Pembelajaran (Tuntas ≥ 75)',
+        'summary' => 'Dokumen KKTP Matematika Wajib Kelas XII lengkap dengan deskripsi rubrik ketercapaian untuk Transformasi Fungsi, Busur & Juring, serta Kombinatorika & Peluang.',
+        'updated_at' => '2026-12-26', 'order' => 40.5, 'show_signature' => true,
+        'body_html' => <<<'HTML'
+<h2 class="pa-sec">Rubrik KKTP Matematika Wajib Kelas XII (Tuntas ≥ 75)</h2>
+<p class="pa-intro-note">Batas ketuntasan minimal ditetapkan pada kategori <strong>Baik (75–87)</strong>; peserta didik dengan capaian &lt; 75 mengikuti program remedial terarah.</p>
 <table class="pa-table">
   <thead><tr><th style="width:10%">Kode</th><th style="width:22%">Perlu Bimbingan (0–55)</th><th style="width:23%">Cukup (56–74)</th><th style="width:23%">Baik / Tuntas (75–87)</th><th style="width:22%">Sangat Baik (88–100)</th></tr></thead>
   <tbody>

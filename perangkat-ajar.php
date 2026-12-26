@@ -22,6 +22,7 @@ $filtered = array_values(array_filter($allDocs, static function (array $d) use (
 
 $page_title = 'Perangkat Ajar Matematika SMA (Kurikulum Merdeka, Deep Learning & STEM)';
 $meta_description = 'Unduh gratis Perangkat Ajar Matematika SMA Kelas X, XI, XII (Wajib & Tingkat Lanjut): CP, TP, ATP, Prota, Promes, KKTP, RPP/Modul Ajar Deep Learning & STEM, LKPD, serta Asesmen + Kisi-Kisi & Kunci. Kop & identitas sekolah bisa diedit sendiri, ekspor PDF A4 & Word (.doc).';
+$body_class = 'front-page';
 require_once __DIR__ . '/includes/header.php';
 ?>
 <style>
@@ -78,7 +79,7 @@ require_once __DIR__ . '/includes/header.php';
         <div class="card-body p-3 d-flex align-items-start gap-3">
           <span class="badge bg-primary-subtle text-primary rounded-3 p-2 fs-5"><i class="ti ti-files"></i></span>
           <div>
-            <div class="fw-bold small">52 Dokumen Lengkap (Gratis)</div>
+            <div class="fw-bold small"><?= count($allDocs) ?> Dokumen Lengkap (Gratis)</div>
             <div class="small text-secondary">Kelas X, XI, XII (Wajib &amp; Tingkat Lanjut): CP, TP, ATP, Prota, Promes, KKTP, RPP STEM, LKPD, &amp; Asesmen.</div>
           </div>
         </div>
@@ -235,10 +236,19 @@ require_once __DIR__ . '/includes/header.php';
   <!-- GRID DOKUMEN -->
   <?php if (empty($filtered)): ?>
     <div class="alert alert-info rounded-4 p-4 text-center">
-      <div class="fs-3 mb-1">🛠️</div>
-      <strong>Perangkat Ajar untuk filter ini sedang dalam tahap penyusunan (Fase 2–4).</strong>
-      <div class="small text-secondary mt-1">Saat ini seluruh kerangka &amp; perangkat standar emas <strong>Kelas X (Fase E)</strong> sudah tersedia dan siap diunduh.</div>
-      <a href="perangkat-ajar.php" class="btn btn-primary btn-sm rounded-pill px-4 mt-3 fw-bold">Lihat Semua Perangkat Tersedia</a>
+      <div class="fs-2 mb-1 text-primary"><i class="ti ti-info-circle"></i></div>
+      <?php if ($filterKelas === '10' && strtolower($filterJalur) === 'tingkat lanjut'): ?>
+        <strong>Kelas X (Fase E) hanya memiliki jalur Matematika Wajib.</strong>
+        <div class="small text-secondary mt-1">Sesuai Kurikulum Merdeka, mata pelajaran <strong>Matematika Tingkat Lanjut</strong> baru dimulai di <strong>Kelas XI &amp; XII (Fase F+)</strong>.</div>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+          <a href="perangkat-ajar.php?kelas=10&amp;jalur=Wajib" class="btn btn-primary btn-sm rounded-pill px-4 fw-bold">Lihat Kelas X Wajib</a>
+          <a href="perangkat-ajar.php?jalur=Tingkat+Lanjut" class="btn btn-outline-primary btn-sm rounded-pill px-4 fw-bold">Lihat Kelas XI &amp; XII Tingkat Lanjut</a>
+        </div>
+      <?php else: ?>
+        <strong>Belum ada dokumen yang cocok dengan kombinasi filter ini.</strong>
+        <div class="small text-secondary mt-1">Silakan reset filter atau pilih kelas/jalur lainnya untuk melihat seluruh <?= count($allDocs) ?> dokumen perangkat ajar yang tersedia.</div>
+        <a href="perangkat-ajar.php" class="btn btn-primary btn-sm rounded-pill px-4 mt-3 fw-bold">Lihat Semua Perangkat Tersedia</a>
+      <?php endif; ?>
     </div>
   <?php else: ?>
     <div class="row g-3 g-md-4" id="paDocsGrid">

@@ -55,14 +55,94 @@ HTML
     <tr class="pa-row-grand"><td colspan="3" class="text-end"><strong>TOTAL ALOKASI 1 TAHUN PELAJARAN</strong></td><td class="text-center"><strong>160 JP</strong></td><td><strong>32 Minggu Efektif</strong></td></tr>
   </tbody>
 </table>
-<div class="pa-page-break"></div>
-<h2 class="pa-sec">B. KKTP (Kriteria Ketercapaian Tujuan Pembelajaran) Kelas XII Tingkat Lanjut</h2>
+HTML
+    ],
+
+    [
+        'slug' => 'prota-matematika-kelas-12-lanjut',
+        'track' => 'xii-lanjut', 'kelas' => '12', 'fase' => 'Fase F+', 'jalur' => 'Tingkat Lanjut',
+        'type' => 'prota', 'semester' => 'Ganjil & Genap', 'jp' => '160 JP / Tahun',
+        'title' => 'Program Tahunan (Prota) Matematika Tingkat Lanjut Kelas XII (160 JP)',
+        'subtitle' => 'Alokasi Waktu Tahunan 32 Minggu Efektif (5 JP/Minggu) Semester Ganjil & Genap',
+        'summary' => 'Program Tahunan (Prota) siap cetak A4 untuk Matematika Tingkat Lanjut Kelas XII (160 JP): Geometri Analitik, Limit, Turunan, Integral, dan Distribusi Peluang.',
+        'updated_at' => '2026-12-26', 'order' => 46.2, 'show_signature' => true,
+        'body_html' => <<<'HTML'
+<h2 class="pa-sec">Program Tahunan (Prota) — 160 JP (32 Minggu Efektif × 5 JP)</h2>
+<table class="pa-table">
+  <thead><tr><th style="width:12%">Semester</th><th style="width:11%">Kode</th><th style="width:51%">Unit Pembelajaran</th><th style="width:12%">Alokasi</th><th style="width:14%">Minggu</th></tr></thead>
+  <tbody>
+    <tr><td class="text-center" rowspan="4"><strong>Ganjil</strong></td><td class="text-center">ML.12.1</td><td>Bab 1: Geometri Analitik (Lingkaran &amp; Irisan Kerucut)</td><td class="text-center">30 JP</td><td>6 Minggu</td></tr>
+    <tr><td class="text-center">ML.12.2</td><td>Bab 2: Limit Fungsi Aljabar, Tak Hingga &amp; Trigonometri</td><td class="text-center">25 JP</td><td>5 Minggu</td></tr>
+    <tr><td class="text-center">ML.12.3</td><td>Bab 3: Turunan Fungsi Aljabar/Trigonometri &amp; Optimasi</td><td class="text-center">25 JP</td><td>5 Minggu</td></tr>
+    <tr><td class="text-center">STS/SAS</td><td>Sumatif Tengah &amp; Akhir Semester Ganjil</td><td class="text-center">10 JP</td><td>2 Minggu</td></tr>
+    <tr class="pa-row-total"><td colspan="3" class="text-end"><strong>Subtotal Semester Ganjil</strong></td><td class="text-center"><strong>90 JP</strong></td><td><strong>18 Minggu</strong></td></tr>
+    <tr><td class="text-center" rowspan="3"><strong>Genap</strong></td><td class="text-center">ML.12.4</td><td>Bab 4: Integral Tak Tentu, Tentu, &amp; Luas Daerah</td><td class="text-center">30 JP</td><td>6 Minggu</td></tr>
+    <tr><td class="text-center">ML.12.5</td><td>Bab 5: Distribusi Peluang Binomial &amp; Normal</td><td class="text-center">25 JP</td><td>5 Minggu</td></tr>
+    <tr><td class="text-center">US/TKA</td><td>Sumatif Akhir Jenjang &amp; Penguatan UTBK-SNBT/Mandiri</td><td class="text-center">15 JP</td><td>3 Minggu</td></tr>
+    <tr class="pa-row-total"><td colspan="3" class="text-end"><strong>Subtotal Semester Genap</strong></td><td class="text-center"><strong>70 JP</strong></td><td><strong>14 Minggu</strong></td></tr>
+    <tr class="pa-row-grand"><td colspan="3" class="text-end"><strong>TOTAL 1 TAHUN PELAJARAN</strong></td><td class="text-center"><strong>160 JP</strong></td><td><strong>32 Minggu</strong></td></tr>
+  </tbody>
+</table>
+HTML
+    ],
+
+    [
+        'slug' => 'promes-matematika-kelas-12-lanjut',
+        'track' => 'xii-lanjut', 'kelas' => '12', 'fase' => 'Fase F+', 'jalur' => 'Tingkat Lanjut',
+        'type' => 'promes', 'semester' => 'Ganjil & Genap', 'jp' => '90 JP + 70 JP',
+        'title' => 'Program Semester (Promes) Ganjil & Genap Matematika Tingkat Lanjut Kelas XII',
+        'subtitle' => 'Matriks Distribusi Minggu Efektif (5 JP/Minggu) Juli–Desember & Januari–April',
+        'summary' => 'Program Semester (Promes) Matematika Tingkat Lanjut Kelas XII berbentuk matriks mingguan siap pakai untuk administrasi guru dan supervisi.',
+        'updated_at' => '2026-12-26', 'order' => 46.4, 'show_signature' => true,
+        'body_html' => <<<'HTML'
+<h2 class="pa-sec">A. Program Semester Ganjil (90 JP — 18 Minggu × 5 JP)</h2>
+<table class="pa-table pa-table-compact">
+  <thead>
+    <tr><th rowspan="2" style="width:10%">Kode</th><th rowspan="2" style="width:38%">Pokok Bahasan</th><th rowspan="2" style="width:7%">JP</th><th colspan="3">Jul</th><th colspan="4">Agu</th><th colspan="4">Sep</th><th colspan="4">Okt</th><th colspan="4">Nov</th><th colspan="2">Des</th></tr>
+    <tr><th>3</th><th>4</th><th>5</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th></tr>
+  </thead>
+  <tbody class="text-center">
+    <tr><td><strong>ML.12.1</strong></td><td class="text-start">Geometri Analitik (Lingkaran &amp; Irisan Kerucut)</td><td>30</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>ML.12.2</strong></td><td class="text-start">Limit Aljabar, Tak Hingga &amp; Trigonometri</td><td>25</td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td>5</td><td></td><td>5</td><td>5</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>STS</strong></td><td class="text-start">Sumatif Tengah Semester Ganjil</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>ML.12.3</strong></td><td class="text-start">Turunan Fungsi &amp; Optimasi STEM</td><td>25</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>SAS</strong></td><td class="text-start">Sumatif Akhir Semester Ganjil</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td>C</td></tr>
+  </tbody>
+</table>
+<h2 class="pa-sec">B. Program Semester Genap (70 JP — 14 Minggu Efektif × 5 JP)</h2>
+<table class="pa-table pa-table-compact">
+  <thead>
+    <tr><th rowspan="2" style="width:10%">Kode</th><th rowspan="2" style="width:42%">Pokok Bahasan</th><th rowspan="2" style="width:7%">JP</th><th colspan="4">Jan</th><th colspan="4">Feb</th><th colspan="4">Mar</th><th colspan="2">Apr</th></tr>
+    <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th></tr>
+  </thead>
+  <tbody class="text-center">
+    <tr><td><strong>ML.12.4</strong></td><td class="text-start">Integral Tak Tentu, Tentu &amp; Luas Daerah</td><td>30</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>ML.12.5</strong></td><td class="text-start">Distribusi Peluang Binomial &amp; Normal</td><td>25</td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td><td></td><td></td></tr>
+    <tr><td><strong>US/TKA</strong></td><td class="text-start">Sumatif Akhir Jenjang &amp; Penguatan UTBK</td><td>15</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td>5</td><td>5</td></tr>
+  </tbody>
+</table>
+HTML
+    ],
+
+    [
+        'slug' => 'kktp-matematika-kelas-12-lanjut',
+        'track' => 'xii-lanjut', 'kelas' => '12', 'fase' => 'Fase F+', 'jalur' => 'Tingkat Lanjut',
+        'type' => 'kktp', 'semester' => 'Ganjil & Genap', 'jp' => '5 TP Utama Fase F+',
+        'title' => 'KKTP (Kriteria Ketercapaian Tujuan Pembelajaran) Matematika Tingkat Lanjut Kelas XII',
+        'subtitle' => 'Rubrik 4 Interval Nilai per Tujuan Pembelajaran (Tuntas ≥ 75)',
+        'summary' => 'Dokumen KKTP Matematika Tingkat Lanjut Kelas XII lengkap dengan deskripsi rubrik ketercapaian untuk Geometri Analitik, Limit, Turunan, Integral, dan Distribusi Peluang.',
+        'updated_at' => '2026-12-26', 'order' => 46.6, 'show_signature' => true,
+        'body_html' => <<<'HTML'
+<h2 class="pa-sec">Rubrik KKTP Matematika Tingkat Lanjut Kelas XII (Tuntas ≥ 75)</h2>
+<p class="pa-intro-note">Batas ketuntasan minimal ditetapkan pada kategori <strong>Baik (75–87)</strong>; peserta didik dengan capaian &lt; 75 mengikuti program remedial terarah.</p>
 <table class="pa-table">
   <thead><tr><th style="width:10%">Kode</th><th style="width:22%">Perlu Bimbingan (0–55)</th><th style="width:23%">Cukup (56–74)</th><th style="width:23%">Baik / Tuntas (75–87)</th><th style="width:22%">Sangat Baik (88–100)</th></tr></thead>
   <tbody>
     <tr><td class="text-center"><strong>ML.12.1</strong></td><td>Belum memahami persamaan lingkaran pusat \((a,b)\).</td><td>Mampu lingkaran dasar, belum tepat pada parabola/elips.</td><td>Mampu menentukan unsur &amp; persamaan irisan kerucut.</td><td>Mampu memodelkan fokus antena parabola/orbit elips.</td></tr>
-    <tr><td class="text-center"><strong>ML.12.2–3</strong></td><td>Belum menguasai pemfaktoran bentuk tak tentu \(0/0\).</td><td>Mampu limit &amp; turunan dasar, keliru pada aturan rantai/optimasi.</td><td>Mampu menghitung limit, turunan, gradien, &amp; nilai stasioner.</td><td>Mampu menyelesaikan optimasi teknik/biaya secara mandiri.</td></tr>
-    <tr><td class="text-center"><strong>ML.12.4–5</strong></td><td>Belum memahami integral sebagai anti-turunan.</td><td>Mampu integral polinomial dasar, keliru pada batas luas/tabel \(Z\).</td><td>Mampu menghitung integral tentu, luas, binomial, &amp; normal \(Z\).</td><td>Mampu menerapkan integral &amp; distribusi normal pada data STEM.</td></tr>
+    <tr><td class="text-center"><strong>ML.12.2</strong></td><td>Belum menguasai pemfaktoran bentuk tak tentu \(0/0\).</td><td>Mampu limit aljabar rutin, keliru pada limit trigonometri/tak hingga.</td><td>Mampu menentukan limit aljabar, tak hingga, &amp; trigonometri.</td><td>Mampu menganalisis kekontinuan dan kecepatan sesaat STEM.</td></tr>
+    <tr><td class="text-center"><strong>ML.12.3</strong></td><td>Belum memahami aturan pangkat turunan dasar.</td><td>Mampu turunan dasar, keliru pada aturan rantai/optimasi.</td><td>Mampu menentukan turunan, gradien, &amp; nilai stasioner/optimasi.</td><td>Mampu menyelesaikan optimasi teknik/biaya secara mandiri.</td></tr>
+    <tr><td class="text-center"><strong>ML.12.4</strong></td><td>Belum memahami integral sebagai anti-turunan.</td><td>Mampu integral polinomial dasar, keliru pada substitusi/batas luas.</td><td>Mampu menghitung integral tak tentu, tentu, &amp; luas daerah.</td><td>Mampu memodelkan jarak tempuh &amp; luas lengkung STEM.</td></tr>
+    <tr><td class="text-center"><strong>ML.12.5</strong></td><td>Belum memahami variabel acak diskrit/kontinu.</td><td>Mampu peluang binomial sederhana, keliru pada konversi skor-\(Z\).</td><td>Mampu menghitung peluang binomial &amp; normal memakai tabel \(Z\).</td><td>Mampu menerapkan distribusi normal pada analisis <em>Quality Control</em>.</td></tr>
   </tbody>
 </table>
 HTML
