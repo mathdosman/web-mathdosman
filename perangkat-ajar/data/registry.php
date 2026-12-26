@@ -106,6 +106,8 @@ function pa_load_all_docs(): array
     $docs = [];
     $dataFiles = [
         __DIR__ . '/kelas_x_wajib.php',
+        __DIR__ . '/kelas_x_sem1_rpp_asesmen.php',
+        __DIR__ . '/kelas_x_sem2_rpp_asesmen.php',
         __DIR__ . '/kelas_xi_wajib.php',
         __DIR__ . '/kelas_xi_lanjut.php',
         __DIR__ . '/kelas_xii_wajib.php',
