@@ -102,6 +102,13 @@ html[data-bs-theme="dark"] .app-navbar {
     border-radius: 9999px !important;
 }
 
+.portal-hero-search .btn-accent {
+    border: 0 !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.28);
+    padding: 0.45rem 1.35rem !important;
+}
+
 .btn-primary {
     background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
     border: 1px solid #1d4ed8;
