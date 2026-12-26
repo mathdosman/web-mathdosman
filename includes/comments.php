@@ -67,6 +67,36 @@ if (!function_exists('app_comments_rate_limited')) {
     }
 }
 
+if (!function_exists('app_comments_detect_spam')) {
+    function app_comments_detect_spam(string $name, string $body): ?string
+    {
+        $combined = $name . "\n" . $body;
+
+        // 1. Blokir huruf Sirilik (spam SEO Rusia)
+        if (preg_match('/\p{Cyrillic}/u', $combined)) {
+            return 'Komentar mengandung karakter yang tidak diizinkan.';
+        }
+
+        // 2. Blokir tag HTML atau BBCode tautan
+        if (preg_match('/<\s*a\b|<\/a>|\[url\b|\bhref\s*=|\bref\s*=\s*["\']?https?:/i', $combined)) {
+            return 'Komentar tidak boleh mengandung kode HTML atau tautan.';
+        }
+
+        // 3. Blokir URL / domain promosi di nama maupun isi
+        if (preg_match('/(https?:\/\/|www\.|[a-z0-9\-]+\.(ru|cn|xyz|top|click|shop|biz|info|club|online|site)\b)/i', $combined)) {
+            return 'Komentar tidak boleh mengandung tautan atau nama domain.';
+        }
+
+        // 4. Blokir frasa spam iklan/pinjaman/judi/SEO otomatis
+        $spamPattern = '/\b(funding solutions|private investor|geldlening|lening voorstel|alexa,\s*and siri|came across your business|slot gacor|judi online|togel|casino|viagra|cialis|crypto\s*invest|seo\s*service|backlink)\b/i';
+        if (preg_match($spamPattern, $combined)) {
+            return 'Komentar terdeteksi sebagai spam promosi.';
+        }
+
+        return null;
+    }
+}
+
 if (!function_exists('app_comments_mark_posted')) {
     function app_comments_mark_posted(): void
     {
@@ -146,6 +176,10 @@ if (!function_exists('app_render_comments')) {
         }
 
         $csrfToken = function_exists('csrf_token') ? (string)csrf_token() : (string)($_SESSION['csrf_token'] ?? '');
+        $formRenderedAt = time();
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            $_SESSION['comment_form_ts'] = $formRenderedAt;
+        }
 
         $returnUri = (string)($_SERVER['REQUEST_URI'] ?? '');
         if ($returnUri === '') {
@@ -253,6 +287,7 @@ if (!function_exists('app_render_comments')) {
                     <input type="hidden" name="comment_action" value="add">
                     <input type="hidden" name="comment_page_identifier" value="<?php echo htmlspecialchars($pageIdentifier); ?>">
                     <input type="hidden" name="comment_return_uri" value="<?php echo htmlspecialchars($returnUri); ?>">
+                    <input type="hidden" name="comment_ts" value="<?php echo (int)$formRenderedAt; ?>">
 
                     <input type="text" name="comment_website" value="" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -341,6 +376,7 @@ if (!function_exists('app_render_comments')) {
                                             <input type="hidden" name="comment_page_identifier" value="<?php echo htmlspecialchars($pageIdentifier); ?>">
                                             <input type="hidden" name="comment_return_uri" value="<?php echo htmlspecialchars($returnUri); ?>">
                                             <input type="hidden" name="comment_parent_id" value="<?php echo (int)$replyTargetId; ?>">
+                                            <input type="hidden" name="comment_ts" value="<?php echo (int)$formRenderedAt; ?>">
                                             <input type="text" name="comment_website" value="" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                                             <div class="row g-2">

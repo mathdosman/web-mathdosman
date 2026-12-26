@@ -118,6 +118,28 @@ try {
         exit;
     }
 
+    // Filter anti-spam untuk pengunjung umum (admin & siswa login dilewati agar tidak mengganggu)
+    if (!$isAdmin && !$isStudent) {
+        $postedTs = (int)($_POST['comment_ts'] ?? 0);
+        $nowTs = time();
+        if ($postedTs <= 0 || ($nowTs - $postedTs) < 3 || ($nowTs - $postedTs) > 86400) {
+            $flash['msg'] = 'Pengiriman terlalu cepat atau sesi formulir kadaluarsa. Silakan muat ulang halaman dan coba lagi.';
+            $_SESSION['comment_flash'] = $flash;
+            header('Location: ' . $redirectUrl);
+            exit;
+        }
+
+        if (function_exists('app_comments_detect_spam')) {
+            $spamReason = app_comments_detect_spam($name, $body);
+            if ($spamReason !== null) {
+                $flash['msg'] = $spamReason;
+                $_SESSION['comment_flash'] = $flash;
+                header('Location: ' . $redirectUrl);
+                exit;
+            }
+        }
+    }
+
     $ipBin = null;
     try {
         $ip = trim((string)($_SERVER['REMOTE_ADDR'] ?? ''));
@@ -140,6 +162,22 @@ try {
 
     if (!isset($pdo) || !($pdo instanceof PDO)) {
         throw new RuntimeException('Koneksi DB tidak tersedia.');
+    }
+
+    // Rate-limit berbasis IP di database (mencegah bot yang mengabaikan cookie sesi)
+    if (!$isAdmin && $ipBin !== null && !(defined('APP_IS_LOCAL') && APP_IS_LOCAL)) {
+        try {
+            $stIp = $pdo->prepare('SELECT COUNT(*) FROM site_comments WHERE ip_address = :ip AND created_at >= (NOW() - INTERVAL 10 MINUTE)');
+            $stIp->execute([':ip' => $ipBin]);
+            if ((int)$stIp->fetchColumn() >= 3) {
+                $flash['msg'] = 'Terlalu banyak komentar dari jaringan ini dalam 10 menit terakhir. Coba lagi nanti.';
+                $_SESSION['comment_flash'] = $flash;
+                header('Location: ' . $redirectUrl);
+                exit;
+            }
+        } catch (Throwable $e) {
+            // abaikan jika kolom ip_address belum ada
+        }
     }
 
     // Validasi parent_id: harus komentar approved pada halaman yang sama.
