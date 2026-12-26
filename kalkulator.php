@@ -1,4 +1,8 @@
 <?php
+require_once __DIR__ . '/config/bootstrap.php';
+require_once __DIR__ . '/includes/session.php';
+app_session_start();
+
 $tools = [
  'pecahan'=>['ikon'=>'➗','warna'=>'linear-gradient(135deg,#2563eb,#0ea5e9)','nama'=>'Kalkulator Pecahan','desc'=>'Tambah, kurang, kali, bagi pecahan dengan input bertingkat & langkah penyederhanaan asli.'],
  'fpb-kpk'=>['ikon'=>'🔢','warna'=>'linear-gradient(135deg,#059669,#10b981)','nama'=>'Kalkulator FPB dan KPK','desc'=>'Faktor persekutuan terbesar dan kelipatan persekutuan terkecil dua atau tiga bilangan.'],
@@ -9,62 +13,47 @@ $tools = [
 ];
 $slug = $_GET['alat'] ?? '';
 $active = ($slug && isset($tools[$slug])) ? $tools[$slug] : null;
-?><!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<title><?= $active ? htmlspecialchars($active['nama']) : 'Kalkulator Matematika Online' ?> | MATHDOSMAN</title>
-<meta name="description" content="<?= $active ? htmlspecialchars($active['desc']) : 'Kumpulan kalkulator matematika online MathDosman: pecahan, FPB KPK, persamaan kuadrat, bunga majemuk, statistik, konversi satuan, lengkap dengan penjelasan rumus.' ?>">
-<link rel="canonical" href="https://mathdosman.my.id/kalkulator.php<?= $active ? '?alat='.htmlspecialchars($slug) : '' ?>">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+$page_title = $active ? $active['nama'] : 'Kalkulator Matematika Online';
+$meta_description = $active ? $active['desc'] : 'Kumpulan kalkulator matematika online MathDosman: pecahan, FPB KPK, persamaan kuadrat, bunga majemuk, statistik, konversi satuan, lengkap dengan penjelasan rumus.';
+require_once __DIR__ . '/includes/header.php';
+?>
 <style>
-:root{
-  --md-bg:#f8fafc;
-  --md-surface:#ffffff;
-  --md-ink:#0f172a;
-  --md-muted:#475569;
-  --md-border:#cbd5e1;
-  --md-primary:#2563eb;
-  --md-accent:#facc15;
-}
-body{background:var(--md-bg);color:var(--md-ink);min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .hero-banner{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0284c7 100%);color:#fff;border-radius:1.5rem;padding:2rem 1.75rem;box-shadow:0 14px 36px rgba(15,23,42,.16)}
-.tool-card{border:1px solid #e2e8f0;border-radius:1.25rem;overflow:hidden;background:var(--md-surface);transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 6px 20px rgba(15,23,42,.06)}
+.tool-card{border:1px solid #e2e8f0;border-radius:1.25rem;overflow:hidden;background:var(--bs-body-bg);transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 6px 20px rgba(15,23,42,.06)}
 .tool-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(15,23,42,.12)}
 .tool-head{padding:1.1rem 1.25rem;color:#fff;display:flex;align-items:center;gap:.85rem}
 .tool-icon{width:52px;height:52px;border-radius:.9rem;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:1.65rem;flex:none}
-.calc-panel{background:var(--md-surface);border:1px solid #e2e8f0;border-radius:1.35rem;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:1.5rem}
+.calc-panel{background:var(--bs-body-bg);border:1px solid var(--bs-border-color);border-radius:1.35rem;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:1.5rem}
 .visually-hidden-custom{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;margin:-1px;padding:0;border:0;white-space:nowrap}
 
 /* Stacked Fraction Input UI */
-.frac-stage{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.25rem;padding:1.25rem 1rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:1.1rem}
+.frac-stage{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.25rem;padding:1.25rem 1rem;background:var(--bs-tertiary-bg);border:1px solid var(--bs-border-color);border-radius:1.1rem}
 .frac-input-group{display:inline-flex;flex-direction:column;align-items:center;gap:.35rem}
 .frac-input-group input{
   width:96px;min-height:48px;text-align:center;font-size:1.35rem;font-weight:700;
-  border:2px solid #94a3b8;border-radius:.75rem;background:#fff;color:var(--md-ink);
+  border:2px solid #94a3b8;border-radius:.75rem;background:var(--bs-body-bg);color:var(--bs-body-color);
   transition:border-color .15s,box-shadow .15s;
 }
-.frac-input-group input:focus-visible{outline:none;border-color:var(--md-primary);box-shadow:0 0 0 4px rgba(37,99,235,.18)}
-.frac-bar-input{width:108px;height:4px;background:#0f172a;border-radius:999px}
-.frac-caption{font-size:.75rem;font-weight:600;color:var(--md-muted);letter-spacing:.02em}
+.frac-input-group input:focus-visible{outline:none;border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.18)}
+.frac-bar-input{width:108px;height:4px;background:var(--bs-body-color);border-radius:999px}
+.frac-caption{font-size:.75rem;font-weight:600;color:var(--bs-secondary-color);letter-spacing:.02em}
 
 /* Operator Radio Selector */
 .op-fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:.4rem}
 .op-grid{display:grid;grid-template-columns:repeat(2,48px);gap:.45rem}
 .op-radio{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .op-label{
-  width:48px;height:48px;border-radius:.85rem;border:2px solid #cbd5e1;background:#fff;
+  width:48px;height:48px;border-radius:.85rem;border:2px solid #cbd5e1;background:var(--bs-body-bg);
   display:inline-flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:800;
-  color:#334155;cursor:pointer;transition:all .15s ease;user-select:none;margin:0;
+  color:var(--bs-body-color);cursor:pointer;transition:all .15s ease;user-select:none;margin:0;
 }
 .op-label:hover{border-color:#2563eb;color:#2563eb;background:#eff6ff}
 .op-radio:checked + .op-label{background:#2563eb;border-color:#1d4ed8;color:#fff;box-shadow:0 6px 14px rgba(37,99,235,.28);transform:scale(1.04)}
 .op-radio:focus-visible + .op-label{outline:3px solid #0b57d0;outline-offset:2px}
 
 /* Real Math Fraction Rendering */
-.math-result-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:1.1rem;padding:1.25rem 1.35rem}
+.math-result-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:1.1rem;padding:1.25rem 1.35rem;color:#0f172a}
 .math-expr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.65rem;font-size:1.35rem;font-weight:600;color:#0f172a}
 .mfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15rem}
 .mfrac .num{padding:.1rem .45rem .2rem;border-bottom:2.5px solid #0f172a;min-width:1.8rem;text-align:center}
@@ -76,12 +65,9 @@ body{background:var(--md-bg);color:var(--md-ink);min-height:100vh;font-family:sy
 .mop{font-weight:800;color:#2563eb;padding:0 .15rem}
 .meq{font-weight:800;color:#475569;padding:0 .2rem}
 .step-pill{display:inline-block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#0369a1;background:#e0f2fe;padding:.2rem .65rem;border-radius:999px;margin-bottom:.6rem}
-.btn-hitung{background:var(--md-accent);color:#111827;border:none;font-weight:800;min-height:48px;padding:.65rem 1.8rem;border-radius:999px;box-shadow:0 6px 16px rgba(250,204,21,.35)}
+.btn-hitung{background:#facc15;color:#111827;border:none;font-weight:800;min-height:48px;padding:.65rem 1.8rem;border-radius:999px;box-shadow:0 6px 16px rgba(250,204,21,.35)}
 .btn-hitung:hover{background:#fde047;color:#111827}
-.btn-hitung:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
 </style>
-</head>
-<body>
 <div class="container py-4 py-md-5" style="max-width:880px">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <a href="<?= $active ? 'kalkulator.php' : '/' ?>" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
@@ -344,5 +330,4 @@ if (alat === 'pecahan') {
 </script>
 <?php endif; ?>
 </div>
-</body>
-</html>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
