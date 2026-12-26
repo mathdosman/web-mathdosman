@@ -8,6 +8,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/rpp_builder.php';
+
 function pa_get_tracks(): array
 {
     return [

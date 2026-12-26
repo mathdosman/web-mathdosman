@@ -455,104 +455,64 @@ HTML
         'semester' => 'Ganjil',
         'jp' => '15 JP (5 Pertemuan)',
         'title' => 'RPP / Modul Ajar Deep Learning & STEM — Bab 1: Eksponen & Logaritma (Kelas X)',
-        'subtitle' => 'Lengkap 8 Dimensi Profil Lulusan, Pilar STEM, Pengalaman Belajar Mendalam, Materi, & LKPD STEM Siap Cetak',
-        'summary' => 'Modul Ajar / RPP Plus Kelas X Bab Eksponen & Logaritma berstandar Pembelajaran Mendalam (Deep Learning) & STEM lengkap dengan LKPD proyek pertumbuhan bakteri dan skala gempa Richter.',
+        'subtitle' => '5 Halaman A4 Lengkap: Identitas, STEM, Skenario Deep Learning, Materi, LKPD STEM, & Rubrik Penilaian',
+        'summary' => 'Modul Ajar / RPP Plus 5 halaman A4 standar supervisi untuk Bab 1 Eksponen & Logaritma: 8 Dimensi Profil Lulusan, 4 Pilar STEM, diferensiasi, materi, LKPD STEM, dan rubrik.',
         'updated_at' => '2026-12-26',
         'order' => 6,
         'show_signature' => true,
-        'body_html' => <<<'HTML'
-<h2 class="pa-sec">1. Informasi Umum &amp; Identitas Modul Ajar</h2>
-<table class="pa-table">
-  <tbody>
-    <tr><td style="width:26%"><strong>Mata Pelajaran / Fase</strong></td><td style="width:24%">Matematika Wajib / Fase E</td><td style="width:24%"><strong>Kelas / Semester</strong></td><td style="width:26%">X / Ganjil</td></tr>
-    <tr><td><strong>Topik / Bab</strong></td><td>Eksponen, Bentuk Akar, &amp; Logaritma</td><td><strong>Alokasi Waktu</strong></td><td>15 JP (5 Pertemuan &times; 3 JP)</td></tr>
-    <tr><td><strong>Model Pembelajaran</strong></td><td><em>Problem Based Learning</em> (PBL) Terintegrasi <strong>STEM</strong></td><td><strong>Pendekatan</strong></td><td><strong>Pembelajaran Mendalam (Deep Learning)</strong></td></tr>
-    <tr><td><strong>Kompetensi Awal</strong></td><td colspan="3">Operasi hitung bilangan bulat, pecahan, dan konsep perkalian berulang (Fase D).</td></tr>
-    <tr><td><strong>8 Dimensi Profil Lulusan</strong></td><td colspan="3"><strong>Penalaran Kritis</strong>, <strong>Kreativitas</strong>, <strong>Kolaborasi</strong>, <strong>Kemandirian</strong>, dan <strong>Komunikasi</strong>.</td></tr>
-    <tr><td><strong>Sarana &amp; Prasarana</strong></td><td colspan="3">Papan tulis, LKPD STEM cetak, HP/laptop siswa (Desmos / GeoGebra / Spreadsheet), proyektor.</td></tr>
-  </tbody>
-</table>
-
-<h2 class="pa-sec">2. Komponen Inti &amp; Integrasi STEM</h2>
-<p><strong>Tujuan Pembelajaran (TP M.10.1):</strong> Peserta didik mampu menggeneralisasi sifat-sifat eksponen (termasuk pangkat pecahan/bentuk akar) dan logaritma, serta menggunakannya untuk memodelkan fenomena pertumbuhan bakteri, peluruhan obat/radioaktif, dan skala intensitas gempa (Richter) secara kritis dan kolaboratif.</p>
-<p><strong>Pemahaman Bermakna:</strong> Banyak fenomena alam dan teknologi berubah secara berlipat ganda (eksponensial), bukan bertambah tetap; logaritma hadir sebagai inversnya untuk menyederhanakan rentang skala yang sangat besar agar mudah dianalisis manusia.</p>
-<p><strong>Pertanyaan Pemantik:</strong> <em>"Jika 1 sel bakteri membelah menjadi 2 setiap 20 menit, mengapa dalam 6 jam jumlahnya bisa mencapai ratusan ribu? Bagaimana ilmuwan menuliskan skala gempa yang energinya 1.000 kali lebih besar tanpa menulis deretan angka nol yang panjang?"</em></p>
-
-<table class="pa-table">
-  <thead>
-    <tr>
-      <th style="width:25%">S — Science (Sains)</th>
-      <th style="width:25%">T — Technology (Teknologi)</th>
-      <th style="width:25%">E — Engineering (Rekayasa)</th>
-      <th style="width:25%">M — Mathematics (Matematika)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Pembelahan biner bakteri (\(N_t = N_0 \cdot 2^t\)), waktu paruh peluruhan, dan skala magnitudo gempa bumi (Richter).</td>
-      <td>Memplot kurva fungsi eksponensial &amp; logaritma secara interaktif menggunakan <strong>Desmos / GeoGebra</strong> dan Spreadsheet.</td>
-      <td>Merancang model prediksi kapasitas ruang inkubasi / ambang batas dosis aman peluruhan zat secara terukur.</td>
-      <td>Generalisasi sifat \(a^m \cdot a^n = a^{m+n}\), pangkat pecahan \(a^{m/n} = \sqrt[n]{a^m}\), dan hukum logaritma \({}^a\log(bc) = {}^a\log b + {}^a\log c\).</td>
-    </tr>
-  </tbody>
-</table>
-
-<h2 class="pa-sec">3. Desain Pengalaman Belajar Mendalam (Deep Learning)</h2>
-<p><strong>Prinsip Pembelajaran:</strong> <em>Berkesadaran (Mindful)</em> melalui refleksi proses berpikir; <em>Bermakna (Meaningful)</em> melalui data sains nyata; <em>Menggembirakan (Joyful)</em> melalui eksplorasi grafik digital &amp; diskusi kelompok aktif.</p>
-<table class="pa-table">
-  <thead>
-    <tr>
-      <th style="width:18%">Tahap &amp; Waktu</th>
-      <th style="width:22%">Pengalaman Belajar</th>
-      <th style="width:60%">Aktivitas Guru &amp; Peserta Didik (Sintaks PBL–STEM)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Pendahuluan</strong><br>(15 menit)</td>
-      <td><em>Berkesadaran &amp; Menggembirakan</em></td>
-      <td>Salam, doa, presensi, apersepsi video singkat pembelahan bakteri, menyampaikan tujuan pembelajaran, serta memberikan pertanyaan pemantik &amp; asesmen diagnostik cepat (3 soal singkat).</td>
-    </tr>
-    <tr>
-      <td><strong>Kegiatan Inti</strong><br>(100 menit)</td>
-      <td><strong>1. Memahami</strong><br>(Orientasi &amp; Eksplorasi)<br><br><strong>2. Mengaplikasi</strong><br>(Penyelidikan STEM &amp; Karya)<br><br><strong>3. Merefleksi</strong><br>(Presentasi &amp; Evaluasi)</td>
-      <td>
-        <strong>Fase 1 (Orientasi Masalah):</strong> Siswa mengamati tabel data pertumbuhan bakteri &amp; perbandingan gempa Magnitudo 5 vs 7.<br>
-        <strong>Fase 2 (Organisasi Kelompok):</strong> Kelompok heterogen (4 siswa) menerima <strong>LKPD STEM</strong>.<br>
-        <strong>Fase 3 (Penyelidikan &amp; Pemodelan):</strong> Siswa menemukan pola sifat eksponen &amp; logaritma, memplot kurva \(y = 2^x\) di Desmos/GeoGebra, lalu menghitung prediksi waktu saat bakteri mencapai ambang kritis.<br>
-        <strong>Fase 4 (Diferensiasi):</strong> Kelompok <em>Perlu Bimbingan</em> diberi kartu sifat eksponen terbimbing; kelompok <em>Mahir</em> menyelesaikan kasus peluruhan dosis obat \(D(t) = D_0 \cdot (\tfrac{1}{2})^{t/4}\).<br>
-        <strong>Fase 5 (Presentasi &amp; Refleksi):</strong> Perwakilan kelompok memaparkan temuan; kelompok lain memberi umpan balik kritis; guru menguatkan konsep formal.
-      </td>
-    </tr>
-    <tr>
-      <td><strong>Penutup</strong><br>(20 menit)</td>
-      <td><em>Merefleksi &amp; Tindak Lanjut</em></td>
-      <td>Menyimpulkan sifat inti eksponen &amp; logaritma, mengerjakan kuis formatif (2 soal), mengisi refleksi diri, dan menerima info pertemuan berikutnya.</td>
-    </tr>
-  </tbody>
-</table>
-
-<h2 class="pa-sec">4. Ringkasan Materi Esensial &amp; Lampiran LKPD STEM</h2>
-<div class="pa-box">
-  <strong>Sifat Utama Eksponen &amp; Logaritma (\(a > 0, a \neq 1, b > 0, c > 0\)):</strong><br>
-  1. \(a^m \cdot a^n = a^{m+n}\) &nbsp;|&nbsp; 2. \(\dfrac{a^m}{a^n} = a^{m-n}\) &nbsp;|&nbsp; 3. \((a^m)^n = a^{mn}\) &nbsp;|&nbsp; 4. \(a^{-n} = \dfrac{1}{a^n}\) &nbsp;|&nbsp; 5. \(a^{\frac{m}{n}} = \sqrt[n]{a^m}\)<br>
-  6. \({}^a\log b = c \iff a^c = b\) &nbsp;|&nbsp; 7. \({}^a\log(bc) = {}^a\log b + {}^a\log c\) &nbsp;|&nbsp; 8. \({}^a\log\left(\dfrac{b}{c}\right) = {}^a\log b - {}^a\log c\) &nbsp;|&nbsp; 9. \({}^a\log b^n = n \cdot {}^a\log b\)
-</div>
-
-<div class="pa-page-break"></div>
-<h2 class="pa-sec">LAMPIRAN: LKPD BERBASIS STEM (SIAP CETAK SISWA)</h2>
-<p><strong>Nama Kelompok / Siswa:</strong> ...................................................... &nbsp;&nbsp; <strong>Kelas:</strong> X-....... &nbsp;&nbsp; <strong>Tanggal:</strong> .........................</p>
-<div class="pa-box">
-  <strong>Studi Kasus STEM — Pemodelan Pertumbuhan Bakteri &amp; Skala Gempa</strong><br>
-  <strong>Tugas 1 (Science &amp; Math):</strong> Sebuah kultur laboratorium dimulai dengan \(N_0 = 50\) sel bakteri <em>E. coli</em> yang membelah menjadi 2 setiap 30 menit.
-  <ol style="margin:4px 0 6px 18px">
-    <li>Lengkapi tabel jumlah bakteri untuk \(t = 0, 1, 2, 3, 4\) (satuan periode 30 menit) dan tuliskan rumus fungsi \(N(t)\).</li>
-    <li>Hitung jumlah bakteri setelah 4 jam (8 periode).</li>
-    <li>Gunakan logaritma untuk memperkirakan berapa jam agar jumlah bakteri melampaui \(12.800\) sel!</li>
-  </ol>
-  <strong>Tugas 2 (Technology &amp; Engineering):</strong> Plot fungsi \(N(t) = 50 \cdot 2^t\) pada Desmos/GeoGebra (atau kertas berpetak), lalu jelaskan mengapa laju kenaikan pada jam ke-3 jauh lebih curam dibanding jam ke-1. Berikan rekomendasi kapan kultur harus dipindahkan ke wadah lebih besar!
-</div>
-HTML
+        'body_html' => pa_build_rpp_stem_html([
+            'mapel' => 'Matematika Wajib',
+            'fase' => 'Fase E',
+            'kelas' => 'X',
+            'semester' => 'Ganjil',
+            'bab' => 'Bab 1: Eksponen, Bentuk Akar, dan Logaritma',
+            'jp' => '15 JP (5 Pertemuan × 3 JP)',
+            'model' => '<em>Problem Based Learning</em> (PBL) Terintegrasi <strong>STEM</strong>',
+            'kompetensi_awal' => 'Operasi hitung bilangan bulat, pecahan, dan konsep perkalian berulang yang telah dipelajari di Fase D.',
+            'kode_tp' => 'M.10.1',
+            'cp' => 'Peserta didik dapat menggeneralisasi sifat-sifat bilangan berpangkat (termasuk bilangan pangkat pecahan), serta menggunakannya dalam menyelesaikan masalah kontekstual.',
+            'tp' => 'Peserta didik mampu menggeneralisasi sifat-sifat eksponen (pangkat bulat & pecahan), merasionalkan bentuk akar, menerapkan sifat logaritma, serta memodelkan fenomena pertumbuhan bakteri dan peluruhan zat secara kritis dan kolaboratif.',
+            'iktp' => [
+                'Menyederhanakan operasi bilangan berpangkat bulat positif, nol, negatif, dan pangkat pecahan secara tepat.',
+                'Mengubah bentuk pangkat pecahan ke bentuk akar dan merasionalkan penyebut bentuk akar.',
+                'Menggunakan definisi dan sifat-sifat logaritma untuk menyederhanakan ekspresi serta menyelesaikan masalah.',
+                'Memodelkan pertumbuhan bakteri dan peluruhan dosis obat menggunakan fungsi eksponensial & logaritma.',
+            ],
+            'pemahaman_bermakna' => 'Banyak fenomena alam dan teknologi berubah secara berlipat ganda (eksponensial), bukan bertambah tetap; logaritma hadir sebagai inversnya untuk menyederhanakan rentang skala raksasa (seperti skala gempa Richter & kebisingan desibel) agar mudah dianalisis manusia.',
+            'pertanyaan_pemantik' => [
+                'Jika 1 sel bakteri membelah menjadi 2 setiap 20 menit, mengapa dalam 6 jam jumlahnya bisa mencapai ratusan ribu sel?',
+                'Bagaimana ilmuwan menuliskan perbandingan energi gempa magnitudo 5 dan magnitudo 7 tanpa menulis deretan angka nol yang sangat panjang?',
+                'Kapan suatu fenomena di sekitar kita lebih tepat dimodelkan dengan fungsi eksponensial dibanding fungsi linear?',
+            ],
+            'stem' => [
+                'S' => 'Pembelahan biner bakteri (\(N_t = N_0 \cdot 2^t\)), waktu paruh peluruhan obat/radioaktif, dan skala magnitudo gempa bumi (Richter).',
+                'T' => 'Memplot kurva fungsi eksponensial & logaritma secara interaktif menggunakan <strong>Desmos / GeoGebra</strong> dan Spreadsheet.',
+                'E' => 'Merancang model prediksi kapasitas inkubator laboratorium dan jadwal dosis aman peluruhan zat secara terukur.',
+                'M' => 'Generalisasi \(a^m \cdot a^n = a^{m+n}\), \(a^{\frac{m}{n}} = \sqrt[n]{a^m}\), rasionalisasi akar, dan sifat logaritma \({}^a\log(bc) = {}^a\log b + {}^a\log c\).',
+            ],
+            'pendahuluan' => 'Guru membuka kelas dengan salam, doa, dan presensi. Untuk membangun kesiapan <em>mindful</em>, guru menayangkan klip singkat pembelahan bakteri <em>E. coli</em>, menyampaikan tujuan & manfaat belajar, mengajukan pertanyaan pemantik, serta melaksanakan asesmen diagnostik cepat (3 soal prasyarat pangkat/akar).',
+            'memahami' => 'Peserta didik dalam kelompok heterogen (4 siswa) mengamati tabel pola pangkat bulat hingga pangkat pecahan untuk menemukan sendiri generalisasi sifat eksponen serta hubungannya dengan logaritma (\({}^a\log b = c \iff a^c = b\)). Guru memfasilitasi diskusi kelas singkat untuk meluruskan miskonsepsi.',
+            'mengaplikasi' => 'Kelompok mengerjakan <strong>LKPD STEM</strong> (studi kasus pertumbuhan bakteri & peluruhan dosis obat). Peserta didik memplot grafik \(N(t) = 50 \cdot 2^t\) di Desmos/GeoGebra, membandingkan laju pertumbuhan pada jam ke-1 vs jam ke-3, lalu menggunakan logaritma untuk menentukan waktu tercapainya ambang kapasitas.',
+            'merefleksi' => 'Dua kelompok terpilih mempresentasikan model matematika, grafik digital, serta rekomendasi rekayasanya. Kelompok lain memberi tanggapan kritis. Guru memandu verifikasi kebenaran langkah aljabar dan mengaitkan kembali ke pertanyaan pemantik.',
+            'penutup' => 'Peserta didik bersama guru merangkum sifat inti eksponen & logaritma, mengerjakan <em>Exit Ticket</em> (2 soal formatif), mengisi lembar refleksi diri, dan menerima informasi materi pertemuan selanjutnya.',
+            'materi_html' => '<div class="pa-box"><strong>Sifat Utama Eksponen &amp; Logaritma (\(a>0, a\neq 1, b>0, c>0\)):</strong><br>1. \(a^m \cdot a^n = a^{m+n}\) &nbsp;|&nbsp; 2. \(\dfrac{a^m}{a^n} = a^{m-n}\) &nbsp;|&nbsp; 3. \((a^m)^n = a^{mn}\) &nbsp;|&nbsp; 4. \(a^{-n} = \dfrac{1}{a^n}\) &nbsp;|&nbsp; 5. \(a^{\frac{m}{n}} = \sqrt[n]{a^m}\)<br>6. \({}^a\log b = c \iff a^c = b\) &nbsp;|&nbsp; 7. \({}^a\log(bc) = {}^a\log b + {}^a\log c\) &nbsp;|&nbsp; 8. \({}^a\log\left(\dfrac{b}{c}\right) = {}^a\log b - {}^a\log c\) &nbsp;|&nbsp; 9. \({}^a\log b^n = n \cdot {}^a\log b\)</div>',
+            'contoh_html' => '<strong>Contoh STEM:</strong> Kultur awal \(N_0 = 50\) bakteri membelah menjadi dua setiap 30 menit. Berapa jumlah bakteri setelah 3 jam?<br><strong>Penyelesaian:</strong> Dalam 3 jam terdapat \(t = \dfrac{180}{30} = 6\) periode pembelahan. Maka \(N(6) = 50 \cdot 2^6 = 50 \cdot 64 = 3.200\) sel bakteri.',
+            'lkpd_judul' => 'Pemodelan Pertumbuhan Bakteri & Ambang Kapasitas Inkubator',
+            'lkpd_tujuan' => 'Menemukan model eksponensial pertumbuhan bakteri, memvisualisasikan grafiknya secara digital, dan menghitung waktu ambang menggunakan logaritma.',
+            'lkpd_konteks' => 'Sebuah kultur laboratorium dimulai dengan \(N_0 = 50\) sel bakteri <em>E. coli</em> yang membelah menjadi dua setiap 30 menit. Wadah inkubator hanya mampu menampung maksimal \(12.800\) sel sebelum media nutrisi habis.',
+            'lkpd_tugas' => [
+                'Lengkapi tabel jumlah bakteri untuk periode \(t = 0, 1, 2, 3, 4\) (masing-masing 30 menit) dan tuliskan rumus umum \(N(t)\).',
+                'Hitung jumlah bakteri setelah 4 jam (\(t = 8\) periode).',
+                'Gunakan logaritma untuk menentukan pada jam ke berapa jumlah bakteri tepat mencapai batas kapasitas \(12.800\) sel!',
+                'Plot kurva \(N(t) = 50 \cdot 2^t\) di Desmos/GeoGebra (atau kertas berpetak), lalu jelaskan rekomendasi waktu terbaik pemindahan kultur ke wadah lebih besar.',
+            ],
+            'formatif_html' => '<ol style="margin:4px 0 0 18px"><li>Sederhanakan \(\dfrac{(2a^3 b^{-1})^2}{4a^2 b^{-3}}\). <em>(Kunci: \(a^4 b\))</em></li><li>Tentukan nilai \({}^2\log 24 + {}^2\log 6 - {}^2\log 9\). <em>(Kunci: \({}^2\log 16 = 4\))</em></li></ol>',
+            'glosarium' => [
+                'Eksponen' => 'Bilangan berpangkat yang menyatakan perkalian berulang suatu basis.',
+                'Logaritma' => 'Invers dari eksponen; \({}^a\log b = c\) berarti \(a^c = b\).',
+                'Waktu Paruh' => 'Selang waktu yang dibutuhkan suatu zat agar jumlahnya meluruh menjadi setengah dari semula.',
+            ],
+        ]),
     ],
 
     [

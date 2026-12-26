@@ -172,7 +172,28 @@ body{
 }
 .pa-q-list{margin:4px 0 8px 18px;padding:0}
 .pa-q-list li{margin-bottom:6px;break-inside:avoid;page-break-inside:avoid}
-.pa-page-break{page-break-before:always;break-before:page;height:1px}
+.pa-intro-note{
+  font-family:Arial,Helvetica,sans-serif;font-size:8.6pt;font-style:italic;
+  color:#475569;margin:0 0 6px;line-height:1.4;
+}
+.pa-page-break{
+  page-break-before:always;break-before:page;
+  margin:18px 0 12px;
+  border-top:1.5px dashed #94a3b8;
+  position:relative;
+  height:14px;
+}
+.pa-page-break::after{
+  content:"Halaman Baru (A4)";
+  position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+  background:#fff;padding:0 10px;
+  font-family:Arial,Helvetica,sans-serif;font-size:7.8pt;font-weight:700;color:#64748b;
+  letter-spacing:.4px;text-transform:uppercase;
+}
+@media print{
+  .pa-page-break{margin:0;border:none;height:0}
+  .pa-page-break::after{display:none !important;content:none}
+}
 .text-center{text-align:center}
 .text-start{text-align:left}
 .text-end{text-align:right}

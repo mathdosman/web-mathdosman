@@ -20,42 +20,55 @@ return [
         'semester' => 'Genap',
         'jp' => '9 JP (3 Pertemuan)',
         'title' => 'RPP / Modul Ajar Deep Learning & STEM — Bab 5: SPLTV (Kelas X)',
-        'subtitle' => 'Integrasi STEM Formulasi Nutrisi Hidroponik 3 Komponen, 8 Dimensi Profil Lulusan, & LKPD STEM',
-        'summary' => 'Modul Ajar / RPP Plus Kelas X Bab SPLTV berbasis PBL–STEM dengan kasus penentuan takaran 3 jenis nutrisi hidroponik sekolah.',
+        'subtitle' => '5 Halaman A4 Lengkap: Identitas, STEM Hidroponik, Skenario Deep Learning, Materi, LKPD STEM, & Rubrik',
+        'summary' => 'Modul Ajar / RPP Plus 5 halaman A4 standar supervisi Bab 5 SPLTV berbasis PBL–STEM dengan kasus formulasi 3 komponen nutrisi hidroponik.',
         'updated_at' => '2026-12-26',
         'order' => 14,
         'show_signature' => true,
-        'body_html' => <<<'HTML'
-<h2 class="pa-sec">1. Informasi Umum &amp; Integrasi STEM (TP M.10.3)</h2>
-<table class="pa-table">
-  <tbody>
-    <tr><td style="width:26%"><strong>Mata Pelajaran / Kelas</strong></td><td style="width:24%">Matematika Wajib / X (Fase E)</td><td style="width:24%"><strong>Semester / JP</strong></td><td style="width:26%">Genap / 9 JP (3 Pertemuan)</td></tr>
-    <tr><td><strong>Model &amp; Pendekatan</strong></td><td colspan="3"><em>Problem Based Learning</em> (PBL) Terintegrasi <strong>STEM</strong> &amp; <strong>Pembelajaran Mendalam</strong></td></tr>
-    <tr><td><strong>8 Dimensi Profil Lulusan</strong></td><td colspan="3"><strong>Penalaran Kritis</strong>, <strong>Kolaborasi</strong>, <strong>Kemandirian</strong>, dan <strong>Komunikasi</strong>.</td></tr>
-  </tbody>
-</table>
-<table class="pa-table">
-  <thead><tr><th style="width:25%">S — Science</th><th style="width:25%">T — Technology</th><th style="width:25%">E — Engineering</th><th style="width:25%">M — Mathematics</th></tr></thead>
-  <tbody>
-    <tr>
-      <td>Kebutuhan unsur hara Nitrogen (N), Fosfor (P), dan Kalium (K) pada tanaman hidroponik.</td>
-      <td>Verifikasi solusi sistem 3 persamaan menggunakan kalkulator matriks / GeoGebra CAS.</td>
-      <td>Menentukan takaran optimal 3 botol pupuk cair agar memenuhi target kadar nutrisi tanpa boros.</td>
-      <td>Penyusunan model &amp; penyelesaian SPLTV (eliminasi–substitusi bertahap).</td>
-    </tr>
-  </tbody>
-</table>
-<div class="pa-page-break"></div>
-<h2 class="pa-sec">LAMPIRAN: LKPD STEM — FORMULASI NUTRISI HIDROPONIK</h2>
-<p><strong>Nama Kelompok:</strong> ...................................................... &nbsp;&nbsp; <strong>Kelas:</strong> X-....... &nbsp;&nbsp; <strong>Tanggal:</strong> .........................</p>
-<div class="pa-box">
-  <strong>Kasus STEM:</strong> Tim hidroponik sekolah membeli 3 paket nutrisi (A, B, C). Harga 2 paket A + 1 paket B + 1 paket C = Rp85.000; 1 paket A + 2 paket B + 1 paket C = Rp90.000; dan 1 paket A + 1 paket B + 2 paket C = Rp95.000.
-  <ol style="margin:4px 0 6px 18px">
-    <li>Susun model SPLTV dengan memisalkan harga masing-masing paket \(x, y, z\).</li>
-    <li>Tentukan harga satuan paket A, B, dan C menggunakan metode eliminasi–substitusi!</li>
-  </ol>
-</div>
-HTML
+        'body_html' => pa_build_rpp_stem_html([
+            'mapel' => 'Matematika Wajib', 'fase' => 'Fase E', 'kelas' => 'X', 'semester' => 'Genap',
+            'bab' => 'Bab 5: Sistem Persamaan Linear Tiga Variabel (SPLTV)', 'jp' => '9 JP (3 Pertemuan × 3 JP)',
+            'kompetensi_awal' => 'Penyelesaian Sistem Persamaan Linear Dua Variabel (SPLDV) dengan eliminasi & substitusi.',
+            'kode_tp' => 'M.10.3',
+            'cp' => 'Peserta didik dapat menyelesaikan masalah yang berkaitan dengan sistem persamaan linear tiga variabel.',
+            'tp' => 'Peserta didik mampu memodelkan masalah kontekstual ke dalam SPLTV dan menentukan himpunan penyelesaiannya dengan metode eliminasi–substitusi secara sistematis.',
+            'iktp' => [
+                'Mengidentifikasi tiga variabel bebas dan menyusun 3 persamaan linear dari masalah nyata.',
+                'Mengeliminasi satu variabel secara konsisten untuk mereduksi SPLTV menjadi SPLDV.',
+                'Memverifikasi solusi \((x,y,z)\) ke seluruh persamaan awal dan menafsirkannya pada konteks STEM.',
+            ],
+            'pemahaman_bermakna' => 'Banyak masalah pencampuran zat kimia, nutrisi tanaman, dan anggaran produksi melibatkan tiga peubah sekaligus yang hanya bisa dipecahkan serentak dengan SPLTV.',
+            'pertanyaan_pemantik' => [
+                'Jika kita ingin menentukan harga 3 jenis paket nutrisi hidroponik yang dijual dalam paket gabungan, minimal berapa informasi transaksi yang dibutuhkan?',
+                'Mengapa eliminasi pada langkah pertama dan kedua harus menghilangkan variabel yang sama?',
+            ],
+            'stem' => [
+                'S' => 'Kebutuhan unsur hara Nitrogen (N), Fosfor (P), dan Kalium (K) pada tanaman hidroponik.',
+                'T' => 'Verifikasi solusi sistem 3 persamaan menggunakan kalkulator matriks / GeoGebra CAS.',
+                'E' => 'Menentukan takaran optimal 3 botol pupuk cair agar memenuhi target kadar nutrisi tanpa boros.',
+                'M' => 'Penyusunan model \(a_i x + b_i y + c_i z = d_i\) &amp; penyelesaian eliminasi–substitusi bertahap.',
+            ],
+            'pendahuluan' => 'Guru menampilkan foto kebun hidroponik sekolah dan paket pupuk AB-Mix + booster, mengaitkannya dengan SPLDV yang pernah dipelajari, lalu menyampaikan tujuan belajar.',
+            'memahami' => 'Siswa menganalisis strategi reduksi 3 variabel &rarr; 2 variabel &rarr; 1 variabel secara terbimbing dan membandingkan pemilihan variabel termudah untuk dieliminasi.',
+            'mengaplikasi' => 'Kelompok mengerjakan <strong>LKPD STEM Formulasi Nutrisi Hidroponik</strong>, menyusun 3 persamaan linear, menghitung solusi, dan mengeceknya dengan GeoGebra CAS.',
+            'merefleksi' => 'Perwakilan kelompok memaparkan alur eliminasi paling efisien; kelas mendiskusikan langkah verifikasi agar tidak terjadi kesalahan tanda.',
+            'penutup' => 'Siswa menyimpulkan strategi penyelesaian SPLTV, mengerjakan <em>Exit Ticket</em>, dan menulis refleksi.',
+            'materi_html' => '<div class="pa-box"><strong>Langkah Sistematis SPLTV:</strong> (1) Definisikan variabel \(x, y, z\); (2) Eliminasi satu variabel dari pasangan pers. (1)-(2) dan (1)-(3) hingga terbentuk SPLDV; (3) Selesaikan SPLDV untuk mendapat dua variabel; (4) Substitusi balik untuk variabel ketiga &amp; uji kebenaran.</div>',
+            'contoh_html' => '<strong>Contoh:</strong> Jika \(x+y=5\), \(y+z=7\), \(x+z=6\), jumlahkan ketiganya \(\Rightarrow 2(x+y+z)=18 \Rightarrow x+y+z=9\). Maka \(z=4, x=2, y=3\).',
+            'lkpd_judul' => 'Formulasi Paket Nutrisi Hidroponik Sekolah',
+            'lkpd_tujuan' => 'Menyusun model SPLTV dari data transaksi nutrisi dan menentukan harga satuan tiap komponen.',
+            'lkpd_konteks' => 'Tim hidroponik sekolah membeli 3 paket nutrisi (A, B, C): 2A+B+C = Rp85.000; A+2B+C = Rp90.000; A+B+2C = Rp95.000.',
+            'lkpd_tugas' => [
+                'Misalkan harga satuan paket A, B, C sebagai \(x, y, z\) dan tuliskan sistem 3 persamaannya.',
+                'Jumlahkan ketiga persamaan untuk menemukan nilai \(x+y+z\) secara efisien!',
+                'Tentukan harga satuan masing-masing paket nutrisi A, B, dan C, lalu verifikasi ke seluruh persamaan awal.',
+            ],
+            'formatif_html' => '<ol style="margin:4px 0 0 18px"><li>Diketahui \(x+y+z=12\), \(x+y=7\), \(y+z=9\). Tentukan \(x, y, z\). <em>(Kunci: \(x=3, y=4, z=5\))</em></li></ol>',
+            'glosarium' => [
+                'SPLTV' => 'Sistem yang terdiri atas tiga persamaan linear dengan tiga variabel.',
+                'Eliminasi' => 'Menghilangkan salah satu variabel dengan menjumlahkan atau mengurangkan dua persamaan.',
+            ],
+        ]),
     ],
     [
         'slug' => 'asesmen-kisi-kisi-kunci-kelas-10-spltv',
@@ -103,37 +116,55 @@ HTML
         'semester' => 'Genap',
         'jp' => '9 JP (3 Pertemuan)',
         'title' => 'RPP / Modul Ajar Deep Learning & STEM — Bab 6: SPtLDV & Optimasi (Kelas X)',
-        'subtitle' => 'Integrasi STEM Optimasi Produksi & Grafik Digital Desmos, 8 Dimensi Profil Lulusan, & LKPD STEM',
-        'summary' => 'Modul Ajar / RPP Plus Kelas X Bab Sistem Pertidaksamaan Linear Dua Variabel berbasis PBL–STEM dengan visualisasi daerah penyelesaian di Desmos.',
+        'subtitle' => '5 Halaman A4 Lengkap: Identitas, STEM Optimasi, Skenario Deep Learning, Materi, LKPD STEM, & Rubrik',
+        'summary' => 'Modul Ajar / RPP Plus 5 halaman A4 standar supervisi Bab 6 SPtLDV berbasis PBL–STEM dengan visualisasi daerah penyelesaian di Desmos.',
         'updated_at' => '2026-12-26',
         'order' => 16,
         'show_signature' => true,
-        'body_html' => <<<'HTML'
-<h2 class="pa-sec">1. Informasi Umum &amp; Integrasi STEM (TP M.10.4)</h2>
-<table class="pa-table">
-  <tbody>
-    <tr><td style="width:26%"><strong>Mata Pelajaran / Kelas</strong></td><td style="width:24%">Matematika Wajib / X (Fase E)</td><td style="width:24%"><strong>Semester / JP</strong></td><td style="width:26%">Genap / 9 JP (3 Pertemuan)</td></tr>
-    <tr><td><strong>Model &amp; Pendekatan</strong></td><td colspan="3"><em>Problem Based Learning</em> (PBL) Terintegrasi <strong>STEM</strong> &amp; <strong>Pembelajaran Mendalam</strong></td></tr>
-  </tbody>
-</table>
-<table class="pa-table">
-  <thead><tr><th style="width:25%">S — Science</th><th style="width:25%">T — Technology</th><th style="width:25%">E — Engineering</th><th style="width:25%">M — Mathematics</th></tr></thead>
-  <tbody>
-    <tr>
-      <td>Kebutuhan kalori &amp; protein harian minimal pada penyusunan menu pangan sehat.</td>
-      <td>Memvisualisasikan irisan daerah penyelesaian pertidaksamaan di <strong>Desmos Graphing Calculator</strong>.</td>
-      <td>Mengoptimalkan kombinasi produksi atau daya angkut kendaraan agar efisien bahan bakar &amp; biaya.</td>
-      <td>Menggambar garis batas \(ax+by=c\), uji titik \((0,0)\), dan menentukan daerah himpunan penyelesaian.</td>
-    </tr>
-  </tbody>
-</table>
-<div class="pa-page-break"></div>
-<h2 class="pa-sec">LAMPIRAN: LKPD STEM — DAERAH PENYELESAIAN &amp; OPTIMASI KANTIN SEHAT</h2>
-<p><strong>Nama Kelompok:</strong> ...................................................... &nbsp;&nbsp; <strong>Kelas:</strong> X-....... &nbsp;&nbsp; <strong>Tanggal:</strong> .........................</p>
-<div class="pa-box">
-  <strong>Kasus STEM:</strong> Kantin sekolah membuat 2 jenis paket makanan sehat (\(x\) paket A, \(y\) paket B) dengan kendala kapasitas maksimal \(x + y \le 50\), batas bahan baku \(2x + y \le 80\), serta \(x \ge 0, y \ge 0\). Gambar daerah penyelesaiannya, tentukan titik pojoknya, dan cari kombinasi paket agar pendapatan \(f(x,y)=15.000x+10.000y\) maksimum!
-</div>
-HTML
+        'body_html' => pa_build_rpp_stem_html([
+            'mapel' => 'Matematika Wajib', 'fase' => 'Fase E', 'kelas' => 'X', 'semester' => 'Genap',
+            'bab' => 'Bab 6: Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV)', 'jp' => '9 JP (3 Pertemuan × 3 JP)',
+            'kompetensi_awal' => 'Menggambar grafik persamaan garis lurus dan menyelesaikan SPLDV.',
+            'kode_tp' => 'M.10.4',
+            'cp' => 'Peserta didik dapat menyelesaikan masalah yang berkaitan dengan sistem pertidaksamaan linear dua variabel.',
+            'tp' => 'Peserta didik mampu menggambar daerah himpunan penyelesaian SPtLDV, menentukan titik pojoknya, dan memanfaatkannya untuk optimasi produksi sederhana.',
+            'iktp' => [
+                'Menggambar garis batas \(ax+by=c\) (garis penuh vs putus-putus) dan menentukan daerah arsiran lewat uji titik.',
+                'Menentukan irisan daerah penyelesaian dari minimal 3 pertidaksamaan linear.',
+                'Menghitung nilai maksimum/minimum fungsi objektif pada titik pojok daerah penyelesaian.',
+            ],
+            'pemahaman_bermakna' => 'Sumber daya di dunia nyata (waktu, modal, bahan baku) selalu terbatas; SPtLDV membantu kita memetakan semua pilihan yang layak dan menemukan keputusan paling optimal.',
+            'pertanyaan_pemantik' => [
+                'Bagaimana kantin sekolah menentukan jumlah paket makanan A dan B agar tidak melebihi stok bahan sekaligus menghasilkan keuntungan terbesar?',
+                'Mengapa titik uji \((0,0)\) tidak dapat digunakan jika garis batas melewati titik asal?',
+            ],
+            'stem' => [
+                'S' => 'Kebutuhan kalori &amp; protein harian minimal pada penyusunan menu pangan sehat.',
+                'T' => 'Memvisualisasikan irisan daerah penyelesaian pertidaksamaan di <strong>Desmos Graphing Calculator</strong>.',
+                'E' => 'Mengoptimalkan kombinasi produksi atau daya angkut kendaraan agar efisien bahan bakar &amp; biaya.',
+                'M' => 'Menggambar garis batas \(ax+by=c\), uji titik \((0,0)\), dan uji titik pojok fungsi objektif.',
+            ],
+            'pendahuluan' => 'Guru menyajikan dilema batas kapasitas dan stok kantin sehat sekolah, menghubungkannya dengan pertidaksamaan linear, serta menyampaikan tujuan pembelajaran.',
+            'memahami' => 'Siswa mempraktikkan penggambaran garis batas, membedakan tanda \(\le, \ge\) vs \(<, >\), dan menguji kebenaran arsiran secara manual maupun di Desmos.',
+            'mengaplikasi' => 'Kelompok menyelesaikan <strong>LKPD STEM Optimasi Kantin Sehat</strong>, mencari koordinat titik potong kendala, lalu membandingkan nilai keuntungan di setiap titik pojok.',
+            'merefleksi' => 'Kelompok mempresentasikan grafik Desmos dan keputusan kombinasi paket terbaik; guru menguatkan hubungan antara kendala dan titik optimum.',
+            'penutup' => 'Siswa merangkum langkah menentukan DHP, mengerjakan <em>Exit Ticket</em>, dan mengisi refleksi.',
+            'materi_html' => '<div class="pa-box"><strong>Langkah Menentukan DHP SPtLDV:</strong> (1) Gambar garis \(ax+by=c\) lewat titik potong sumbu; (2) Uji titik \((0,0)\) jika tidak pada garis; (3) Tentukan irisan seluruh pertidaksamaan; (4) Cari titik pojok untuk uji fungsi tujuan \(f(x,y)=px+qy\).</div>',
+            'contoh_html' => '<strong>Contoh:</strong> Untuk \(x+y\le 50\), \(2x+y\le 80\), \(x\ge 0, y\ge 0\), titik pojoknya \((0,0), (40,0), (30,20), (0,50)\). Nilai maksimum \(f(x,y)=15x+10y\) tercapai di \((30,20)\) sebesar \(650\).',
+            'lkpd_judul' => 'Optimasi Menu Paket Kantin Sehat Sekolah',
+            'lkpd_tujuan' => 'Menyusun model SPtLDV, menggambar daerah penyelesaiannya, dan menentukan kombinasi pendapatan maksimum.',
+            'lkpd_konteks' => 'Kantin sehat membuat \(x\) paket A dan \(y\) paket B dengan kapasitas maksimal \(x+y \le 50\) kotak dan batas bahan \(2x+y \le 80\) unit, dengan harga jual Rp15.000 (A) dan Rp10.000 (B).',
+            'lkpd_tugas' => [
+                'Tuliskan seluruh pertidaksamaan kendala (termasuk \(x \ge 0, y \ge 0\)).',
+                'Gambar daerah penyelesaiannya pada bidang Kartesius dan verifikasi dengan Desmos.',
+                'Tentukan semua koordinat titik pojok dan hitung kombinasi \((x,y)\) yang memaksimalkan pendapatan!',
+            ],
+            'formatif_html' => '<ol style="margin:4px 0 0 18px"><li>Apakah titik \((2,1)\) berada pada daerah \(3x+2y \le 10\)? <em>(Kunci: Ya, \(8 \le 10\))</em></li></ol>',
+            'glosarium' => [
+                'DHP' => 'Daerah Himpunan Penyelesaian yang memenuhi seluruh pertidaksamaan kendala.',
+                'Titik Pojok' => 'Titik sudut pembatas daerah penyelesaian tempat nilai optimum biasanya tercapai.',
+            ],
+        ]),
     ],
 
     // ==================== BAB 7: FUNGSI KUADRAT ====================
@@ -147,42 +178,56 @@ HTML
         'semester' => 'Genap',
         'jp' => '12 JP (4 Pertemuan)',
         'title' => 'RPP / Modul Ajar Deep Learning & STEM — Bab 7: Persamaan & Fungsi Kuadrat (Kelas X)',
-        'subtitle' => 'Proyek STEM Lintasan Parabola Roket Air & Jembatan Busur, 8 Dimensi Profil Lulusan, & LKPD STEM',
-        'summary' => 'Modul Ajar / RPP Plus Kelas X Bab Persamaan & Fungsi Kuadrat berbasis PjBL–STEM pemodelan gerak parabola dan optimasi luas.',
+        'subtitle' => '5 Halaman A4 Lengkap: Identitas, Proyek STEM Lintasan Parabola, Skenario Deep Learning, Materi, LKPD, & Rubrik',
+        'summary' => 'Modul Ajar / RPP Plus 5 halaman A4 standar supervisi Bab 7 Persamaan & Fungsi Kuadrat berbasis PjBL–STEM pemodelan gerak parabola dan optimasi luas.',
         'updated_at' => '2026-12-26',
         'order' => 17,
         'show_signature' => true,
-        'body_html' => <<<'HTML'
-<h2 class="pa-sec">1. Informasi Umum &amp; Integrasi STEM (TP M.10.5)</h2>
-<table class="pa-table">
-  <tbody>
-    <tr><td style="width:26%"><strong>Mata Pelajaran / Kelas</strong></td><td style="width:24%">Matematika Wajib / X (Fase E)</td><td style="width:24%"><strong>Semester / JP</strong></td><td style="width:26%">Genap / 12 JP (4 Pertemuan)</td></tr>
-    <tr><td><strong>Model &amp; Pendekatan</strong></td><td colspan="3"><em>Project Based Learning</em> (PjBL) Terintegrasi <strong>STEM</strong> &amp; <strong>Pembelajaran Mendalam</strong></td></tr>
-  </tbody>
-</table>
-<table class="pa-table">
-  <thead><tr><th style="width:25%">S — Science</th><th style="width:25%">T — Technology</th><th style="width:25%">E — Engineering</th><th style="width:25%">M — Mathematics</th></tr></thead>
-  <tbody>
-    <tr>
-      <td>Gerak peluru / lintasan bola di bawah pengaruh gravitasi bumi \(h(t) = v_0 t - \frac{1}{2}gt^2\).</td>
-      <td>Menganalisis foto lintasan parabola menggunakan <em>overlay</em> kurva kuadrat di <strong>GeoGebra / Desmos</strong>.</td>
-      <td>Merancang lengkungan jembatan busur &amp; memaksimalkan luas lahan dengan keliling pagar terbatas.</td>
-      <td>\(f(x)=ax^2+bx+c\), diskriminan \(D=b^2-4ac\), titik puncak \(\left(-\dfrac{b}{2a}, -\dfrac{D}{4a}\right)\).</td>
-    </tr>
-  </tbody>
-</table>
-<div class="pa-page-break"></div>
-<h2 class="pa-sec">LAMPIRAN: LKPD STEM — MODEL LINTASAN PARABOLA &amp; OPTIMASI LUAS</h2>
-<p><strong>Nama Kelompok:</strong> ...................................................... &nbsp;&nbsp; <strong>Kelas:</strong> X-....... &nbsp;&nbsp; <strong>Tanggal:</strong> .........................</p>
-<div class="pa-box">
-  <strong>Tugas STEM:</strong> Sebuah roket air diluncurkan vertikal ke atas dengan tinggi \(h(t) = 20t - 5t^2\) (meter, \(t\) dalam detik).
-  <ol style="margin:4px 0 6px 18px">
-    <li>Kapan roket mencapai tinggi maksimum dan berapa tinggi maksimumnya?</li>
-    <li>Pada detik ke berapa roket kembali menyentuh tanah (\(h(t)=0\))?</li>
-    <li>Sketsa grafik \(h(t)\) dan jelaskan makna fisis setiap titik pentingnya!</li>
-  </ol>
-</div>
-HTML
+        'body_html' => pa_build_rpp_stem_html([
+            'mapel' => 'Matematika Wajib', 'fase' => 'Fase E', 'kelas' => 'X', 'semester' => 'Genap',
+            'bab' => 'Bab 7: Persamaan dan Fungsi Kuadrat', 'jp' => '12 JP (4 Pertemuan × 3 JP)',
+            'model' => '<em>Project Based Learning</em> (PjBL) Terintegrasi <strong>STEM</strong>',
+            'kompetensi_awal' => 'Pemfaktoran aljabar, substitusi fungsi, dan koordinat Kartesius.',
+            'kode_tp' => 'M.10.5',
+            'cp' => 'Peserta didik dapat menyelesaikan masalah yang berkaitan dengan persamaan dan fungsi kuadrat.',
+            'tp' => 'Peserta didik mampu menentukan akar persamaan kuadrat, menganalisis diskriminan & karakteristik grafik parabola (titik puncak, sumbu simetri), serta memodelkan lintasan gerak parabola dan optimasi luas.',
+            'iktp' => [
+                'Menentukan jenis akar persamaan kuadrat berdasarkan nilai diskriminan \(D = b^2 - 4ac\).',
+                'Menentukan sumbu simetri, titik puncak, titik potong sumbu, dan sketsa grafik \(f(x)=ax^2+bx+c\).',
+                'Memodelkan tinggi maksimum gerak roket air / bola serta luas maksimum lahan.',
+            ],
+            'pemahaman_bermakna' => 'Kurva parabola muncul secara alami pada gerak benda di bawah gravitasi dan struktur lengkung jembatan karena sifat simetri dan titik ekstremnya.',
+            'pertanyaan_pemantik' => [
+                'Mengapa lintasan bola basket atau semburan air mancur selalu berbentuk melengkung simetris (parabola)?',
+                'Bagaimana tanda koefisien \(a\) dan nilai diskriminan \(D\) menentukan apakah kurva memotong sumbu-\(X\)?',
+            ],
+            'stem' => [
+                'S' => 'Gerak peluru / lintasan bola di bawah pengaruh gravitasi bumi \(h(t) = v_0 t - \frac{1}{2}gt^2\).',
+                'T' => 'Menganalisis foto lintasan parabola menggunakan <em>overlay</em> kurva kuadrat di <strong>GeoGebra / Desmos</strong>.',
+                'E' => 'Merancang lengkungan jembatan busur &amp; memaksimalkan luas lahan dengan keliling pagar terbatas.',
+                'M' => '\(f(x)=ax^2+bx+c\), diskriminan \(D=b^2-4ac\), titik puncak \(\left(-\dfrac{b}{2a}, -\dfrac{D}{4a}\right)\).',
+            ],
+            'pendahuluan' => 'Guru menampilkan foto jembatan lengkung dan lintasan bola basket, memancing pertanyaan tentang titik tertinggi lintasan, dan menyampaikan tujuan pembelajaran.',
+            'memahami' => 'Siswa mengeksplorasi slider parameter \(a, b, c\) pada Desmos untuk menemukan pengaruh \(a\) (terbuka ke atas/bawah) dan \(D\) terhadap banyak titik potong sumbu-\(X\).',
+            'mengaplikasi' => 'Kelompok mengerjakan <strong>LKPD STEM Lintasan Roket Air</strong>, menghitung waktu & tinggi maksimum, titik jatuh, dan menggambar sketsa parabolanya.',
+            'merefleksi' => 'Kelompok mempresentasikan makna fisis setiap fitur grafik parabola; guru menguatkan hubungan titik puncak dengan nilai ekstrem.',
+            'penutup' => 'Siswa menyimpulkan sifat grafik kuadrat, mengerjakan <em>Exit Ticket</em>, dan menulis refleksi.',
+            'materi_html' => '<div class="pa-box"><strong>Karakteristik \(f(x)=ax^2+bx+c\):</strong><br>&bull; \(a>0\) terbuka ke atas (nilai minimum); \(a<0\) terbuka ke bawah (nilai maksimum).<br>&bull; Sumbu simetri \(x_p = -\dfrac{b}{2a}\), nilai ekstrem \(y_p = f(x_p) = -\dfrac{b^2-4ac}{4a}\).<br>&bull; Diskriminan \(D=b^2-4ac\): \(D>0\) (2 akar real), \(D=0\) (akar kembar), \(D<0\) (tidak memotong sumbu-\(X\)).</div>',
+            'contoh_html' => '<strong>Contoh STEM:</strong> Tinggi roket \(h(t) = 20t - 5t^2\). Kapan mencapai puncak?<br><strong>Penyelesaian:</strong> \(t_p = -\dfrac{20}{2(-5)} = 2\text{ detik}\), sehingga \(h_{\max} = 20(2) - 5(4) = 20\text{ m}\).',
+            'lkpd_judul' => 'Pemodelan Lintasan Parabola Roket Air & Optimasi Luas',
+            'lkpd_tujuan' => 'Menentukan titik puncak, pembuat nol, dan sketsa grafik parabola pada konteks gerak vertikal & optimasi.',
+            'lkpd_konteks' => 'Sebuah roket air diluncurkan dengan persamaan tinggi \(h(t) = 24t - 4t^2\) (meter, \(t\) detik).',
+            'lkpd_tugas' => [
+                'Tentukan waktu \(t_p\) saat roket mencapai ketinggian maksimum dan hitung \(h_{\max}\).',
+                'Tentukan pada detik ke berapa roket kembali menyentuh tanah (\(h(t)=0\)).',
+                'Sketsa grafik \(h(t)\) pada interval \(0 \le t \le 6\) dan jelaskan makna fisis setiap titik pentingnya!',
+            ],
+            'formatif_html' => '<ol style="margin:4px 0 0 18px"><li>Tentukan titik puncak \(f(x)=x^2-6x+5\). <em>(Kunci: \((3,-4)\))</em></li></ol>',
+            'glosarium' => [
+                'Diskriminan (\(D\))' => 'Nilai \(b^2-4ac\) yang menentukan jenis akar persamaan kuadrat.',
+                'Titik Puncak' => 'Titik balik maksimum atau minimum pada grafik parabola.',
+            ],
+        ]),
     ],
 
     // ==================== BAB 8: STATISTIKA ====================
@@ -196,37 +241,56 @@ HTML
         'semester' => 'Genap',
         'jp' => '12 JP (4 Pertemuan)',
         'title' => 'RPP / Modul Ajar Deep Learning & STEM — Bab 8: Statistika Data Berkelompok (Kelas X)',
-        'subtitle' => 'Histogram, Box Plot, Pemusatan & Penyebaran Data Berbasis Eksperimen STEM & Spreadsheet',
-        'summary' => 'Modul Ajar / RPP Plus Kelas X Bab Statistika lengkap dengan proyek STEM pengolahan data nyata sekolah memakai histogram, box plot, kuartil, dan simpangan baku.',
+        'subtitle' => '5 Halaman A4 Lengkap: Identitas, STEM Eksperimen Data, Skenario Deep Learning, Materi, LKPD, & Rubrik',
+        'summary' => 'Modul Ajar / RPP Plus 5 halaman A4 standar supervisi Bab 8 Statistika dengan proyek STEM pengolahan data nyata memakai histogram, box plot, kuartil, dan simpangan baku.',
         'updated_at' => '2026-12-26',
         'order' => 18,
         'show_signature' => true,
-        'body_html' => <<<'HTML'
-<h2 class="pa-sec">1. Informasi Umum &amp; Integrasi STEM (TP M.10.8 &amp; M.10.9)</h2>
-<table class="pa-table">
-  <tbody>
-    <tr><td style="width:26%"><strong>Mata Pelajaran / Kelas</strong></td><td style="width:24%">Matematika Wajib / X (Fase E)</td><td style="width:24%"><strong>Semester / JP</strong></td><td style="width:26%">Genap / 12 JP (4 Pertemuan)</td></tr>
-    <tr><td><strong>Model &amp; Pendekatan</strong></td><td colspan="3"><em>Inquiry / Discovery Learning</em> Terintegrasi <strong>STEM</strong> &amp; <strong>Pembelajaran Mendalam</strong></td></tr>
-  </tbody>
-</table>
-<table class="pa-table">
-  <thead><tr><th style="width:25%">S — Science</th><th style="width:25%">T — Technology</th><th style="width:25%">E — Engineering</th><th style="width:25%">M — Mathematics</th></tr></thead>
-  <tbody>
-    <tr>
-      <td>Pengukuran variasi data biologis (tinggi badan, detak jantung istirahat, atau suhu harian).</td>
-      <td>Olah data &amp; visualisasi histogram/<em>box plot</em> otomatis menggunakan <strong>Spreadsheet</strong>.</td>
-      <td>Evaluasi konsistensi mutu produk (kontrol kualitas berbasis jangkauan interkuartil &amp; simpangan baku).</td>
-      <td>Mean \(\bar{x}=\dfrac{\sum f_i x_i}{\sum f_i}\), Median, Modus, Kuartil \(Q_1, Q_2, Q_3\), IQR, dan Simpangan Baku \(s\).</td>
-    </tr>
-  </tbody>
-</table>
-<div class="pa-page-break"></div>
-<h2 class="pa-sec">LAMPIRAN: LKPD STEM — ANALISIS DATA KESEHATAN &amp; KONSISTENSI</h2>
-<p><strong>Nama Kelompok:</strong> ...................................................... &nbsp;&nbsp; <strong>Kelas:</strong> X-....... &nbsp;&nbsp; <strong>Tanggal:</strong> .........................</p>
-<div class="pa-box">
-  <strong>Tugas STEM:</strong> Kumpulkan data durasi tidur harian (jam) dari 20 teman sekelas, susun tabel distribusi frekuensi, gambar histogram &amp; <em>box plot</em>-nya, lalu hitung mean, median, dan jangkauan interkuartil (IQR) untuk menyimpulkan apakah pola tidur kelas sudah sehat dan merata!
-</div>
-HTML
+        'body_html' => pa_build_rpp_stem_html([
+            'mapel' => 'Matematika Wajib', 'fase' => 'Fase E', 'kelas' => 'X', 'semester' => 'Genap',
+            'bab' => 'Bab 8: Statistika (Penyajian, Pemusatan & Penyebaran Data)', 'jp' => '12 JP (4 Pertemuan × 3 JP)',
+            'model' => '<em>Inquiry / Discovery Learning</em> Terintegrasi <strong>STEM</strong>',
+            'kompetensi_awal' => 'Mean, median, modus data tunggal dan pembacaan diagram batang (Fase D).',
+            'kode_tp' => 'M.10.8–9',
+            'cp' => 'Peserta didik dapat merepresentasikan dan menginterpretasi data dengan menentukan jangkauan kuartil dan interkuartil, membuat dan menginterpretasi box plot dan histogram.',
+            'tp' => 'Peserta didik mampu menyusun tabel distribusi frekuensi, menyajikan histogram & box plot, serta menghitung dan membandingkan ukuran pemusatan, letak, dan penyebaran data.',
+            'iktp' => [
+                'Menyajikan data berkelompok dalam bentuk histogram dan diagram kotak-garis (<em>box plot</em>).',
+                'Menghitung mean, median, modus, kuartil (\(Q_1, Q_2, Q_3\)), IQR, dan simpangan baku.',
+                'Membandingkan konsistensi dua kelompok data ilmiah berdasarkan ukuran penyebarannya.',
+            ],
+            'pemahaman_bermakna' => 'Rata-rata saja sering menipu; ukuran penyebaran (kuartil, IQR, simpangan baku) mengungkap seberapa merata atau konsisten suatu data di dunia nyata.',
+            'pertanyaan_pemantik' => [
+                'Dua kelas memiliki rata-rata nilai matematika sama-sama 80, tetapi mengapa satu kelas disebut lebih merata daripada kelas lainnya?',
+                'Kapan median lebih tepat digunakan daripada rata-rata untuk mewakili suatu data?',
+            ],
+            'stem' => [
+                'S' => 'Pengukuran variasi data biologis (tinggi badan, detak jantung istirahat, atau durasi tidur harian).',
+                'T' => 'Olah data &amp; visualisasi histogram/<em>box plot</em> otomatis menggunakan <strong>Spreadsheet</strong>.',
+                'E' => 'Evaluasi konsistensi mutu produk (kontrol kualitas berbasis jangkauan interkuartil &amp; simpangan baku).',
+                'M' => 'Mean \(\bar{x}=\dfrac{\sum f_i x_i}{\sum f_i}\), Median, Modus, Kuartil \(Q_1, Q_2, Q_3\), \(\text{IQR}=Q_3-Q_1\), dan Simpangan Baku.',
+            ],
+            'pendahuluan' => 'Guru menunjukkan dua kelas dengan rata-rata sama namun sebaran nilai berbeda jauh, lalu memantik diskusi tentang pentingnya melihat sebaran data.',
+            'memahami' => 'Siswa mempelajari penyusunan kelas interval, tepi bawah/atas, histogram, dan 5-serangkai data (Min, \(Q_1, Q_2, Q_3\), Maks) untuk menggambar <em>box plot</em>.',
+            'mengaplikasi' => 'Kelompok mengumpulkan data durasi tidur 20 siswa kelas X pada <strong>LKPD STEM</strong>, mengolahnya di Spreadsheet, serta menghitung mean, median, dan IQR.',
+            'merefleksi' => 'Kelompok mempresentasikan visualisasi histogram/<em>box plot</em> dan memberi rekomendasi pola tidur sehat berbasis bukti statistik.',
+            'penutup' => 'Siswa merangkum perbedaan ukuran pemusatan vs penyebaran dan mengerjakan <em>Exit Ticket</em>.',
+            'materi_html' => '<div class="pa-box"><strong>Ringkasan Statistika:</strong><br>&bull; Mean data berkelompok: \(\bar{x} = \dfrac{\sum f_i x_i}{\sum f_i}\) &nbsp;|&nbsp; Median: \(Me = L + \left(\dfrac{\frac{1}{2}n - F_k}{f_{Me}}\right) p\)<br>&bull; Jangkauan Interkuartil: \(\text{IQR} = Q_3 - Q_1\) &nbsp;|&nbsp; Simpangan Baku: \(s = \sqrt{\dfrac{\sum (x_i - \bar{x})^2}{n}}\)</div>',
+            'contoh_html' => '<strong>Contoh:</strong> Data terurut \(5, 6, 7, 8, 9, 10, 12\) memiliki \(Q_1=6\), \(Q_2=8\), \(Q_3=10\), sehingga \(\text{IQR} = 10 - 6 = 4\).',
+            'lkpd_judul' => 'Analisis Data Kesehatan (Durasi Tidur) & Konsistensi Kelas',
+            'lkpd_tujuan' => 'Mengumpulkan data nyata, menyajikan histogram & box plot, dan menarik kesimpulan berbasis ukuran pemusatan serta penyebaran.',
+            'lkpd_konteks' => 'Rekomendasi kesehatan remaja SMA adalah tidur 8 jam per malam. Kelompokmu ditugaskan meneliti apakah pola tidur siswa di kelas sudah sesuai dan merata.',
+            'lkpd_tugas' => [
+                'Catat data durasi tidur harian (jam) dari 20 teman sekelas.',
+                'Urutkan data, tentukan Min, \(Q_1, Q_2, Q_3\), Maks, lalu gambar <em>box plot</em>-nya.',
+                'Hitung rata-rata dan IQR, lalu simpulkan apakah pola tidur kelas sudah sehat dan konsisten!',
+            ],
+            'formatif_html' => '<ol style="margin:4px 0 0 18px"><li>Hitung mean dan median dari data \(6, 8, 8, 10, 13\). <em>(Kunci: Mean = \(9\), Median = \(8\))</em></li></ol>',
+            'glosarium' => [
+                'Histogram' => 'Diagram batang berimpit yang menyajikan distribusi frekuensi data berkelompok.',
+                'IQR' => 'Jangkauan interkuartil (\(Q_3 - Q_1\)), ukuran sebaran 50% data bagian tengah.',
+            ],
+        ]),
     ],
 
     // ==================== BAB 9: PELUANG ====================
@@ -240,37 +304,56 @@ HTML
         'semester' => 'Genap',
         'jp' => '6 JP (2 Pertemuan)',
         'title' => 'RPP / Modul Ajar Deep Learning & STEM — Bab 9: Peluang Kejadian Majemuk (Kelas X)',
-        'subtitle' => 'Simulasi Eksperimen Peluang, Kejadian Saling Lepas & Tidak Saling Lepas, & LKPD STEM',
-        'summary' => 'Modul Ajar / RPP Plus Kelas X Bab Peluang Kejadian Majemuk dan Frekuensi Harapan dengan eksperimen simulasi digital STEM.',
+        'subtitle' => '5 Halaman A4 Lengkap: Identitas, Simulasi STEM Peluang, Skenario Deep Learning, Materi, LKPD, & Rubrik',
+        'summary' => 'Modul Ajar / RPP Plus 5 halaman A4 standar supervisi Bab 9 Peluang Kejadian Majemuk dan Frekuensi Harapan dengan simulasi digital STEM.',
         'updated_at' => '2026-12-26',
         'order' => 19,
         'show_signature' => true,
-        'body_html' => <<<'HTML'
-<h2 class="pa-sec">1. Informasi Umum &amp; Integrasi STEM (TP M.10.10)</h2>
-<table class="pa-table">
-  <tbody>
-    <tr><td style="width:26%"><strong>Mata Pelajaran / Kelas</strong></td><td style="width:24%">Matematika Wajib / X (Fase E)</td><td style="width:24%"><strong>Semester / JP</strong></td><td style="width:26%">Genap / 6 JP (2 Pertemuan)</td></tr>
-    <tr><td><strong>Model &amp; Pendekatan</strong></td><td colspan="3"><em>Discovery Learning</em> Terintegrasi <strong>STEM</strong> &amp; <strong>Pembelajaran Mendalam</strong></td></tr>
-  </tbody>
-</table>
-<table class="pa-table">
-  <thead><tr><th style="width:25%">S — Science</th><th style="width:25%">T — Technology</th><th style="width:25%">E — Engineering</th><th style="width:25%">M — Mathematics</th></tr></thead>
-  <tbody>
-    <tr>
-      <td>Peluang pewarisan sifat genetik (persilangan Mendel) &amp; prakiraan cuaca berbasis probabilitas.</td>
-      <td>Simulasi 1.000 lemparan dadu menggunakan fungsi <code>RANDBETWEEN</code> di Spreadsheet.</td>
-      <td>Menaksir tingkat keandalan (<em>reliability</em>) sistem rangkaian komponen paralel/seri.</td>
-      <td>\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\), kejadian saling lepas \(P(A\cap B)=0\), \(F_h = n \cdot P(A)\).</td>
-    </tr>
-  </tbody>
-</table>
-<div class="pa-page-break"></div>
-<h2 class="pa-sec">LAMPIRAN: LKPD STEM — SIMULASI PELUANG &amp; FREKUENSI HARAPAN</h2>
-<p><strong>Nama Kelompok:</strong> ...................................................... &nbsp;&nbsp; <strong>Kelas:</strong> X-....... &nbsp;&nbsp; <strong>Tanggal:</strong> .........................</p>
-<div class="pa-box">
-  <strong>Tugas STEM:</strong> Lakukan simulasi pelemparan dua dadu sebanyak 36 kali (secara langsung atau dengan Spreadsheet). Bandingkan frekuensi munculnya jumlah mata dadu 7 atau 11 antara hasil eksperimen dengan peluang teoretis \(P(A\cup B)\)!
-</div>
-HTML
+        'body_html' => pa_build_rpp_stem_html([
+            'mapel' => 'Matematika Wajib', 'fase' => 'Fase E', 'kelas' => 'X', 'semester' => 'Genap',
+            'bab' => 'Bab 9: Peluang Kejadian Majemuk & Frekuensi Harapan', 'jp' => '6 JP (2 Pertemuan × 3 JP)',
+            'model' => '<em>Discovery Learning</em> Terintegrasi <strong>STEM</strong>',
+            'kompetensi_awal' => 'Ruang sampel dan peluang kejadian tunggal (Fase D).',
+            'kode_tp' => 'M.10.10',
+            'cp' => 'Peserta didik dapat menjelaskan peluang dan frekuensi harapan dari kejadian majemuk (saling bebas dan saling lepas).',
+            'tp' => 'Peserta didik mampu membedakan kejadian saling lepas dan tidak saling lepas, menghitung peluang gabungan \(P(A\cup B)\) serta frekuensi harapan, dan memvalidasinya lewat simulasi eksperimen.',
+            'iktp' => [
+                'Menentukan ruang sampel percobaan dua dadu atau kartu remi secara sistematis.',
+                'Menghitung \(P(A\cup B) = P(A)+P(B)-P(A\cap B)\) untuk kejadian saling lepas maupun tidak saling lepas.',
+                'Membandingkan peluang empiris hasil simulasi dengan peluang teoretis dan frekuensi harapan.',
+            ],
+            'pemahaman_bermakna' => 'Teori peluang membantu manusia mengukur ketidakpastian secara rasional—mulai dari prakiraan cuaca, genetika, hingga keandalan sistem rekayasa.',
+            'pertanyaan_pemantik' => [
+                'Mengapa saat melempar dua dadu, jumlah mata dadu 7 jauh lebih sering muncul dibandingkan jumlah 2 atau 12?',
+                'Apa perbedaan peluang terambil kartu As atau King dibanding kartu As atau kartu berwarna Merah?',
+            ],
+            'stem' => [
+                'S' => 'Peluang pewarisan sifat genetik (persilangan Mendel) &amp; prakiraan cuaca berbasis probabilitas.',
+                'T' => 'Simulasi 1.000 lemparan dadu menggunakan fungsi <code>RANDBETWEEN</code> di Spreadsheet.',
+                'E' => 'Menaksir tingkat keandalan (<em>reliability</em>) sistem rangkaian komponen paralel/seri.',
+                'M' => '\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\), saling lepas \(P(A\cap B)=0\), \(F_h = n \cdot P(A)\).',
+            ],
+            'pendahuluan' => 'Guru memantik kelas dengan permainan tebak jumlah dua dadu, mengajak siswa melihat mengapa angka 7 paling sering menang, lalu menyampaikan tujuan belajar.',
+            'memahami' => 'Siswa menyusun tabel ruang sampel \(6\times 6\) dua dadu dan membedakan kejadian saling lepas (tanpa irisan) vs tidak saling lepas (memiliki irisan).',
+            'mengaplikasi' => 'Kelompok melakukan simulasi 36 kali lempar dua dadu (manual/Spreadsheet) pada <strong>LKPD STEM</strong> dan membandingkannya dengan peluang teoretis.',
+            'merefleksi' => 'Kelompok mendiskusikan mengapa semakin banyak percobaan, frekuensi relatif semakin mendekati peluang teoretis (Hukum Bilangan Besar).',
+            'penutup' => 'Siswa menyimpulkan rumus peluang kejadian majemuk, mengerjakan <em>Exit Ticket</em>, dan refleksi.',
+            'materi_html' => '<div class="pa-box"><strong>Rumus Peluang Kejadian Majemuk:</strong><br>&bull; Tidak saling lepas: \(P(A\cup B) = P(A) + P(B) - P(A\cap B)\)<br>&bull; Saling lepas (\(A\cap B = \emptyset\)): \(P(A\cup B) = P(A) + P(B)\)<br>&bull; Frekuensi Harapan: \(F_h(A) = n \times P(A)\)</div>',
+            'contoh_html' => '<strong>Contoh:</strong> Pada pelemparan dua dadu, \(P(\text{jumlah }7) = \frac{6}{36}\), \(P(\text{jumlah }11) = \frac{2}{36}\) (saling lepas), maka \(P(7\text{ atau }11) = \frac{8}{36} = \frac{2}{9}\).',
+            'lkpd_judul' => 'Simulasi Peluang Dua Dadu & Frekuensi Harapan',
+            'lkpd_tujuan' => 'Membandingkan hasil eksperimen lempar dadu dengan perhitungan peluang teoretis kejadian majemuk.',
+            'lkpd_konteks' => 'Sebuah permainan papan memberi bonus poin jika jumlah dua dadu yang dilempar adalah 7 atau 11.',
+            'lkpd_tugas' => [
+                'Lakukan simulasi 36 lemparan dua dadu (langsung atau Spreadsheet) dan catat berapa kali jumlah 7 atau 11 muncul.',
+                'Hitung peluang teoretis \(P(\text{jumlah }7 \text{ atau } 11)\) dan frekuensi harapannya untuk 36 lemparan.',
+                'Bandingkan hasil eksperimen dengan teori, lalu jelaskan kesimpulan kelompokmu!',
+            ],
+            'formatif_html' => '<ol style="margin:4px 0 0 18px"><li>Dari 52 kartu remi, hitung peluang terambil kartu As atau King! <em>(Kunci: \(\frac{8}{52} = \frac{2}{13}\))</em></li></ol>',
+            'glosarium' => [
+                'Saling Lepas' => 'Dua kejadian yang tidak mungkin terjadi bersamaan (\(A\cap B = \emptyset\)).',
+                'Frekuensi Harapan' => 'Banyaknya kemunculan yang diharapkan dari suatu kejadian dalam \(n\) percobaan.',
+            ],
+        ]),
     ],
 
     [
