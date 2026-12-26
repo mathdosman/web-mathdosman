@@ -17,6 +17,20 @@
   <meta name="viewport" content="width=device-width, target-densitydpi=160dpi, initial-scale=1.0, maximum-scale=1, user-scalable=no, minimal-ui">
 </head>
 <body>
+  <nav style="position:sticky;top:0;z-index:1030;background:#ffffff;border-bottom:1px solid #e2e8f0;padding:10px 16px;margin-bottom:16px;box-shadow:0 2px 10px rgba(15,23,42,.06);font-family:system-ui,-apple-system,sans-serif">
+    <div style="max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+      <a href="/index.php" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#1d4ed8;font-weight:800;font-size:16px">
+        <img src="/assets/img/icon.svg" width="26" height="26" alt="MATHDOSMAN"> MATHDOSMAN
+      </a>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:14px;font-weight:600">
+        <a href="/index.php" style="text-decoration:none;color:#0f172a">Beranda</a>
+        <a href="/daftar-isi.php" style="text-decoration:none;color:#0f172a">Daftar Isi</a>
+        <a href="/game/" style="text-decoration:none;color:#2563eb;font-weight:700">Game</a>
+        <a href="/kalkulator.php" style="text-decoration:none;color:#0f172a">Kalkulator</a>
+        <a href="/siswa/login.php" style="text-decoration:none;color:#2563eb;border:1.5px solid #2563eb;border-radius:999px;padding:4px 12px">Login Siswa</a>
+      </div>
+    </div>
+  </nav>
   <div class="container">
     <div class="heading">
       <h1 class="title">2048</h1>
@@ -27,8 +41,8 @@
     </div>
 
     <div class="above-game">
-      <p class="game-intro">Join the numbers and get to the <strong>2048 tile!</strong></p>
-      <a class="restart-button">New Game</a>
+      <p class="game-intro">Gabungkan angka pangkat dua hingga mencapai ubin <strong>2048!</strong></p>
+      <a class="restart-button">Main Baru</a>
     </div>
 
     <div class="game-container">
@@ -73,15 +87,11 @@
     </div>
 
     <p class="game-explanation">
-      <strong class="important">How to play:</strong> Use your <strong>arrow keys</strong> to move the tiles. When two tiles with the same number touch, they <strong>merge into one!</strong>
+      <strong class="important">Cara bermain:</strong> Gunakan <strong>tombol panah</strong> (atau geser layar di HP) untuk menggeser ubin. Saat dua ubin bernilai sama bertemu, keduanya <strong>bergabung menjadi satu!</strong>
     </p>
     <hr>
     <p>
-    <strong class="important">Note:</strong> This site is the official version of 2048. You can play it on your phone via <a href="http://git.io/2048">http://git.io/2048.</a> All other apps or sites are derivatives or fakes, and should be used with caution.
-    </p>
-    <hr>
-    <p>
-    Created by <a href="http://gabrielecirulli.com" target="_blank">Gabriele Cirulli.</a> Based on <a href="https://itunes.apple.com/us/app/1024!/id823499224" target="_blank">1024 by Veewo Studio</a> and conceptually similar to <a href="http://asherv.com/threes/" target="_blank">Threes by Asher Vollmer.</a>
+    Diadaptasi oleh <strong>MathDosman</strong> dari game open source MIT karya <a href="http://gabrielecirulli.com" target="_blank" rel="noopener">Gabriele Cirulli</a>.
     </p>
   </div>
 

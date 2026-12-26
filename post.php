@@ -566,10 +566,10 @@ $renderHtml = function (?string $html): string {
 										} catch (Throwable $e) { $paketTerkait = null; }
 										?>
 										<div class="d-flex flex-wrap gap-2 mt-2 d-print-none">
-											<a class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($content['slug']); ?>" target="_blank" rel="noopener">📘 Materi Saja (PDF)</a>
+											<a class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($content['slug']); ?>">📘 Materi Saja (PDF)</a>
 											<?php if ($paketTerkait): ?>
-											<a class="btn btn-danger btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($paketTerkait); ?>" target="_blank" rel="noopener">📄 LKPD Soal (PDF)</a>
-											<a class="btn btn-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($paketTerkait); ?>&amp;materi=<?php echo urlencode($content['slug']); ?>" target="_blank" rel="noopener">📚 Materi + Soal (PDF)</a>
+											<a class="btn btn-danger btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($paketTerkait); ?>">📄 LKPD Soal (PDF)</a>
+											<a class="btn btn-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($paketTerkait); ?>&amp;materi=<?php echo urlencode($content['slug']); ?>">📚 Materi + Soal (PDF)</a>
 											<?php endif; ?>
 										</div>
 										<div class="small text-secondary mt-1 d-print-none">Unduh versi cetak A4 ber-LaTeX; mode <strong>LKPD Soal</strong> siap pakai guru.</div>

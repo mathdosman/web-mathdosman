@@ -56,15 +56,20 @@ require_once __DIR__ . '/includes/header.php';
 .math-result-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:1.1rem;padding:1.25rem 1.35rem;color:#0f172a}
 .math-expr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.65rem;font-size:1.35rem;font-weight:600;color:#0f172a}
 .mfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15rem}
-.mfrac .num{padding:.1rem .45rem .2rem;border-bottom:2.5px solid #0f172a;min-width:1.8rem;text-align:center}
+.mfrac .num{padding:.1rem .45rem .2rem;border-bottom:2.5px solid currentColor;min-width:1.8rem;text-align:center}
 .mfrac .den{padding:.2rem .45rem .1rem;min-width:1.8rem;text-align:center}
 .mfrac.mfrac-lg{font-size:1.75rem;font-weight:800;color:#1d4ed8}
-.mfrac.mfrac-lg .num{border-bottom:3px solid #1d4ed8}
+.mfrac.mfrac-lg .num{border-bottom:3px solid currentColor}
 .mixed-wrap{display:inline-flex;align-items:center;gap:.2rem}
 .mixed-whole{font-size:1.75rem;font-weight:800;color:#1d4ed8}
 .mop{font-weight:800;color:#2563eb;padding:0 .15rem}
 .meq{font-weight:800;color:#475569;padding:0 .2rem}
 .step-pill{display:inline-block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#0369a1;background:#e0f2fe;padding:.2rem .65rem;border-radius:999px;margin-bottom:.6rem}
+html[data-bs-theme="dark"] .math-result-box{background:rgba(37,99,235,.14);border-color:rgba(96,165,250,.35);color:#f1f5f9}
+html[data-bs-theme="dark"] .math-expr,html[data-bs-theme="dark"] .math-result-box .text-dark{color:#f1f5f9 !important}
+html[data-bs-theme="dark"] .mfrac.mfrac-lg,html[data-bs-theme="dark"] .mixed-whole,html[data-bs-theme="dark"] .mop{color:#60a5fa}
+html[data-bs-theme="dark"] .meq{color:#94a3b8}
+html[data-bs-theme="dark"] .step-pill{background:rgba(56,189,248,.2);color:#7dd3fc}
 .btn-hitung{background:#facc15;color:#111827;border:none;font-weight:800;min-height:48px;padding:.65rem 1.8rem;border-radius:999px;box-shadow:0 6px 16px rgba(250,204,21,.35)}
 .btn-hitung:hover{background:#fde047;color:#111827}
 </style>
