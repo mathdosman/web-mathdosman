@@ -20,6 +20,7 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 <style>
 .hero-banner{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0284c7 100%);color:#fff;border-radius:1.5rem;padding:2rem 1.75rem;box-shadow:0 14px 36px rgba(15,23,42,.16)}
+.hero-banner h1,.hero-banner p{color:#ffffff !important}
 .tool-card{border:1px solid #e2e8f0;border-radius:1.25rem;overflow:hidden;background:var(--bs-body-bg);transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 6px 20px rgba(15,23,42,.06)}
 .tool-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(15,23,42,.12)}
 .tool-head{padding:1.1rem 1.25rem;color:#fff;display:flex;align-items:center;gap:.85rem}

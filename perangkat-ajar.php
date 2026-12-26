@@ -26,10 +26,13 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 <style>
 .pa-hero{
-  background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0369a1 100%);
-  color:#fff;border-radius:1.4rem;padding:2rem 1.75rem;
-  box-shadow:0 14px 36px rgba(15,23,42,.18);
+  background:linear-gradient(135deg,#0b1d3a 0%,#163263 60%,#1e40af 100%);
+  color:#ffffff;border-radius:1.15rem;padding:2rem 1.85rem;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 12px 30px rgba(15,23,42,.16);
 }
+.pa-hero h1,.pa-hero p,.pa-hero .pa-hero-note{color:#ffffff !important}
+.pa-hero .pa-hero-lead{color:rgba(255,255,255,.92) !important;line-height:1.6}
 .pa-card{
   border:1px solid var(--bs-border-color);border-radius:1.2rem;background:var(--bs-body-bg);
   transition:transform .16s ease,box-shadow .16s ease;
@@ -44,15 +47,15 @@ require_once __DIR__ . '/includes/header.php';
   <div class="pa-hero mb-4">
     <div class="row align-items-center g-3">
       <div class="col-lg-8">
-        <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-bold mb-2">📚 Kurikulum Merdeka · Deep Learning · STEM</span>
-        <h1 class="h2 fw-bold mb-2">Perangkat Ajar Matematika SMA Siap Pakai</h1>
-        <p class="mb-0 opacity-90">Lengkap untuk guru <strong>Kelas X, XI, dan XII</strong> (Matematika Wajib &amp; Tingkat Lanjut): <strong>CP &rarr; TP &rarr; ATP</strong>, <strong>Prota</strong>, <strong>Promes</strong>, <strong>KKTP</strong>, <strong>RPP/Modul Ajar STEM</strong>, <strong>LKPD</strong>, hingga <strong>Asesmen + Kisi-Kisi &amp; Kunci</strong>. Kop &amp; identitas sekolah bisa diganti sendiri, langsung unduh <strong>PDF A4</strong> atau <strong>Word (.doc)</strong>.</p>
+        <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-bold mb-2">📚 Kurikulum Merdeka &middot; Pembelajaran Mendalam &middot; STEM</span>
+        <h1 class="h2 fw-bold text-white mb-2">Perangkat Ajar Matematika SMA Siap Pakai</h1>
+        <p class="mb-0 pa-hero-lead">Lengkap untuk guru <strong>Kelas X, XI, dan XII</strong> (Matematika Wajib &amp; Tingkat Lanjut): <strong>CP &rarr; TP &rarr; ATP</strong>, <strong>Prota</strong>, <strong>Promes</strong>, <strong>KKTP</strong>, <strong>RPP/Modul Ajar STEM</strong>, <strong>LKPD</strong>, hingga <strong>Asesmen + Kisi-Kisi &amp; Kunci</strong>. Kop &amp; identitas sekolah dapat disesuaikan sendiri (hanya tersimpan di perangkat Anda), lalu langsung unduh <strong>PDF A4</strong> atau <strong>Word (.doc)</strong>.</p>
       </div>
       <div class="col-lg-4 text-lg-end">
         <button class="btn btn-warning fw-bold rounded-pill px-4 py-2 shadow-sm" type="button" data-bs-toggle="collapse" data-bs-target="#schoolProfileCollapse" aria-expanded="false" aria-controls="schoolProfileCollapse">
           🏫 Atur Kop &amp; Identitas Sekolah
         </button>
-        <div class="small mt-2 opacity-75" id="profileStatusHero">Sekali isi, otomatis dipakai di semua dokumen.</div>
+        <div class="small mt-2 pa-hero-note opacity-75" id="profileStatusHero">Sekali isi di perangkat Anda, otomatis diterapkan di semua dokumen.</div>
       </div>
     </div>
   </div>

@@ -23,6 +23,7 @@ require_once __DIR__ . '/../includes/header.php';
   color:#fff;border-radius:1.5rem;padding:2.25rem 1.75rem;text-align:center;
   box-shadow:0 16px 40px rgba(15,23,42,.18);position:relative;overflow:hidden;
 }
+.hero-box h1,.hero-box p{color:#ffffff !important}
 .hero-box h1{font-size:clamp(1.85rem,4vw,2.6rem);letter-spacing:-.02em}
 .game-card{
   border:1px solid var(--bs-border-color);border-radius:1.35rem;overflow:hidden;background:var(--bs-body-bg);
