@@ -63,8 +63,8 @@ require_once __DIR__ . '/includes/header.php';
         <p class="mb-0 pa-hero-lead">Lengkap untuk guru <strong>Kelas X, XI, dan XII</strong> (Matematika Wajib &amp; Tingkat Lanjut): <strong>CP &rarr; TP &rarr; ATP</strong>, <strong>Prota</strong>, <strong>Promes</strong>, <strong>KKTP</strong>, <strong>RPP/Modul Ajar STEM</strong>, <strong>LKPD</strong>, hingga <strong>Asesmen + Kisi-Kisi &amp; Kunci</strong>. Kop &amp; identitas sekolah dapat disesuaikan sendiri (hanya tersimpan di perangkat Anda), lalu langsung unduh <strong>PDF A4</strong> atau <strong>Word (.doc)</strong>.</p>
       </div>
       <div class="col-lg-4 text-lg-end">
-        <button class="btn btn-warning fw-bold rounded-pill px-4 py-2 shadow-sm" type="button" data-bs-toggle="collapse" data-bs-target="#schoolProfileCollapse" aria-expanded="false" aria-controls="schoolProfileCollapse">
-          🏫 Atur Kop &amp; Identitas Sekolah
+        <button class="btn btn-accent fw-bold rounded-pill px-4 py-2 shadow-sm d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#schoolProfileCollapse" aria-expanded="false" aria-controls="schoolProfileCollapse">
+          <i class="ti ti-building-bank"></i> Atur Kop &amp; Identitas Sekolah
         </button>
         <div class="small mt-2 pa-hero-note opacity-75" id="profileStatusHero">Sekali isi di perangkat Anda, otomatis diterapkan di semua dokumen.</div>
       </div>
@@ -222,12 +222,12 @@ require_once __DIR__ . '/includes/header.php';
               <h2 class="h5 fw-bold mb-1"><?= htmlspecialchars((string)$doc['title']) ?></h2>
               <p class="small text-secondary flex-grow-1 mb-3"><?= htmlspecialchars((string)$doc['summary']) ?></p>
               <div class="d-flex flex-wrap gap-2 pt-2 border-top">
-                <a class="btn btn-primary btn-sm rounded-pill px-3 fw-bold" href="perangkat-ajar-view.php?slug=<?= urlencode((string)$doc['slug']) ?>">
-                  ✏️ Edit Kop &amp; Unduh (PDF / Word)
+                <a class="btn btn-accent btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1" href="perangkat-ajar-view.php?slug=<?= urlencode((string)$doc['slug']) ?>">
+                  <i class="ti ti-edit"></i> Edit Kop &amp; Unduh (PDF / Word)
                 </a>
                 <?php if ($relBank): ?>
-                <a class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold" href="<?= htmlspecialchars($relBank['url']) ?>">
-                  📚 <?= htmlspecialchars($relBank['label']) ?>
+                <a class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1" href="<?= htmlspecialchars($relBank['url']) ?>">
+                  <i class="ti ti-books"></i> <?= htmlspecialchars($relBank['label']) ?>
                 </a>
                 <?php endif; ?>
               </div>

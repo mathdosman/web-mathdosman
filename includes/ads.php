@@ -13,6 +13,11 @@
  * 5. Fleksibel: Mendukung Google Auto Ads maupun Unit Iklan Manual (data-ad-slot).
  */
 
+if (!defined('MATHDOSMAN_ADS_ENABLED')) {
+    // Nonaktifkan seluruh placeholder "IKLAN" kosong sampai unit iklan benar-benar aktif & disetujui.
+    define('MATHDOSMAN_ADS_ENABLED', false);
+}
+
 if (!function_exists('mathdosman_render_ad')) {
     /**
      * Render container iklan sesuai slot penempatan
@@ -28,8 +33,8 @@ if (!function_exists('mathdosman_render_ad')) {
     {
         global $disable_adsense;
 
-        // Jangan render jika iklan dinonaktifkan (misal: halaman ujian siswa, admin, dsb.)
-        if (!empty($disable_adsense)) {
+        // Jangan render jika iklan belum diaktifkan atau dinonaktifkan di halaman tertentu
+        if (!MATHDOSMAN_ADS_ENABLED || !empty($disable_adsense)) {
             return '';
         }
 

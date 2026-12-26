@@ -11,8 +11,8 @@ if (!function_exists('mathdosman_author_info')) {
     {
         return [
             'name' => 'I Putu Darma Putra',
-            'role' => 'Pendidik Matematika & Founder Mathdosman',
-            'bio' => 'Pengajar matematika yang berdedikasi menyajikan materi ringkas, latihan terarah, dan pembahasan bertahap untuk siswa SMP, SMA/SMK, serta persiapan UTBK-SNBT.',
+            'role' => 'Guru Matematika, SMA Negeri 1 Gianyar · Pendiri MathDosman',
+            'bio' => 'Saya adalah guru matematika di SMA Negeri 1 Gianyar. Saya membangun MathDosman untuk menyediakan materi yang runtut, bank soal latihan dengan pembahasan bertahap, serta perangkat ajar Kurikulum Merdeka siap pakai bagi siswa dan rekan guru.',
             'instagram' => 'iptdarmaputra',
             'instagram_url' => 'https://www.instagram.com/iptdarmaputra/',
             'email' => 'mathdosman@gmail.com',

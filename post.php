@@ -68,7 +68,8 @@ if ($slug === '') {
 		try {
 			$stmt = $pdo->prepare('SELECT id, type, title, slug, excerpt, content_html, status,
 				materi, submateri, category_id, `order`, reading_time,
-				COALESCE(published_at, created_at) AS published_at
+				COALESCE(published_at, created_at) AS published_at,
+				updated_at
 				FROM contents
 				WHERE slug = :slug AND status = "published"
 				LIMIT 1');
@@ -369,6 +370,9 @@ $renderHtml = function (?string $html): string {
 			$t = (string)($content['type'] ?? '');
 			$badge = ($t === 'berita') ? 'Berita' : 'Materi';
 			$publishedAt = (string)($content['published_at'] ?? '');
+			$updatedAt = (string)($content['updated_at'] ?? '');
+			$displayDate = $updatedAt !== '' ? $updatedAt : $publishedAt;
+			$isUpdatedDate = ($updatedAt !== '' && substr($updatedAt, 0, 10) !== substr($publishedAt, 0, 10));
 			$title = (string)($content['title'] ?? '');
 			$excerpt = trim((string)($content['excerpt'] ?? ''));
 			$readingTime = (int)($content['reading_time'] ?? 5);
@@ -566,18 +570,18 @@ $renderHtml = function (?string $html): string {
 										} catch (Throwable $e) { $paketTerkait = null; }
 										?>
 										<div class="d-flex flex-wrap gap-2 mt-2 d-print-none">
-											<a class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($content['slug']); ?>">📘 Materi Saja (PDF)</a>
+											<a class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($content['slug']); ?>"><i class="ti ti-file-type-pdf"></i> Materi Saja (PDF)</a>
 											<?php if ($paketTerkait): ?>
-											<a class="btn btn-danger btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($paketTerkait); ?>">📄 LKPD Soal (PDF)</a>
-											<a class="btn btn-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($paketTerkait); ?>&amp;materi=<?php echo urlencode($content['slug']); ?>">📚 Materi + Soal (PDF)</a>
+											<a class="btn btn-accent btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($paketTerkait); ?>"><i class="ti ti-clipboard-list"></i> LKPD Soal (PDF)</a>
+											<a class="btn btn-primary btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($paketTerkait); ?>&amp;materi=<?php echo urlencode($content['slug']); ?>"><i class="ti ti-book-download"></i> Materi + Soal (PDF)</a>
 											<?php endif; ?>
 										</div>
 										<div class="small text-secondary mt-1 d-print-none">Unduh versi cetak A4 ber-LaTeX; mode <strong>LKPD Soal</strong> siap pakai guru.</div>
 										<?php endif; ?>
 										<div class="mt-2 d-flex flex-wrap gap-2 package-meta-chips">
 											<span class="badge rounded-pill text-bg-light border"><?php echo htmlspecialchars($badge); ?></span>
-											<?php if ($publishedAt !== ''): ?>
-												<span class="badge rounded-pill text-bg-light border"><?php echo htmlspecialchars(format_id_date($publishedAt)); ?></span>
+											<?php if ($displayDate !== ''): ?>
+												<span class="badge rounded-pill text-bg-light border"><i class="ti ti-calendar-event me-1"></i><?php echo ($isUpdatedDate ? 'Diperbarui ' : '') . htmlspecialchars(format_id_date($displayDate)); ?></span>
 											<?php endif; ?>
 											<span class="badge rounded-pill text-bg-light border"><i class="ti ti-clock me-1"></i><?php echo $readingTime; ?> mnt baca</span>
 										</div>

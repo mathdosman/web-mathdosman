@@ -1,11 +1,12 @@
 <?php
-// Komentar publik (pengganti Disqus): tampil di semua halaman publik secara default,
-// kecuali halaman sudah merender komentar sendiri. Jangan tampilkan komentar di
-// area siswa (folder `/siswa/`) walau sidebar dinonaktifkan untuk halaman ujian.
+// Komentar publik hanya relevan pada halaman materi & paket latihan (post.php / paket.php).
+// Jangan tampilkan kotak "0 Komentar" di beranda, halaman statis, atau area siswa.
 $scriptName = (string)($_SERVER['SCRIPT_NAME'] ?? '');
+$basePage = basename($scriptName);
 $isStudentArea = (strpos($scriptName, '/siswa/') !== false) && (strpos($scriptName, '/siswa/admin/') === false);
+$isCommentAllowedPage = in_array($basePage, ['post.php', 'paket.php'], true) || !empty($enable_public_comments);
 
-if (empty($useAdminSidebar) && empty($disable_public_footer) && empty($disable_public_comments) && empty($GLOBALS['app_comments_rendered']) && !$isStudentArea) {
+if ($isCommentAllowedPage && empty($useAdminSidebar) && empty($disable_public_footer) && empty($disable_public_comments) && empty($GLOBALS['app_comments_rendered']) && !$isStudentArea) {
 	require_once __DIR__ . '/comments.php';
 
 	$reqUri = (string)($_SERVER['REQUEST_URI'] ?? '');

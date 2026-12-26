@@ -15,11 +15,13 @@
     --bs-primary-rgb: 37, 99, 235;
     --bs-primary-hover: #1d4ed8;
 
-    /* Latar Belakang Lembut (Mata Nyaman Belajar Lama) */
+    /* Latar Belakang Lembut & Teks Meta Kontras WCAG AA */
     --bs-body-bg: #f8fafc;
     --bs-body-color: #0f172a;
-    --bs-secondary-color: #64748b;
+    --bs-secondary-color: #475569;
     --bs-border-color: #e2e8f0;
+    --md-accent: #d97706;
+    --md-accent-hover: #b45309;
 
     /* Efek Elevasi & Bayangan Lembut */
     --md-surface-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
@@ -106,6 +108,28 @@ html[data-bs-theme="dark"] .app-navbar {
     background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
     box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
     transform: translateY(-1px);
+}
+
+/* Warna Aksen Konsisten untuk CTA Utama (Unduh PDF, Perangkat Ajar) */
+.btn-accent {
+    background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+    border: 1px solid #b45309;
+    color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+}
+
+.btn-accent:hover, .btn-accent:focus {
+    background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+    border-color: #92400e;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+    transform: translateY(-1px);
+}
+
+/* Pastikan teks meta kecil lolos kontras WCAG AA di Light Mode */
+html:not([data-bs-theme="dark"]) .text-muted,
+html:not([data-bs-theme="dark"]) .text-secondary {
+    color: #475569 !important;
 }
 
 /* 5. Rumus & Notasi Matematika KaTeX / MathJax */

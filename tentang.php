@@ -10,7 +10,7 @@ include __DIR__ . '/includes/header.php';
         <div class="home-hero mb-3">
             <div class="text-uppercase small text-muted mb-1">Tentang</div>
             <h1 class="h4 mb-2">MATHDOSMAN</h1>
-            <p class="text-muted mb-0">Website pembelajaran yang memuat materi dan latihan soal, dikelola oleh admin untuk publik.</p>
+            <p class="text-muted mb-0">Portal belajar matematika SMP/SMA dan perangkat ajar yang disusun oleh I Putu Darma Putra, Guru Matematika SMA Negeri 1 Gianyar.</p>
         </div>
 
         <div class="card post-detail mb-4">
@@ -44,16 +44,16 @@ include __DIR__ . '/includes/header.php';
 
                 <h2 class="h6">Yang tersedia di website</h2>
                 <ul class="text-muted mb-3">
-                    <li><strong>Posting/Materi</strong>: artikel atau materi yang tampil di halaman publik.</li>
-                    <li><strong>Paket Soal</strong>: kumpulan butir soal yang bisa dibuka per paket.</li>
-                    <li><strong>Bank Soal (Admin)</strong>: pengelolaan butir soal, termasuk pengelompokan mapel/materi/submateri.</li>
+                    <li><strong>Materi Terstruktur</strong>: penjelasan konsep matematika lengkap dengan grafik dan contoh bertahap.</li>
+                    <li><strong>Paket Latihan &amp; LKPD PDF</strong>: kumpulan soal interaktif beserta pembahasan dan versi cetak A4.</li>
+                    <li><strong>Perangkat Ajar Guru</strong>: CP, TP, ATP, Prota, Promes, KKTP, RPP STEM, dan Asesmen siap edit kop sekolah.</li>
                 </ul>
 
                 <h2 class="h6">Tujuan</h2>
                 <ul class="text-muted mb-3">
-                    <li>Menyajikan materi dan latihan yang rapi dan mudah dicari.</li>
-                    <li>Mendukung akses dari HP maupun desktop.</li>
-                    <li>Memudahkan admin menyiapkan paket latihan.</li>
+                    <li>Menyajikan materi dan latihan matematika yang rapi, runtut, dan mudah dicari siswa.</li>
+                    <li>Mendukung kenyamanan belajar dari HP maupun desktop.</li>
+                    <li>Berbagi perangkat ajar siap pakai untuk rekan-rekan guru matematika.</li>
                 </ul>
 
                 <h2 class="h6">Koreksi & saran</h2>

@@ -281,7 +281,21 @@ include __DIR__ . '/includes/header.php';
             <?php endif; ?>
 
             <!-- 4. DAFTAR MATERI & LATIHAN BERNOMOR URUT (TINGKAT 3) -->
-            <?php if (!empty($curriculumItems)): ?>
+            <?php
+            $learningItems = [];
+            $gameEnrichmentItems = [];
+            foreach ($curriculumItems as $ci) {
+                $isGameItem = ((int)($ci['order'] ?? 0) >= 90)
+                    || (stripos((string)($ci['title'] ?? ''), 'Game ') === 0)
+                    || (stripos((string)($ci['url'] ?? ''), 'game-') !== false);
+                if ($isGameItem) {
+                    $gameEnrichmentItems[] = $ci;
+                } else {
+                    $learningItems[] = $ci;
+                }
+            }
+            ?>
+            <?php if (!empty($learningItems)): ?>
                 <div class="card rounded-4 border-0 shadow-sm overflow-hidden mb-4">
                     <div class="card-header bg-body-tertiary py-3 px-3 px-md-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
@@ -289,12 +303,12 @@ include __DIR__ . '/includes/header.php';
                             <span>Alur Belajar &amp; Daftar Materi Terstruktur</span>
                         </h2>
                         <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-bold">
-                            <?php echo count($curriculumItems); ?> Modul
+                            <?php echo count($learningItems); ?> Modul
                         </span>
                     </div>
                     <div class="list-group list-group-flush list-group-hoverable">
-                        <?php foreach ($curriculumItems as $idx => $item): ?>
-                            <?php $num = $item['order'] > 0 ? $item['order'] : ($idx + 1); ?>
+                        <?php foreach ($learningItems as $idx => $item): ?>
+                            <?php $num = ($item['order'] > 0 && $item['order'] < 90) ? $item['order'] : ($idx + 1); ?>
                             <div class="list-group-item p-3 p-md-3.5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 gap-md-3">
                                 <a href="<?php echo htmlspecialchars($item['url']); ?>"
                                    class="d-flex align-items-start gap-2 gap-sm-3 text-decoration-none flex-grow-1 min-w-0">
@@ -333,7 +347,54 @@ include __DIR__ . '/includes/header.php';
                         <?php endforeach; ?>
                     </div>
                 </div>
-            <?php elseif (!$isMainCluster || empty($subCategories)): ?>
+            <?php endif; ?>
+
+            <?php if (!empty($gameEnrichmentItems)): ?>
+                <div class="card rounded-4 border-0 shadow-sm overflow-hidden mb-4">
+                    <div class="card-header bg-body-tertiary py-3 px-3 px-md-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
+                            <i class="ti ti-device-gamepad-2 text-warning"></i>
+                            <span>Permainan &amp; Pengayaan Interaktif</span>
+                        </h2>
+                        <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1 fw-bold">
+                            Pengayaan Opsional
+                        </span>
+                    </div>
+                    <div class="list-group list-group-flush list-group-hoverable">
+                        <?php foreach ($gameEnrichmentItems as $item): ?>
+                            <div class="list-group-item p-3 p-md-3.5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 gap-md-3">
+                                <a href="<?php echo htmlspecialchars($item['url']); ?>"
+                                   class="d-flex align-items-start gap-2 gap-sm-3 text-decoration-none flex-grow-1 min-w-0">
+                                    <span class="badge bg-warning-subtle text-warning-emphasis fw-bold rounded-pill px-2.5 py-1.5 flex-shrink-0 mt-1">
+                                        <i class="ti ti-device-gamepad-2"></i>
+                                    </span>
+                                    <div class="min-w-0 flex-grow-1">
+                                        <div class="fw-bold text-body fs-5 mb-1 text-break">
+                                            <?php echo htmlspecialchars($item['title']); ?>
+                                        </div>
+                                        <?php if ($item['excerpt'] !== ''): ?>
+                                            <p class="text-secondary small mb-0 text-break" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                                                <?php echo htmlspecialchars($item['excerpt']); ?>
+                                            </p>
+                                        <?php endif; ?>
+                                    </div>
+                                </a>
+                                <div class="d-flex flex-wrap align-items-center gap-2 mt-1 mt-md-0 flex-md-shrink-0">
+                                    <span class="badge bg-body-secondary text-secondary border d-inline-flex align-items-center gap-1 py-1.5 px-2.5">
+                                        <i class="ti ti-sparkles"></i> Mini Game
+                                    </span>
+                                    <a href="<?php echo htmlspecialchars($item['url']); ?>"
+                                       class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                                        Mainkan <i class="ti ti-chevron-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <?php if (empty($learningItems) && empty($gameEnrichmentItems) && (!$isMainCluster || empty($subCategories))): ?>
                 <div data-no-swal="1" class="card border border-info bg-info-subtle rounded-4 p-4 text-center">
                     <div class="text-info-emphasis">
                         <i class="ti ti-books fs-2 mb-2 d-block"></i>
