@@ -809,13 +809,13 @@ if ($useAdminSidebar) {
                                     <i class="ti ti-sparkles me-1"></i> Fitur
                                 </a>
                                 <ul class="dropdown-menu shadow-sm border-0 rounded-3">
-                                    <li><a class="dropdown-item fw-semibold" href="<?php echo $base_url; ?>/perangkat-ajar.php">📋 Perangkat Ajar (RPP STEM)</a></li>
+                                    <li><a class="dropdown-item fw-semibold d-flex align-items-center gap-2" href="<?php echo $base_url; ?>/perangkat-ajar.php"><i class="ti ti-file-certificate text-primary"></i> Perangkat Ajar (RPP STEM)</a></li>
                                     <li><hr class="dropdown-divider my-1"></li>
-                                    <li><a class="dropdown-item" href="<?php echo $base_url; ?>/game/">🎮 Game Matematika</a></li>
-                                    <li><a class="dropdown-item" href="<?php echo $base_url; ?>/kalkulator.php">🧮 Kalkulator</a></li>
-                                    <li><a class="dropdown-item" href="<?php echo $base_url; ?>/simulasi.php">⏱️ Simulasi CAT</a></li>
-                                    <li><a class="dropdown-item" href="<?php echo $base_url; ?>/glosarium.php">📚 Glosarium Rumus</a></li>
-                                    <li><a class="dropdown-item" href="<?php echo $base_url; ?>/lembar-kerja.php">🖨️ Lembar Kerja PDF</a></li>
+                                    <li><a class="dropdown-item d-flex align-items-center gap-2" href="<?php echo $base_url; ?>/game/"><i class="ti ti-device-gamepad-2 text-warning"></i> Game Matematika</a></li>
+                                    <li><a class="dropdown-item d-flex align-items-center gap-2" href="<?php echo $base_url; ?>/kalkulator.php"><i class="ti ti-calculator text-info"></i> Kalkulator</a></li>
+                                    <li><a class="dropdown-item d-flex align-items-center gap-2" href="<?php echo $base_url; ?>/simulasi.php"><i class="ti ti-clock-play text-success"></i> Simulasi CAT</a></li>
+                                    <li><a class="dropdown-item d-flex align-items-center gap-2" href="<?php echo $base_url; ?>/glosarium.php"><i class="ti ti-book-2 text-primary"></i> Glosarium Rumus</a></li>
+                                    <li><a class="dropdown-item d-flex align-items-center gap-2" href="<?php echo $base_url; ?>/lembar-kerja.php"><i class="ti ti-printer text-secondary"></i> Lembar Kerja PDF</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item">

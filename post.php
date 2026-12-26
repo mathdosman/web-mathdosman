@@ -485,17 +485,28 @@ $renderHtml = function (?string $html): string {
 									<div class="p-3 text-muted small">Hanya materi ini pada bab aktif.</div>
 								<?php else: ?>
 									<?php foreach ($chapterPosts as $idx => $cp): ?>
-										<?php $isAct = ((int)$cp['id'] === (int)$content['id']); ?>
+										<?php
+										$isAct = ((int)$cp['id'] === (int)$content['id']);
+										$isGameCp = ((int)($cp['order'] ?? 0) >= 90) || (stripos((string)($cp['title'] ?? ''), 'Game ') === 0);
+										?>
 										<a href="post.php?slug=<?php echo urlencode((string)$cp['slug']); ?>"
 										   class="list-group-item list-group-item-action py-2.5 px-3 d-flex align-items-center justify-content-between gap-2 <?php echo $isAct ? 'bg-primary text-white active fw-bold' : ''; ?>">
 											<span class="d-flex align-items-center gap-2 text-truncate">
-												<span class="badge <?php echo $isAct ? 'bg-white text-primary' : 'bg-light text-secondary border'; ?> rounded-circle flex-shrink-0">
-													<?php echo ((int)$cp['order'] > 0) ? (int)$cp['order'] : ($idx + 1); ?>
-												</span>
+												<?php if ($isGameCp): ?>
+													<span class="badge <?php echo $isAct ? 'bg-white text-primary' : 'bg-warning-subtle text-warning-emphasis border'; ?> rounded-pill flex-shrink-0" title="Pengayaan Game">
+														<i class="ti ti-device-gamepad-2"></i>
+													</span>
+												<?php else: ?>
+													<span class="badge <?php echo $isAct ? 'bg-white text-primary' : 'bg-light text-secondary border'; ?> rounded-circle flex-shrink-0">
+														<?php echo ((int)$cp['order'] > 0) ? (int)$cp['order'] : ($idx + 1); ?>
+													</span>
+												<?php endif; ?>
 												<span class="text-truncate"><?php echo htmlspecialchars((string)$cp['title']); ?></span>
 											</span>
 											<?php if ($isAct): ?>
 												<i class="ti ti-check flex-shrink-0"></i>
+											<?php elseif ($isGameCp): ?>
+												<span class="badge bg-warning-subtle text-warning-emphasis rounded-pill flex-shrink-0" style="font-size:10px">Pengayaan</span>
 											<?php endif; ?>
 										</a>
 									<?php endforeach; ?>
@@ -590,7 +601,7 @@ $renderHtml = function (?string $html): string {
 								<div class="text-area">
 									<div class="brand-name">MathDosman</div>
 									<div class="slogan">Pusat Latihan Soal &amp; Referensi Matematika Terpadu</div>
-									<div class="jenjang-pendidikan">SD &bull; SMP &bull; SMA &bull; SMK &bull; PERGURUAN TINGGI</div>
+									<div class="jenjang-pendidikan">SMP &bull; SMA &bull; UTBK/TKA &bull; CPNS SKD</div>
 								</div>
 							</div>
 						</header>
@@ -840,16 +851,29 @@ $renderHtml = function (?string $html): string {
 				<div class="offcanvas-body p-0">
 					<div class="list-group list-group-flush">
 						<?php foreach ($chapterPosts as $idx => $cp): ?>
-							<?php $isAct = ((int)$cp['id'] === (int)$content['id']); ?>
+							<?php
+							$isAct = ((int)$cp['id'] === (int)$content['id']);
+							$isGameCp = ((int)($cp['order'] ?? 0) >= 90) || (stripos((string)($cp['title'] ?? ''), 'Game ') === 0);
+							?>
 							<a href="post.php?slug=<?php echo urlencode((string)$cp['slug']); ?>"
-							   class="list-group-item list-group-item-action py-3 px-3 d-flex align-items-center justify-content-between <?php echo $isAct ? 'bg-primary text-white active fw-bold' : ''; ?>">
+							   class="list-group-item list-group-item-action py-3 px-3 d-flex align-items-center justify-content-between gap-2 <?php echo $isAct ? 'bg-primary text-white active fw-bold' : ''; ?>">
 								<span class="d-flex align-items-center gap-2">
-									<span class="badge <?php echo $isAct ? 'bg-white text-primary' : 'bg-light text-secondary border'; ?> rounded-circle">
-										<?php echo ((int)$cp['order'] > 0) ? (int)$cp['order'] : ($idx + 1); ?>
-									</span>
+									<?php if ($isGameCp): ?>
+										<span class="badge <?php echo $isAct ? 'bg-white text-primary' : 'bg-warning-subtle text-warning-emphasis border'; ?> rounded-pill">
+											<i class="ti ti-device-gamepad-2"></i>
+										</span>
+									<?php else: ?>
+										<span class="badge <?php echo $isAct ? 'bg-white text-primary' : 'bg-light text-secondary border'; ?> rounded-circle">
+											<?php echo ((int)$cp['order'] > 0) ? (int)$cp['order'] : ($idx + 1); ?>
+										</span>
+									<?php endif; ?>
 									<span><?php echo htmlspecialchars((string)$cp['title']); ?></span>
 								</span>
-								<?php if ($isAct): ?><i class="ti ti-check"></i><?php endif; ?>
+								<?php if ($isAct): ?>
+									<i class="ti ti-check"></i>
+								<?php elseif ($isGameCp): ?>
+									<span class="badge bg-warning-subtle text-warning-emphasis rounded-pill" style="font-size:10px">Pengayaan</span>
+								<?php endif; ?>
 							</a>
 						<?php endforeach; ?>
 					</div>

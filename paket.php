@@ -790,7 +790,7 @@ $renderSidebarKonten = function (string $title, array $list, string $currentCode
                                 <div class="jenjang-pendidikan">
                                     <span class="kop-badge">Bank Soal</span>
                                     <span class="kop-badge">Pembahasan Lengkap</span>
-                                    <span class="kop-badge">SMA / SMK &bull; UTBK-SNBT</span>
+                                    <span class="kop-badge">SMP &bull; SMA &bull; UTBK/TKA &bull; CPNS SKD</span>
                                 </div>
                             </div>
                         </div>
