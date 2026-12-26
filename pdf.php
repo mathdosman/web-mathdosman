@@ -61,60 +61,32 @@ if (!$forceRefresh && is_file($cachedFile) && filesize($cachedFile) > 4096) {
     exit;
 }
 
-// 2. Render on-demand via Google Chrome / Chromium Headless (Linux server)
-$chromeBin = '';
-foreach (['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'] as $candidate) {
-    if (is_file($candidate) && is_executable($candidate)) {
-        $chromeBin = $candidate;
-        break;
-    }
-}
-
+// 2. Render on-demand via layanan lokal Headless Chrome (127.0.0.1:8787)
 $qs = ['mode' => $mode];
 if ($paket !== '')  $qs['paket'] = $paket;
 if ($materi !== '') $qs['materi'] = $materi;
 
-if ($chromeBin !== '' && function_exists('exec')) {
-    if (!is_dir($cacheDir)) {
-        @mkdir($cacheDir, 0775, true);
-    }
+$renderEndpoint = 'http://127.0.0.1:8787/render?' . http_build_query($qs);
+$ctx = stream_context_create([
+    'http' => [
+        'method' => 'GET',
+        'timeout' => 38,
+        'ignore_errors' => true,
+    ],
+]);
+@set_time_limit(45);
+$resp = @file_get_contents($renderEndpoint, false, $ctx);
 
-    $tmpPdf = $cacheDir . '/.tmp-' . $cacheKey . '-' . getmypid() . '.pdf';
-    $userDataDir = '/tmp/chrome-pdf-' . getmypid();
-    $renderUrl = 'http://mathdosman.my.id:2026/pdf_cetak.php?' . http_build_query($qs);
-
-    $cmd = sprintf(
-        'HOME=/tmp %s --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-software-rasterizer --user-data-dir=%s --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=%s %s 2>/dev/null',
-        escapeshellarg($chromeBin),
-        escapeshellarg($userDataDir),
-        escapeshellarg($tmpPdf),
-        escapeshellarg($renderUrl)
-    );
-
-    @set_time_limit(45);
-    @exec($cmd, $out, $exitCode);
-
-    // Bersihkan direktori profil sementara Chrome
-    if (is_dir($userDataDir)) {
-        @exec('rm -rf ' . escapeshellarg($userDataDir));
-    }
-
-    if ($exitCode === 0 && is_file($tmpPdf) && filesize($tmpPdf) > 4096) {
-        @rename($tmpPdf, $cachedFile);
-        if (is_file($cachedFile)) {
-            header('Content-Type: application/pdf');
-            header('Content-Disposition: attachment; filename="' . $downloadName . '"');
-            header('Content-Length: ' . filesize($cachedFile));
-            header('X-MathDosman-PDF-Cache: MISS-GENERATED');
-            readfile($cachedFile);
-            exit;
-        }
-    } else {
-        @unlink($tmpPdf);
-    }
+if ($resp === 'OK' && is_file($cachedFile) && filesize($cachedFile) > 4096) {
+    header('Content-Type: application/pdf');
+    header('Content-Disposition: attachment; filename="' . $downloadName . '"');
+    header('Content-Length: ' . filesize($cachedFile));
+    header('X-MathDosman-PDF-Cache: MISS-GENERATED');
+    readfile($cachedFile);
+    exit;
 }
 
-// 3. Fallback jika Chrome Headless belum tersedia (mis. di laptop lokal)
+// 3. Fallback jika layanan render lokal tidak tersedia (mis. di laptop lokal)
 $qs['autoprint'] = '1';
 header('Location: pdf_cetak.php?' . http_build_query($qs));
 exit;
