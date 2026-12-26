@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config/bootstrap.php';
+require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/session.php';
 app_session_start();
 
@@ -52,7 +53,7 @@ $matchedContents = [];
 $matchedPackages = [];
 $matchedPerangkat = [];
 
-if ($dbPreflightOk && isset($pdo) && ($pdo instanceof PDO)) {
+if (isset($pdo) && ($pdo instanceof PDO)) {
     try {
         if ($q !== '') {
             $like = '%' . $q . '%';
