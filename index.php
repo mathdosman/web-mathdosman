@@ -307,8 +307,8 @@ include __DIR__ . '/includes/header.php';
             <div class="card-body p-3 p-sm-4">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                     <div>
-                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold mb-1 d-inline-flex align-items-center gap-1">
-                            <i class="ti ti-file-certificate"></i> Khusus Guru Matematika SMA &middot; Bisa Ganti Kop Sekolah
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold mb-1 d-inline-flex align-items-center gap-1 text-wrap text-start lh-sm">
+                            <i class="ti ti-file-certificate flex-shrink-0"></i><span>Khusus Guru Matematika SMA &middot; Bisa Ganti Kop Sekolah</span>
                         </span>
                         <h2 class="h4 fw-bold mb-0">Perangkat Ajar Terbaru</h2>
                         <p class="text-secondary small mb-0">CP &rarr; TP &rarr; ATP, Prota, Promes, KKTP, RPP Deep Learning &amp; STEM, LKPD, serta Asesmen + Kunci (PDF A4 &amp; Word).</p>
