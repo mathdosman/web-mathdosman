@@ -2573,6 +2573,19 @@ html, body {
     max-width: 100%;
 }
 
+html {
+    scroll-padding-top: 76px;
+}
+
+.app-navbar.sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
 .paket-dock-main,
 .paket-sheet,
 .custom-card,

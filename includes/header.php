@@ -727,7 +727,7 @@ if ($useAdminSidebar) {
         </div>
     <?php endif; ?>
     <?php if (!$disable_navbar): ?>
-        <nav class="navbar navbar-expand-lg bg-body-tertiary mb-2 mb-md-3 app-navbar border-bottom">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary mb-2 mb-md-3 app-navbar border-bottom sticky-top">
             <div class="<?php echo $useSidebar ? 'container-fluid' : 'container'; ?>">
                 <?php if ($useSidebar && !$useStudentSidebar): ?>
                     <button class="btn btn-outline-secondary me-2" type="button" id="sidebarToggle" aria-controls="adminSidebar" aria-label="Toggle sidebar">
