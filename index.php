@@ -493,10 +493,10 @@ include __DIR__ . '/includes/header.php';
                                 <i class="ti ti-device-gamepad-2 me-1"></i> Mainkan Sekarang
                             </a>
                             <div class="d-flex flex-wrap gap-2 mt-3">
-                                <a href="kalkulator.php" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold">🧮 Kalkulator</a>
-                                <a href="simulasi.php" class="btn btn-outline-success btn-sm rounded-pill px-3 fw-bold">⏱️ Simulasi CAT</a>
-                                <a href="glosarium.php" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-bold">📚 Glosarium Rumus</a>
-                                <a href="lembar-kerja.php" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold">🖨️ Lembar Kerja PDF</a>
+                                <a href="kalkulator.php" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1"><i class="ti ti-calculator"></i> Kalkulator</a>
+                                <a href="simulasi.php" class="btn btn-outline-success btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1"><i class="ti ti-clock-play"></i> Simulasi CAT</a>
+                                <a href="glosarium.php" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1"><i class="ti ti-book-2"></i> Glosarium Rumus</a>
+                                <a href="lembar-kerja.php" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1"><i class="ti ti-printer"></i> Lembar Kerja PDF</a>
                             </div>
                         </div>
                         <i class="ti ti-trophy display-4 text-warning opacity-50 d-none d-sm-block"></i>
