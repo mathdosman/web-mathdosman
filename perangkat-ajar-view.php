@@ -120,7 +120,10 @@ body{
   font-size:10.5pt;line-height:1.45;
 }
 @media screen and (max-width:860px){
-  .pa-sheet{width:auto;min-height:auto;margin:10px;padding:16px}
+  .pa-toolbar{padding:8px 10px;gap:6px}
+  .pa-btn{padding:6px 11px;font-size:12px}
+  .pa-editor-panel{margin:10px 10px 0;padding:12px 14px}
+  .pa-sheet{width:auto;min-height:auto;margin:10px;padding:14px;overflow-x:auto}
 }
 @media print{
   body{background:#fff}

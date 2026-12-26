@@ -32,14 +32,25 @@ require_once __DIR__ . '/includes/header.php';
   box-shadow:0 12px 30px rgba(15,23,42,.16);
 }
 .pa-hero h1,.pa-hero p,.pa-hero .pa-hero-note{color:#ffffff !important}
+.pa-hero h1{font-size:clamp(1.35rem,1.05rem + 1.4vw,1.95rem);line-height:1.25;text-wrap:balance}
 .pa-hero .pa-hero-lead{color:rgba(255,255,255,.92) !important;line-height:1.6}
+.pa-hero-badge{
+  display:inline-block;max-width:100%;white-space:normal !important;text-align:left;
+  line-height:1.35;font-size:clamp(.72rem,.68rem + .2vw,.82rem);
+}
 .pa-card{
-  border:1px solid var(--bs-border-color);border-radius:1.2rem;background:var(--bs-body-bg);
+  border:1px solid var(--tblr-border-color,var(--bs-border-color));
+  border-radius:1.15rem;
+  background:var(--tblr-bg-surface,var(--bs-body-bg));
   transition:transform .16s ease,box-shadow .16s ease;
 }
-.pa-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(15,23,42,.1)}
-.pa-pill{border-radius:999px;font-weight:700;padding:.4rem .95rem}
-.pa-logo-prev{width:44px;height:44px;object-fit:contain;border:1px dashed var(--bs-border-color);border-radius:.5rem;background:#fff;padding:2px}
+.pa-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(15,23,42,.12)}
+.pa-pill{border-radius:999px;font-weight:700;padding:.34rem .85rem;font-size:.82rem;line-height:1.25}
+.pa-logo-prev{width:44px;height:44px;object-fit:contain;border:1px dashed var(--tblr-border-color,var(--bs-border-color));border-radius:.5rem;background:#fff;padding:2px}
+@media (max-width:576px){
+  .pa-hero{padding:1.35rem 1.15rem;border-radius:1rem}
+  .pa-pill{padding:.3rem .72rem;font-size:.78rem}
+}
 </style>
 
 <div class="container py-4 py-md-5" style="max-width:1120px">
@@ -47,7 +58,7 @@ require_once __DIR__ . '/includes/header.php';
   <div class="pa-hero mb-4">
     <div class="row align-items-center g-3">
       <div class="col-lg-8">
-        <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-bold mb-2">📚 Kurikulum Merdeka &middot; Pembelajaran Mendalam &middot; STEM</span>
+        <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-bold mb-2 pa-hero-badge">Kurikulum Merdeka &middot; Pembelajaran Mendalam &middot; STEM</span>
         <h1 class="h2 fw-bold text-white mb-2">Perangkat Ajar Matematika SMA Siap Pakai</h1>
         <p class="mb-0 pa-hero-lead">Lengkap untuk guru <strong>Kelas X, XI, dan XII</strong> (Matematika Wajib &amp; Tingkat Lanjut): <strong>CP &rarr; TP &rarr; ATP</strong>, <strong>Prota</strong>, <strong>Promes</strong>, <strong>KKTP</strong>, <strong>RPP/Modul Ajar STEM</strong>, <strong>LKPD</strong>, hingga <strong>Asesmen + Kisi-Kisi &amp; Kunci</strong>. Kop &amp; identitas sekolah dapat disesuaikan sendiri (hanya tersimpan di perangkat Anda), lalu langsung unduh <strong>PDF A4</strong> atau <strong>Word (.doc)</strong>.</p>
       </div>
@@ -146,7 +157,7 @@ require_once __DIR__ . '/includes/header.php';
   <div class="card border shadow-sm rounded-4 mb-4">
     <div class="card-body p-3">
       <div class="row g-2 align-items-center mb-2">
-        <div class="col-md-7 d-flex flex-wrap align-items-center gap-2">
+        <div class="col-lg-8 d-flex flex-wrap align-items-center gap-2">
           <span class="small fw-bold text-secondary me-1">Kelas:</span>
           <?php
             $qJalur = $filterJalur !== '' ? ['jalur' => $filterJalur] : [];
@@ -157,8 +168,8 @@ require_once __DIR__ . '/includes/header.php';
           <a href="perangkat-ajar.php?<?= htmlspecialchars(http_build_query(['kelas' => '11'] + $qJalur + $qJenis)) ?>" class="btn btn-sm pa-pill <?= $filterKelas === '11' ? 'btn-primary' : 'btn-outline-secondary' ?>">Kelas XI (Fase F)</a>
           <a href="perangkat-ajar.php?<?= htmlspecialchars(http_build_query(['kelas' => '12'] + $qJalur + $qJenis)) ?>" class="btn btn-sm pa-pill <?= $filterKelas === '12' ? 'btn-primary' : 'btn-outline-secondary' ?>">Kelas XII (Fase F)</a>
         </div>
-        <div class="col-md-5">
-          <input type="search" id="paLiveSearch" class="form-control form-control-sm rounded-pill px-3" placeholder="🔍 Cari topik (Eksponen, Matriks, Integral, Prota...)" aria-label="Cari perangkat ajar">
+        <div class="col-lg-4">
+          <input type="search" id="paLiveSearch" class="form-control form-control-sm rounded-pill px-3" placeholder="Cari topik (Eksponen, Matriks, Integral, Prota...)" aria-label="Cari perangkat ajar">
         </div>
       </div>
 
