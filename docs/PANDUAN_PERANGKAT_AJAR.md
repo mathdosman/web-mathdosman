@@ -21,4 +21,5 @@
 ## 2. Standar Cetak A4, Kustomisasi Kop, & Dual Ekspor
 - **Kop Sekolah Kustom:** Seluruh dokumen otomatis menggunakan kop surat formal 2 garis ganda + blok tanda tangan Kepala Sekolah & Guru yang dapat diedit bebas oleh pengunjung di `perangkat-ajar.php` atau `perangkat-ajar-view.php` (tersimpan di `localStorage`).
 - **Branding Sopan:** `mathdosman.my.id` hanya tampil kecil di footer bawah (`7.5pt`).
+- **Anti-Orphan Tanda Tangan:** Blok tanda tangan Kepala Sekolah & Guru wajib selalu diikat bersama blok konteks terakhir dokumen (`.pa-signature-bundle` dengan `break-inside: avoid`) sehingga **tidak pernah berdiri sendiri** di halaman terakhir yang kosong.
 - **Dual Ekspor:** Setiap dokumen mendukung **Unduh PDF A4** (direct download via `perangkat-ajar-pdf.php` + Chrome Headless lokal) dan **Unduh Word (`.doc`)** agar guru dapat mengedit teks lanjutan di Microsoft Word.

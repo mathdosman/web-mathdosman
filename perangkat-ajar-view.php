@@ -199,14 +199,17 @@ body{
 .text-end{text-align:right}
 .small{font-size:8.5pt}
 
-/* BLOK TANDA TANGAN RESMI */
+/* BLOK TANDA TANGAN RESMI + ANTI-ORPHAN BUNDLE */
+.pa-signature-bundle{
+  break-inside:avoid;page-break-inside:avoid;
+}
 .pa-ttd{
-  width:100%;border-collapse:collapse;margin-top:18px;
+  width:100%;border-collapse:collapse;margin-top:12px;
   font-family:"Times New Roman", Times, serif;font-size:10.2pt;
   break-inside:avoid;page-break-inside:avoid;
 }
-.pa-ttd td{width:50%;vertical-align:top;padding:4px 12px}
-.pa-ttd-space{height:54px}
+.pa-ttd td{width:50%;vertical-align:top;padding:3px 12px}
+.pa-ttd-space{height:46px}
 
 .pa-footer-small{
   margin-top:12px;padding-top:4px;border-top:0.75px solid #cbd5e1;
@@ -296,30 +299,37 @@ body{
   </div>
 
   <?php if (!empty($doc['show_signature'])): ?>
-  <table class="pa-ttd">
-    <tr>
-      <td>
-        Mengetahui,<br>
-        Kepala Sekolah<br>
-        <div class="pa-ttd-space"></div>
-        <strong><u id="doc_nama_kepsek"><?= htmlspecialchars($profile['nama_kepsek']) ?></u></strong><br>
-        NIP. <span id="doc_nip_kepsek"><?= htmlspecialchars($profile['nip_kepsek']) ?></span>
-      </td>
-      <td>
-        <span id="doc_kota"><?= htmlspecialchars($profile['kota']) ?></span>, <span id="doc_tanggal"><?= htmlspecialchars($profile['tanggal']) ?></span><br>
-        Guru Mata Pelajaran<br>
-        <div class="pa-ttd-space"></div>
-        <strong><u id="doc_nama_guru"><?= htmlspecialchars($profile['nama_guru']) ?></u></strong><br>
-        NIP. <span id="doc_nip_guru"><?= htmlspecialchars($profile['nip_guru']) ?></span>
-      </td>
-    </tr>
-  </table>
-  <?php endif; ?>
-
+  <div id="signatureBundle" class="pa-signature-bundle">
+    <div id="signatureLeadSlot"></div>
+    <table class="pa-ttd">
+      <tr>
+        <td>
+          Mengetahui,<br>
+          Kepala Sekolah<br>
+          <div class="pa-ttd-space"></div>
+          <strong><u id="doc_nama_kepsek"><?= htmlspecialchars($profile['nama_kepsek']) ?></u></strong><br>
+          NIP. <span id="doc_nip_kepsek"><?= htmlspecialchars($profile['nip_kepsek']) ?></span>
+        </td>
+        <td>
+          <span id="doc_kota"><?= htmlspecialchars($profile['kota']) ?></span>, <span id="doc_tanggal"><?= htmlspecialchars($profile['tanggal']) ?></span><br>
+          Guru Mata Pelajaran<br>
+          <div class="pa-ttd-space"></div>
+          <strong><u id="doc_nama_guru"><?= htmlspecialchars($profile['nama_guru']) ?></u></strong><br>
+          NIP. <span id="doc_nip_guru"><?= htmlspecialchars($profile['nip_guru']) ?></span>
+        </td>
+      </tr>
+    </table>
+    <footer class="pa-footer-small">
+      <span>Perangkat Ajar Kurikulum Merdeka &amp; STEM</span>
+      <span>Sumber: mathdosman.my.id</span>
+    </footer>
+  </div>
+  <?php else: ?>
   <footer class="pa-footer-small">
     <span>Perangkat Ajar Kurikulum Merdeka &amp; STEM</span>
     <span>Sumber: mathdosman.my.id</span>
   </footer>
+  <?php endif; ?>
 </main>
 
 <script>
@@ -473,7 +483,33 @@ table{border-collapse:collapse;width:100%;}
   });
 }
 
+function keepContextWithSignature() {
+  const body = document.getElementById('docBodyContent');
+  const slot = document.getElementById('signatureLeadSlot');
+  if (!body || !slot) return;
+
+  // Ambil blok konteks terakhir dari dokumen agar blok TTD tidak pernah berdiri sendiri di halaman kosong
+  const children = Array.from(body.children).filter(el => !el.classList.contains('pa-page-break'));
+  if (!children.length) return;
+
+  const last = children[children.length - 1];
+  // Jangan pindahkan tabel super panjang (> 8 baris) agar tidak bikin halaman kosong sebelum tabel
+  if (last.tagName === 'TABLE' && last.querySelectorAll('tr').length > 8) {
+    return;
+  }
+
+  const toMove = [last];
+  if (children.length >= 2) {
+    const prev = children[children.length - 2];
+    if (/^H[2-4]$/.test(prev.tagName)) {
+      toMove.unshift(prev);
+    }
+  }
+  toMove.forEach(el => slot.appendChild(el));
+}
+
 window.addEventListener('load', () => {
+  keepContextWithSignature();
   if (typeof renderMathInElement === 'function') {
     renderMathInElement(document.body, {
       delimiters: [
