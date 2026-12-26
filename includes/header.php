@@ -809,6 +809,8 @@ if ($useAdminSidebar) {
                                     <i class="ti ti-sparkles me-1"></i> Fitur
                                 </a>
                                 <ul class="dropdown-menu shadow-sm border-0 rounded-3">
+                                    <li><a class="dropdown-item fw-semibold" href="<?php echo $base_url; ?>/perangkat-ajar.php">📋 Perangkat Ajar (RPP STEM)</a></li>
+                                    <li><hr class="dropdown-divider my-1"></li>
                                     <li><a class="dropdown-item" href="<?php echo $base_url; ?>/game/">🎮 Game Matematika</a></li>
                                     <li><a class="dropdown-item" href="<?php echo $base_url; ?>/kalkulator.php">🧮 Kalkulator</a></li>
                                     <li><a class="dropdown-item" href="<?php echo $base_url; ?>/simulasi.php">⏱️ Simulasi CAT</a></li>
