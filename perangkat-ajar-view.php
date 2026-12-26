@@ -37,6 +37,7 @@ if ($token !== '') {
 
 $docTypes = pa_get_doc_types();
 $typeInfo = $docTypes[$doc['type']] ?? ['label' => 'Perangkat Ajar', 'icon' => '📄'];
+$relatedBank = pa_get_related_bank_soal($doc);
 $safeFileBase = preg_replace('/[^a-zA-Z0-9\-]+/', '-', (string)$doc['slug']);
 ?><!DOCTYPE html>
 <html lang="id">
@@ -225,6 +226,9 @@ body{
   <div class="pa-tb-group">
     <a class="pa-btn" href="perangkat-ajar.php">&larr; Semua Perangkat Ajar</a>
     <button type="button" id="btnToggleEditor" class="pa-btn pa-btn-edit">🏫 Ganti Kop &amp; Identitas Sekolah</button>
+    <?php if ($relatedBank): ?>
+      <a class="pa-btn" href="<?= htmlspecialchars($relatedBank['url']) ?>" target="_blank" rel="noopener">📚 <?= htmlspecialchars($relatedBank['label']) ?></a>
+    <?php endif; ?>
   </div>
   <div class="pa-tb-group">
     <button type="button" id="btnDownloadPdf" class="pa-btn pa-btn-pdf">⬇️ Unduh PDF A4</button>

@@ -151,3 +151,39 @@ function pa_get_latest_docs(int $limit = 6): array
     });
     return array_slice($docs, 0, $limit);
 }
+
+function pa_get_related_bank_soal(array $doc): ?array
+{
+    $slug = strtolower((string)($doc['slug'] ?? ''));
+    $map = [
+        'eksponen'              => ['label' => 'Bank Soal Eksponen', 'url' => 'kategori.php?slug=aljabar-fungsi-eksponen'],
+        'barisan-deret'         => ['label' => 'Bank Soal Barisan & Deret', 'url' => 'kategori.php?slug=barisan-deret-barisan-dan-deret'],
+        'vektor'                => ['label' => 'Bank Soal Vektor', 'url' => 'kategori.php?slug=matriks-vektor-vektor'],
+        'trigonometri'          => ['label' => 'Bank Soal Trigonometri', 'url' => 'kategori.php?slug=trigonometri-perbandingan-trigonometri-dasar'],
+        'spltv'                 => ['label' => 'Bank Soal SPL', 'url' => 'kategori.php?slug=aljabar-fungsi-sistem-persamaan-linear'],
+        'sptldv'                => ['label' => 'Bank Soal Program Linear', 'url' => 'kategori.php?slug=aljabar-fungsi-program-linear'],
+        'fungsi-kuadrat'        => ['label' => 'Bank Soal Fungsi Kuadrat', 'url' => 'kategori.php?slug=aljabar-fungsi-fungsi-kuadrat'],
+        'statistika-bivariat'   => ['label' => 'Bank Soal Statistika Bivariat', 'url' => 'kategori.php?slug=statistika-peluang-bivariat'],
+        'statistika'            => ['label' => 'Bank Soal Statistika Univariat', 'url' => 'kategori.php?slug=statistika-peluang-univariat'],
+        'kombinatorika'         => ['label' => 'Bank Soal Peluang', 'url' => 'kategori.php?slug=statistika-peluang-peluang'],
+        'distribusi-peluang'    => ['label' => 'Bank Soal Peluang', 'url' => 'kategori.php?slug=statistika-peluang-peluang'],
+        'peluang'               => ['label' => 'Bank Soal Peluang', 'url' => 'kategori.php?slug=statistika-peluang-peluang'],
+        'komposisi-invers'      => ['label' => 'Bank Soal Komposisi & Invers', 'url' => 'kategori.php?slug=aljabar-fungsi-fungsi-komposisi-dan-fungsi-invers'],
+        'lingkaran'             => ['label' => 'Bank Soal Lingkaran', 'url' => 'kategori.php?slug=geometri-pengukuran-lingkaran'],
+        'busur-juring'          => ['label' => 'Bank Soal Lingkaran', 'url' => 'kategori.php?slug=geometri-pengukuran-lingkaran'],
+        'geometri-analitik'     => ['label' => 'Bank Soal Lingkaran', 'url' => 'kategori.php?slug=geometri-pengukuran-lingkaran'],
+        'bilangan-kompleks'     => ['label' => 'Bank Soal Analisis Kompleks', 'url' => 'kategori.php?slug=kalkulus-analisis-kompleks'],
+        'polinomial'            => ['label' => 'Bank Soal Polinomial', 'url' => 'kategori.php?slug=aljabar-fungsi-polinomial'],
+        'matriks'               => ['label' => 'Bank Soal Matriks', 'url' => 'kategori.php?slug=matriks-vektor-matriks'],
+        'transformasi-geometri' => ['label' => 'Bank Soal Transformasi Geometri', 'url' => 'kategori.php?slug=geometri-pengukuran-transformasi-geometri'],
+        'limit'                 => ['label' => 'Bank Soal Limit', 'url' => 'kategori.php?slug=kalkulus-limit'],
+        'turunan'               => ['label' => 'Bank Soal Turunan', 'url' => 'kategori.php?slug=kalkulus-turunan'],
+        'integral'              => ['label' => 'Bank Soal Integral', 'url' => 'kategori.php?slug=kalkulus-integral'],
+    ];
+    foreach ($map as $needle => $info) {
+        if (str_contains($slug, $needle)) {
+            return $info;
+        }
+    }
+    return null;
+}

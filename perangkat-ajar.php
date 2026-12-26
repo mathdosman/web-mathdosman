@@ -145,25 +145,42 @@ require_once __DIR__ . '/includes/header.php';
   <!-- FILTER BAR -->
   <div class="card border shadow-sm rounded-4 mb-4">
     <div class="card-body p-3">
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <span class="small fw-bold text-secondary me-1">Kelas:</span>
-        <a href="perangkat-ajar.php" class="btn btn-sm pa-pill <?= $filterKelas === '' ? 'btn-primary' : 'btn-outline-secondary' ?>">Semua Kelas</a>
-        <a href="perangkat-ajar.php?kelas=10" class="btn btn-sm pa-pill <?= $filterKelas === '10' ? 'btn-primary' : 'btn-outline-secondary' ?>">Kelas X (Fase E)</a>
-        <a href="perangkat-ajar.php?kelas=11" class="btn btn-sm pa-pill <?= $filterKelas === '11' ? 'btn-primary' : 'btn-outline-secondary' ?>">Kelas XI (Fase F)</a>
-        <a href="perangkat-ajar.php?kelas=12" class="btn btn-sm pa-pill <?= $filterKelas === '12' ? 'btn-primary' : 'btn-outline-secondary' ?>">Kelas XII (Fase F)</a>
+      <div class="row g-2 align-items-center mb-2">
+        <div class="col-md-7 d-flex flex-wrap align-items-center gap-2">
+          <span class="small fw-bold text-secondary me-1">Kelas:</span>
+          <?php
+            $qJalur = $filterJalur !== '' ? ['jalur' => $filterJalur] : [];
+            $qJenis = $filterType !== '' ? ['jenis' => $filterType] : [];
+          ?>
+          <a href="perangkat-ajar.php<?= ($qJalur || $qJenis) ? '?' . htmlspecialchars(http_build_query($qJalur + $qJenis)) : '' ?>" class="btn btn-sm pa-pill <?= $filterKelas === '' ? 'btn-primary' : 'btn-outline-secondary' ?>">Semua Kelas</a>
+          <a href="perangkat-ajar.php?<?= htmlspecialchars(http_build_query(['kelas' => '10'] + $qJalur + $qJenis)) ?>" class="btn btn-sm pa-pill <?= $filterKelas === '10' ? 'btn-primary' : 'btn-outline-secondary' ?>">Kelas X (Fase E)</a>
+          <a href="perangkat-ajar.php?<?= htmlspecialchars(http_build_query(['kelas' => '11'] + $qJalur + $qJenis)) ?>" class="btn btn-sm pa-pill <?= $filterKelas === '11' ? 'btn-primary' : 'btn-outline-secondary' ?>">Kelas XI (Fase F)</a>
+          <a href="perangkat-ajar.php?<?= htmlspecialchars(http_build_query(['kelas' => '12'] + $qJalur + $qJenis)) ?>" class="btn btn-sm pa-pill <?= $filterKelas === '12' ? 'btn-primary' : 'btn-outline-secondary' ?>">Kelas XII (Fase F)</a>
+        </div>
+        <div class="col-md-5">
+          <input type="search" id="paLiveSearch" class="form-control form-control-sm rounded-pill px-3" placeholder="🔍 Cari topik (Eksponen, Matriks, Integral, Prota...)" aria-label="Cari perangkat ajar">
+        </div>
       </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <span class="small fw-bold text-secondary me-1">Jalur:</span>
+        <?php $qKelas = $filterKelas !== '' ? ['kelas' => $filterKelas] : []; ?>
+        <a href="perangkat-ajar.php<?= ($qKelas || $qJenis) ? '?' . htmlspecialchars(http_build_query($qKelas + $qJenis)) : '' ?>" class="btn btn-sm pa-pill <?= $filterJalur === '' ? 'btn-success' : 'btn-outline-secondary' ?>">Semua Jalur</a>
+        <a href="perangkat-ajar.php?<?= htmlspecialchars(http_build_query($qKelas + ['jalur' => 'Wajib'] + $qJenis)) ?>" class="btn btn-sm pa-pill <?= strtolower($filterJalur) === 'wajib' ? 'btn-success' : 'btn-outline-secondary' ?>">Matematika Wajib</a>
+        <a href="perangkat-ajar.php?<?= htmlspecialchars(http_build_query($qKelas + ['jalur' => 'Tingkat Lanjut'] + $qJenis)) ?>" class="btn btn-sm pa-pill <?= strtolower($filterJalur) === 'tingkat lanjut' ? 'btn-success' : 'btn-outline-secondary' ?>">Matematika Tingkat Lanjut</a>
+      </div>
+
       <div class="d-flex flex-wrap align-items-center gap-2">
         <span class="small fw-bold text-secondary me-1">Jenis:</span>
-        <a href="perangkat-ajar.php<?= $filterKelas ? '?kelas=' . urlencode($filterKelas) : '' ?>" class="btn btn-sm pa-pill <?= $filterType === '' ? 'btn-dark' : 'btn-outline-secondary' ?>">Semua Jenis</a>
+        <a href="perangkat-ajar.php<?= ($qKelas || $qJalur) ? '?' . htmlspecialchars(http_build_query($qKelas + $qJalur)) : '' ?>" class="btn btn-sm pa-pill <?= $filterType === '' ? 'btn-dark' : 'btn-outline-secondary' ?>">Semua Jenis</a>
         <?php foreach ($docTypes as $tKey => $tInfo): ?>
-          <?php
-            $qs = array_filter(['kelas' => $filterKelas, 'jalur' => $filterJalur, 'jenis' => $tKey]);
-          ?>
+          <?php $qs = array_filter(['kelas' => $filterKelas, 'jalur' => $filterJalur, 'jenis' => $tKey]); ?>
           <a href="perangkat-ajar.php?<?= htmlspecialchars(http_build_query($qs)) ?>" class="btn btn-sm pa-pill <?= $filterType === $tKey ? 'btn-dark' : 'btn-outline-secondary' ?>">
             <?= $tInfo['icon'] ?> <?= htmlspecialchars($tInfo['label']) ?>
           </a>
         <?php endforeach; ?>
       </div>
+      <div class="small text-secondary mt-2">Menampilkan <strong id="paCountNum"><?= count($filtered) ?></strong> dari <strong><?= count($allDocs) ?></strong> dokumen perangkat ajar siap unduh.</div>
     </div>
   </div>
 
@@ -176,10 +193,14 @@ require_once __DIR__ . '/includes/header.php';
       <a href="perangkat-ajar.php" class="btn btn-primary btn-sm rounded-pill px-4 mt-3 fw-bold">Lihat Semua Perangkat Tersedia</a>
     </div>
   <?php else: ?>
-    <div class="row g-3 g-md-4">
+    <div class="row g-3 g-md-4" id="paDocsGrid">
       <?php foreach ($filtered as $doc): ?>
-        <?php $tInfo = $docTypes[$doc['type']] ?? ['label' => 'Perangkat Ajar', 'icon' => '📄']; ?>
-        <div class="col-md-6">
+        <?php
+          $tInfo = $docTypes[$doc['type']] ?? ['label' => 'Perangkat Ajar', 'icon' => '📄'];
+          $relBank = pa_get_related_bank_soal($doc);
+          $searchText = strtolower($doc['title'] . ' ' . $doc['summary'] . ' ' . $doc['jalur'] . ' kelas ' . $doc['kelas']);
+        ?>
+        <div class="col-md-6 pa-doc-col" data-search="<?= htmlspecialchars($searchText) ?>">
           <div class="card pa-card h-100">
             <div class="card-body p-4 d-flex flex-column">
               <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
@@ -191,8 +212,13 @@ require_once __DIR__ . '/includes/header.php';
               <p class="small text-secondary flex-grow-1 mb-3"><?= htmlspecialchars((string)$doc['summary']) ?></p>
               <div class="d-flex flex-wrap gap-2 pt-2 border-top">
                 <a class="btn btn-primary btn-sm rounded-pill px-3 fw-bold" href="perangkat-ajar-view.php?slug=<?= urlencode((string)$doc['slug']) ?>">
-                  ✏️ Buka, Edit Kop &amp; Unduh (PDF / Word)
+                  ✏️ Edit Kop &amp; Unduh (PDF / Word)
                 </a>
+                <?php if ($relBank): ?>
+                <a class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold" href="<?= htmlspecialchars($relBank['url']) ?>">
+                  📚 <?= htmlspecialchars($relBank['label']) ?>
+                </a>
+                <?php endif; ?>
               </div>
             </div>
           </div>
@@ -286,5 +312,20 @@ document.getElementById('btnResetProfile').addEventListener('click', () => {
 });
 
 renderProfileForm();
+
+const searchInp = document.getElementById('paLiveSearch');
+if (searchInp) {
+  searchInp.addEventListener('input', () => {
+    const q = searchInp.value.trim().toLowerCase();
+    let vis = 0;
+    document.querySelectorAll('.pa-doc-col').forEach(col => {
+      const ok = !q || (col.dataset.search || '').includes(q);
+      col.style.display = ok ? '' : 'none';
+      if (ok) vis++;
+    });
+    const cnt = document.getElementById('paCountNum');
+    if (cnt) cnt.textContent = String(vis);
+  });
+}
 </script>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
