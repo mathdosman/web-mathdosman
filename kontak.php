@@ -9,9 +9,11 @@ include __DIR__ . '/includes/header.php';
     <div class="col-12 col-lg-10 mx-auto">
         <div class="home-hero mb-3">
             <div class="text-uppercase small text-muted mb-1">Kontak</div>
-            <h1 class="h4 mb-2">Hubungi Admin</h1>
-            <p class="text-muted mb-0">Untuk bantuan teknis, laporan bug, atau masukan terkait materi dan soal.</p>
+            <h1 class="h4 mb-2">Hubungi Pengajar &amp; Pengelola</h1>
+            <p class="text-muted mb-0">Untuk masukan materi, koreksi soal, kerja sama pendidikan, atau pertanyaan seputar perangkat ajar Matematika SMA.</p>
         </div>
+
+        <?php if (function_exists('mathdosman_render_author_box')) echo mathdosman_render_author_box(); ?>
 
         <div class="card post-detail">
             <div class="card-body">

@@ -86,7 +86,7 @@ if ($dbPreflightOk && isset($pdo) && $pdo instanceof PDO) {
                     (SELECT COUNT(*) FROM packages pk2 JOIN categories sub3 ON pk2.category_id = sub3.id WHERE sub3.parent_id = c.id AND pk2.status = "published" AND COALESCE(pk2.is_exam, 0) = 0)
                 ) AS total_packages
             FROM categories c
-            WHERE c.parent_id IS NULL AND c.is_active = 1
+            WHERE c.parent_id IS NULL AND c.is_active = 1 AND c.slug <> "arsip-materi-umum"
             ORDER BY c.`order` ASC, c.id ASC
         ';
         $mainCategories = $pdo->query($sqlClusters)->fetchAll(PDO::FETCH_ASSOC);

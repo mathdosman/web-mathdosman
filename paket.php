@@ -813,10 +813,10 @@ $renderSidebarKonten = function (string $title, array $list, string $currentCode
                                             } catch (Throwable $e) { $introSlug = null; }
                                         }
                                         ?>
-                                        <a class="btn btn-danger btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($package['code']); ?>">📄 LKPD Soal (PDF)</a>
+                                        <a class="btn btn-accent btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($package['code']); ?>"><i class="ti ti-clipboard-list"></i> LKPD Soal (PDF)</a>
                                         <?php if ($introSlug): ?>
-                                        <a class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($introSlug); ?>">📘 Materi Saja (PDF)</a>
-                                        <a class="btn btn-primary btn-sm fw-bold rounded-pill px-3" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($package['code']); ?>&amp;materi=<?php echo urlencode($introSlug); ?>">📚 Materi + Soal (PDF)</a>
+                                        <a class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($introSlug); ?>"><i class="ti ti-file-type-pdf"></i> Materi Saja (PDF)</a>
+                                        <a class="btn btn-primary btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($package['code']); ?>&amp;materi=<?php echo urlencode($introSlug); ?>"><i class="ti ti-book-download"></i> Materi + Soal (PDF)</a>
                                         <?php endif; ?>
                                     </div>
                                     <div class="small text-secondary mt-1">Mode <strong>LKPD Soal</strong> berdesain formal siap cetak A4 untuk guru (tanpa kunci; pembahasan lengkap di website).</div>

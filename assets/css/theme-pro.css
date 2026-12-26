@@ -132,10 +132,25 @@ html:not([data-bs-theme="dark"]) .text-secondary {
     color: #475569 !important;
 }
 
-/* 5. Rumus & Notasi Matematika KaTeX / MathJax */
+/* 5. Rumus & Notasi Matematika KaTeX / MathJax + Anti-Overflow Mobile */
 .katex, .MathJax {
     font-size: 1.05em;
     padding: 2px 4px;
     border-radius: 4px;
+}
+
+@media screen {
+    .katex-display {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+        padding: 0.25rem 0;
+        -webkit-overflow-scrolling: touch;
+    }
+    .richtext-content img,
+    .richtext-content svg {
+        max-width: 100%;
+        height: auto;
+    }
 }
 
