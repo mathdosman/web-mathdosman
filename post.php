@@ -328,6 +328,41 @@ $renderHtml = function (?string $html): string {
 		flex: 0 0 100%;
 		max-width: 100%;
 	}
+	/* Tipografi Seragam & Proteksi KaTeX / Tabel di Layar Mobile 360-390px */
+	@media screen {
+		#article-content.richtext-content,
+		.post-detail .richtext-content {
+			font-family: var(--bs-body-font-family, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif) !important;
+			font-size: 1rem;
+			line-height: 1.75;
+		}
+		#article-content .katex-display,
+		.richtext-content .katex-display {
+			overflow-x: auto;
+			overflow-y: hidden;
+			max-width: 100%;
+			padding: 0.35rem 0;
+			-webkit-overflow-scrolling: touch;
+		}
+		#article-content table,
+		.richtext-content table {
+			display: block;
+			overflow-x: auto;
+			max-width: 100%;
+			-webkit-overflow-scrolling: touch;
+		}
+		#article-content img,
+		#article-content svg {
+			max-width: 100%;
+			height: auto;
+		}
+	}
+	.btn-rumpun-collapse[aria-expanded="true"] .ti-chevron-down {
+		transform: rotate(180deg);
+	}
+	.btn-rumpun-collapse .ti-chevron-down {
+		transition: transform 0.2s ease;
+	}
 </style>
 
 <!-- STICKY SUB-BAR KHUSUS MOBILE (< 992px): MENCEGAH TUMPUKAN SIDEBAR DI ATAS ARTIKEL -->
@@ -468,13 +503,20 @@ $renderHtml = function (?string $html): string {
 							</div>
 						</div>
 
-						<!-- Widget B: Pindah Rumpun Cepat (Accordion) -->
+						<!-- Widget B: Pindah Rumpun Cepat (Collapsible agar sidebar tetap ringkas) -->
 						<div class="card rounded-4 border-0 shadow-sm overflow-hidden">
-							<div class="card-header py-2.5 px-3 bg-body-tertiary border-bottom">
+							<button class="card-header py-2.5 px-3 bg-body-tertiary border-bottom w-100 text-start d-flex align-items-center justify-content-between gap-2 border-0 btn-rumpun-collapse"
+									type="button"
+									data-bs-toggle="collapse"
+									data-bs-target="#collapseRumpunWrapper"
+									aria-expanded="false"
+									aria-controls="collapseRumpunWrapper">
 								<span class="fw-bold small text-body-secondary d-flex align-items-center gap-2">
-									<i class="ti ti-category text-primary"></i> Pindah Rumpun Cepat
+									<i class="ti ti-category text-primary"></i> Pindah Rumpun Lainnya
 								</span>
-							</div>
+								<i class="ti ti-chevron-down text-secondary"></i>
+							</button>
+							<div id="collapseRumpunWrapper" class="collapse">
 							<div class="card-body p-2">
 								<div class="accordion accordion-flush" id="accordionRumpun">
 									<?php foreach ($allClusters as $cluster): ?>
@@ -523,6 +565,7 @@ $renderHtml = function (?string $html): string {
 									<?php endforeach; ?>
 								</div>
 							</div>
+							</div>
 						</div>
 						<?php if (function_exists('mathdosman_render_ad')) echo mathdosman_render_ad('sidebar'); ?>
 					</div>
@@ -569,14 +612,13 @@ $renderHtml = function (?string $html): string {
 											$paketTerkait = $stPaket->fetchColumn() ?: null;
 										} catch (Throwable $e) { $paketTerkait = null; }
 										?>
-										<div class="d-flex flex-wrap gap-2 mt-2 d-print-none">
-											<a class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($content['slug']); ?>"><i class="ti ti-file-type-pdf"></i> Materi Saja (PDF)</a>
+										<div class="d-flex flex-wrap align-items-center gap-2 mt-2 d-print-none">
 											<?php if ($paketTerkait): ?>
-											<a class="btn btn-accent btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($paketTerkait); ?>"><i class="ti ti-clipboard-list"></i> LKPD Soal (PDF)</a>
-											<a class="btn btn-primary btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($paketTerkait); ?>&amp;materi=<?php echo urlencode($content['slug']); ?>"><i class="ti ti-book-download"></i> Materi + Soal (PDF)</a>
+												<a class="btn btn-accent btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="#unduh-pdf-bawah"><i class="ti ti-file-download"></i> Unduh PDF / LKPD A4</a>
+											<?php else: ?>
+												<a class="btn btn-accent btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($content['slug']); ?>"><i class="ti ti-file-type-pdf"></i> Unduh Materi (PDF A4)</a>
 											<?php endif; ?>
 										</div>
-										<div class="small text-secondary mt-1 d-print-none">Unduh versi cetak A4 ber-LaTeX; mode <strong>LKPD Soal</strong> siap pakai guru.</div>
 										<?php endif; ?>
 										<div class="mt-2 d-flex flex-wrap gap-2 package-meta-chips">
 											<span class="badge rounded-pill text-bg-light border"><?php echo htmlspecialchars($badge); ?></span>
@@ -680,6 +722,30 @@ $renderHtml = function (?string $html): string {
 							</div>
 						<?php endif; ?>
 
+						<?php if (!empty($content['slug'])): ?>
+						<!-- Panel Unduh PDF A4 Lengkap di Akhir Materi -->
+						<div id="unduh-pdf-bawah" class="card rounded-4 border shadow-sm my-4 d-print-none">
+							<div class="card-body p-3 p-sm-4">
+								<div class="fw-bold mb-1 d-flex align-items-center gap-2">
+									<i class="ti ti-printer text-primary"></i>
+									<span>Unduh Versi Cetak PDF A4</span>
+								</div>
+								<p class="small text-secondary mb-3">
+									Format kertas A4 rapi ber-LaTeX. Mode <strong>LKPD Soal</strong> khusus disiapkan tanpa kunci jawaban agar siap dibagikan ke siswa.
+								</p>
+								<div class="d-flex flex-wrap gap-2">
+									<?php if (!empty($paketTerkait)): ?>
+										<a class="btn btn-accent btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=soal&amp;paket=<?php echo urlencode($paketTerkait); ?>"><i class="ti ti-clipboard-list"></i> LKPD Soal (PDF)</a>
+										<a class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($content['slug']); ?>"><i class="ti ti-file-type-pdf"></i> Materi Saja (PDF)</a>
+										<a class="btn btn-primary btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=gabungan&amp;paket=<?php echo urlencode($paketTerkait); ?>&amp;materi=<?php echo urlencode($content['slug']); ?>"><i class="ti ti-book-download"></i> Materi + Soal (PDF)</a>
+									<?php else: ?>
+										<a class="btn btn-accent btn-sm fw-bold rounded-pill px-3 d-inline-flex align-items-center gap-1" href="pdf.php?mode=materi&amp;materi=<?php echo urlencode($content['slug']); ?>"><i class="ti ti-file-type-pdf"></i> Unduh Materi Saja (PDF A4)</a>
+									<?php endif; ?>
+								</div>
+							</div>
+						</div>
+						<?php endif; ?>
+
 <?php if (function_exists('mathdosman_render_author_box')) echo mathdosman_render_author_box(); ?>
 
 						<?php if (function_exists('mathdosman_render_ad')) echo mathdosman_render_ad('in_content'); ?>
@@ -691,7 +757,7 @@ $renderHtml = function (?string $html): string {
 									<?php if ($navPrev && !empty($navPrev['slug'])): ?>
 										<a class="btn btn-tabler-nav nav-action-btn" href="post.php?slug=<?php echo urlencode((string)$navPrev['slug']); ?>" title="<?php echo htmlspecialchars((string)$navPrev['title']); ?>">
 											<i class="ti ti-chevron-left" aria-hidden="true"></i>
-											<span>Sebelumnya</span>
+											<span class="text-truncate" style="max-width:180px"><?php echo htmlspecialchars((string)$navPrev['title']); ?></span>
 										</a>
 									<?php else: ?>
 										<a class="btn btn-tabler-nav nav-action-btn disabled" href="#" tabindex="-1" aria-disabled="true">
@@ -711,7 +777,7 @@ $renderHtml = function (?string $html): string {
 								<div class="tabler-page-nav-slot text-end">
 									<?php if ($navNext && !empty($navNext['slug'])): ?>
 										<a class="btn btn-tabler-nav nav-action-btn" href="post.php?slug=<?php echo urlencode((string)$navNext['slug']); ?>" title="<?php echo htmlspecialchars((string)$navNext['title']); ?>">
-											<span>Selanjutnya</span>
+											<span class="text-truncate" style="max-width:180px"><?php echo htmlspecialchars((string)$navNext['title']); ?></span>
 											<i class="ti ti-chevron-right" aria-hidden="true"></i>
 										</a>
 									<?php else: ?>

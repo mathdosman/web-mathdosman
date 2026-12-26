@@ -71,12 +71,49 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   </div>
 
+  <!-- RINGKASAN ISI PAKET & CARA PAKAI (ETALASE GURU) -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card border shadow-sm rounded-4 h-100">
+        <div class="card-body p-3 d-flex align-items-start gap-3">
+          <span class="badge bg-primary-subtle text-primary rounded-3 p-2 fs-5"><i class="ti ti-files"></i></span>
+          <div>
+            <div class="fw-bold small">52 Dokumen Lengkap (Gratis)</div>
+            <div class="small text-secondary">Kelas X, XI, XII (Wajib &amp; Tingkat Lanjut): CP, TP, ATP, Prota, Promes, KKTP, RPP STEM, LKPD, &amp; Asesmen.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border shadow-sm rounded-4 h-100">
+        <div class="card-body p-3 d-flex align-items-start gap-3">
+          <span class="badge bg-warning-subtle text-warning-emphasis rounded-3 p-2 fs-5"><i class="ti ti-building-bank"></i></span>
+          <div>
+            <div class="fw-bold small">Kop &amp; Identitas Bisa Diedit</div>
+            <div class="small text-secondary">Ganti nama sekolah, logo kiri-kanan, guru, dan kepala sekolah sekali saja (tersimpan privat di browser Anda).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border shadow-sm rounded-4 h-100">
+        <div class="card-body p-3 d-flex align-items-start gap-3">
+          <span class="badge bg-success-subtle text-success rounded-3 p-2 fs-5"><i class="ti ti-file-download"></i></span>
+          <div>
+            <div class="fw-bold small">Ekspor 1-Klik PDF A4 &amp; Word</div>
+            <div class="small text-secondary">RPP multi-halaman rapi siap cetak A4 dengan proteksi tanda tangan, plus format Microsoft Word (<code>.doc</code>).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- EDITOR IDENTITAS SEKOLAH & GURU (COLLAPSIBLE, SIMPAN DI LOCALSTORAGE) -->
   <div class="collapse mb-4" id="schoolProfileCollapse">
     <div class="card border shadow-sm rounded-4">
       <div class="card-header bg-body-tertiary py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div>
-          <h2 class="h6 fw-bold mb-0">🏫 Identitas Sekolah &amp; Guru (Otomatis Mengisi Kop Surat &amp; Tanda Tangan)</h2>
+          <h2 class="h6 fw-bold mb-0 d-flex align-items-center gap-2"><i class="ti ti-building-bank text-primary"></i> Identitas Sekolah &amp; Guru (Otomatis Mengisi Kop Surat &amp; Tanda Tangan)</h2>
           <div class="small text-secondary">Data tersimpan aman di browser Anda sendiri (tidak perlu login).</div>
         </div>
         <button type="button" id="btnResetProfile" class="btn btn-sm btn-outline-danger rounded-pill px-3">Reset Default</button>
@@ -146,7 +183,7 @@ require_once __DIR__ . '/includes/header.php';
 
           <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
             <span id="profileSavedMsg" class="small fw-semibold text-success"></span>
-            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold">💾 Simpan Identitas Sekolah</button>
+            <button type="submit" class="btn btn-accent rounded-pill px-4 fw-bold d-inline-flex align-items-center gap-1"><i class="ti ti-device-floppy"></i> Simpan Identitas Sekolah</button>
           </div>
         </form>
       </div>
@@ -186,8 +223,8 @@ require_once __DIR__ . '/includes/header.php';
         <a href="perangkat-ajar.php<?= ($qKelas || $qJalur) ? '?' . htmlspecialchars(http_build_query($qKelas + $qJalur)) : '' ?>" class="btn btn-sm pa-pill <?= $filterType === '' ? 'btn-dark' : 'btn-outline-secondary' ?>">Semua Jenis</a>
         <?php foreach ($docTypes as $tKey => $tInfo): ?>
           <?php $qs = array_filter(['kelas' => $filterKelas, 'jalur' => $filterJalur, 'jenis' => $tKey]); ?>
-          <a href="perangkat-ajar.php?<?= htmlspecialchars(http_build_query($qs)) ?>" class="btn btn-sm pa-pill <?= $filterType === $tKey ? 'btn-dark' : 'btn-outline-secondary' ?>">
-            <?= $tInfo['icon'] ?> <?= htmlspecialchars($tInfo['label']) ?>
+          <a href="perangkat-ajar.php?<?= htmlspecialchars(http_build_query($qs)) ?>" class="btn btn-sm pa-pill d-inline-flex align-items-center gap-1 <?= $filterType === $tKey ? 'btn-dark' : 'btn-outline-secondary' ?>">
+            <i class="<?= htmlspecialchars((string)($tInfo['ti_icon'] ?? 'ti ti-file-text')) ?>"></i> <?= htmlspecialchars($tInfo['label']) ?>
           </a>
         <?php endforeach; ?>
       </div>
@@ -216,7 +253,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="card-body p-4 d-flex flex-column">
               <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                 <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold">Kelas <?= htmlspecialchars((string)$doc['kelas']) ?> · <?= htmlspecialchars((string)$doc['jalur']) ?></span>
-                <span class="badge bg-body-secondary text-body rounded-pill px-2 py-1"><?= $tInfo['icon'] ?> <?= htmlspecialchars($tInfo['label']) ?></span>
+                <span class="badge bg-body-secondary text-body rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1"><i class="<?= htmlspecialchars((string)($tInfo['ti_icon'] ?? 'ti ti-file-text')) ?>"></i> <?= htmlspecialchars($tInfo['label']) ?></span>
                 <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-2 py-1"><?= htmlspecialchars((string)$doc['jp']) ?></span>
               </div>
               <h2 class="h5 fw-bold mb-1"><?= htmlspecialchars((string)$doc['title']) ?></h2>

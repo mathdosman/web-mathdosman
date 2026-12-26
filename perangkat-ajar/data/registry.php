@@ -69,13 +69,13 @@ function pa_get_tracks(): array
 function pa_get_doc_types(): array
 {
     return [
-        'cp-tp'    => ['label' => 'CP & Penjabaran TP', 'badge' => 'primary', 'icon' => '🎯'],
-        'atp'      => ['label' => 'ATP (Alur Tujuan Pembelajaran)', 'badge' => 'indigo', 'icon' => '🧭'],
-        'prota'    => ['label' => 'Program Tahunan (Prota)', 'badge' => 'success', 'icon' => '📅'],
-        'promes'   => ['label' => 'Program Semester (Promes)', 'badge' => 'teal', 'icon' => '🗓️'],
-        'kktp'     => ['label' => 'KKTP (Kriteria Ketercapaian)', 'badge' => 'info', 'icon' => '📏'],
-        'rpp-stem' => ['label' => 'RPP / Modul Ajar STEM', 'badge' => 'warning', 'icon' => '📘'],
-        'asesmen'  => ['label' => 'Asesmen, Kisi-Kisi & Kunci', 'badge' => 'danger', 'icon' => '📝'],
+        'cp-tp'    => ['label' => 'CP & Penjabaran TP', 'badge' => 'primary', 'icon' => '🎯', 'ti_icon' => 'ti ti-target-arrow'],
+        'atp'      => ['label' => 'ATP (Alur Tujuan Pembelajaran)', 'badge' => 'indigo', 'icon' => '🧭', 'ti_icon' => 'ti ti-route'],
+        'prota'    => ['label' => 'Program Tahunan (Prota)', 'badge' => 'success', 'icon' => '📅', 'ti_icon' => 'ti ti-calendar-stats'],
+        'promes'   => ['label' => 'Program Semester (Promes)', 'badge' => 'teal', 'icon' => '🗓️', 'ti_icon' => 'ti ti-calendar-week'],
+        'kktp'     => ['label' => 'KKTP (Kriteria Ketercapaian)', 'badge' => 'info', 'icon' => '📏', 'ti_icon' => 'ti ti-ruler-measure'],
+        'rpp-stem' => ['label' => 'RPP / Modul Ajar STEM', 'badge' => 'warning', 'icon' => '📘', 'ti_icon' => 'ti ti-book-2'],
+        'asesmen'  => ['label' => 'Asesmen, Kisi-Kisi & Kunci', 'badge' => 'danger', 'icon' => '📝', 'ti_icon' => 'ti ti-file-check'],
     ];
 }
 
